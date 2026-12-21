@@ -111,7 +111,7 @@ footer{padding-top:12px;max-width:960px}
 <div id="startFoot"><button id="tryDemo">サンプルで試す</button><p>ブラウザ内で処理します。ファイルは送信されません。</p></div>
 <div id="groupUndo" hidden><span id="groupMessage"></span><button id="undoBatch" class="compact">一括設定を取り消す ↶</button></div><div class="layout"><section><div class="bar"><h2>テクスチャ</h2><small id="count"></small></div>
 <input type="search" id="search" class="wide" placeholder="名前・フォルダで検索">
-<select class="wide" id="filter" style="margin:8px 0"><option value="">すべて</option><option value="yes">選択済み</option><option value="no">未対応</option><option value="edit">個別設定あり</option><option value="auto">対応あり</option></select>
+<select class="wide" id="filter" style="margin:8px 0"><option value="">すべて</option><option value="yes">選択済み</option><option value="no">未対応</option><option value="edit">個別設定あり</option><option value="auto">対応あり</option><option value="approx">推定のみ</option></select>
 <button id="openBatch">まとめて変更</button><div class="bar"><small id="shown"></small><div><button class="compact" id="all">表示分を選択</button> <button class="compact" id="none">解除</button></div></div><div id="list"></div>
 <small>チェックした画像だけ色を変更します。</small></section>
 <section><div class="bar"><div id="title"></div><div class="tabs"><button id="uv" class="on">2D</button><button id="model">3D</button></div></div>
@@ -119,7 +119,7 @@ footer{padding-top:12px;max-width:960px}
 <select id="variant" hidden style="width:100%;margin-bottom:10px" title="この画像を使うモデルを切り替え"></select><div class="split"><div><div class="bar" style="margin:0 0 6px">変換前 <small id="size"></small></div><div class="stage"><canvas id="before"></canvas></div></div><div><div class="bar accent" style="margin:0 0 6px">変換後 <small id="diff"></small></div><div class="stage"><canvas id="after"></canvas></div></div></div>
 <div class="note" id="hint"></div>
 <div class="bar" style="margin-top:16px"><b>パレット</b><div><button class="compact" id="auto">自動に戻す</button> <button id="choose" class="compact">色の見本を選ぶ</button></div></div>
-<div class="sub" id="refname"></div><div id="refChips"></div><div class="row" style="margin:10px 0"><div style="flex:1" class="swatches" id="palette"></div></div>
+<div class="sub" id="refname"></div><small id="approxNote" style="color:#e6bc82" hidden>推定パレット · 関連する素材の色を使用しています。</small><div id="refChips"></div><div class="row" style="margin:10px 0"><div style="flex:1" class="swatches" id="palette"></div></div>
 <small>色を選んで画像をなぞると、その色で塗れます。</small>
 </section>
 <section id="panel">
@@ -168,7 +168,7 @@ footer{padding-top:12px;max-width:960px}
 <div class="bar"><h3>対象を絞り込む</h3><button id="justCurrent" class="compact">この画像だけ</button></div>
 <input id="query" type="search" class="wide" placeholder="名前に含む文字　例　diamond">
 <div class="split" style="margin-top:8px"><select id="matchType" aria-label="検索範囲"><option value="file">ファイル名</option><option value="path">フォルダも含む</option><option value="single">この画像だけ</option></select>
-<select id="which" aria-label="対象の選択"><option value="any">対応あり</option><option value="checked">チェック済み</option><option value="unchecked">未チェック</option><option value="edited">個別設定あり</option><option value="unlinked">未対応のみ</option></select></div>
+<select id="which" aria-label="対象の選択"><option value="any">対応あり</option><option value="checked">チェック済み</option><option value="unchecked">未チェック</option><option value="edited">個別設定あり</option><option value="unlinked">未対応のみ</option><option value="approx">推定のみ</option></select></div>
 <div class="row" id="quick"></div>
 <div class="bar"><b id="matchCount"></b><small id="skipCount"></small></div>
 <div id="batchList"></div>
@@ -191,6 +191,9 @@ footer{padding-top:12px;max-width:960px}
 <script>
 'use strict';
 const zh={
+ "推定のみ":"仅估算匹配",
+ "推定":"估算",
+ "推定パレット · 関連する素材の色を使用しています。":"估算调色板 · 使用了相关素材的颜色。",
  "日本語": "日本語",
  "設定ファイル": "项目",
  "設定を保存": "保存设置",
@@ -435,6 +438,9 @@ const zh={
  "無効な設定": "无效的设置"
 };
 const strings={
+ "推定のみ":"Estimated only",
+ "推定":"Estimated",
+ "推定パレット · 関連する素材の色を使用しています。":"Estimated palette · Uses colors from related textures.",
  "日本語": "日本語",
  "設定ファイル": "Project",
  "設定を保存": "Save settings",
@@ -857,23 +863,202 @@ function recolor(image,colors,r){
 }
 let A,B,rows=[],cur,src,dst,ref,colors=[],history=[],act='keep',paint=0,zoom=1,want3D=false,preferredScope='cube',three=false,faces=[],hits,rot=[-.63,.32],busy=false,demo=true;
 const fresh=(n,match)=>({n,match,ref:match,more:B?.bundle?B.names.slice(1):[],on:!!match,pix:{},mode:'',grad:'',tune:{}});
-function mapFiles(){
- discardBatches();
- const exact=new Map(),byName=new Map();
- function add(m,k,v){m.set(k,m.has(k)?null:v)}
- for(let n of B?.names||[]){add(exact,n,n);add(byName,base(n),n)}
- rows=(A?.names||[]).map(n=>{
- let file=base(n).replace(/_3d\.png$/,'.png'),ns=n.match(/(?:^|\/)assets\/([^/]+)\/textures\//)?.[1]||'minecraft',root='assets/'+ns+'/textures/',item=root+'item/'+file,block=root+'block/'+file;
- let match=B?.bundle?B.names[0]:B?.single?B.name:exact.get(n)||null;
- if(!match&&B){
- let options=[item,block].filter(x=>exact.has(x));
- if(options.length===1)match=options[0];else if(!options.length&&!n.includes('/textures/'))match=byName.get(file)||null
+const autoRefs=new Map();
+// Resolve named Java item models in the reference archive. Only static
+// models and explicit composites are deterministic without a game state.
+function modelResolver(pack){
+ const cache=new Map();
+ async function json(path){
+  if(cache.has(path))return cache.get(path);
+  let entry=pack.files.get(path),obj=null;
+  if(entry&&entry.size<=1048576){
+   try{obj=JSON.parse(dec.decode(await entry.read()))}catch{}
+  }
+  cache.set(path,obj);return obj
  }
- return fresh(n,match)
- });
- cur=rows.find(r=>r.n.endsWith('/tools/diamond_sword_3d.png'))||rows.find(r=>r.on)||rows[0];
+ function resource(key,folder,ext){
+  if(typeof key!=='string'||!/^(?:[a-z0-9_.-]+:)?[a-z0-9_./-]+$/.test(key))return '';
+  let [ns,id]=key.includes(':')?key.split(':'):['minecraft',key];
+  return 'assets/'+ns+'/'+folder+'/'+id+ext
+ }
+ async function model(key){
+  let chain=new Set(),textures=Object.create(null),elements=null;
+  while(key&&chain.size<12&&!chain.has(key)){
+   chain.add(key);
+   let obj=await json(resource(key,'models','.json'));
+   if(!obj)break;
+   if(!elements&&Array.isArray(obj.elements))elements=obj.elements;
+   for(let [name,value] of Object.entries(obj.textures||{})){
+    if(!Object.hasOwn(textures,name)&&typeof value==='string')textures[name]=value
+   }
+   key=obj.parent
+  }
+  let keys=new Set();
+  if(elements){
+   for(let el of elements)for(let face of Object.values(el?.faces||{})){
+    if(typeof face?.texture==='string')keys.add(face.texture)
+   }
+  }else for(let name of Object.keys(textures))if(/^layer\d+$/.test(name))keys.add('#'+name);
+  let paths=new Set();
+  for(let k of keys){
+   for(let i=0;i<16&&k?.startsWith('#');i++)k=textures[k.slice(1)];
+   let path=resource(k,'textures','.png');
+   if(!pack.files.has(path))return [];
+   paths.add(path)
+  }
+  return [...paths]
+ }
+ async function walk(node,depth=0){
+  if(!node||depth>6)return [];
+  if(typeof node.type!=='string')return [];
+  let kind=node.type.replace(/^minecraft:/,'');
+  if(kind==='model')return model(node.model);
+  if(kind!=='composite'||!Array.isArray(node.models)||node.models.length>16)return [];
+  let result=new Set();
+  for(let part of node.models){
+   let paths=await walk(part,depth+1);
+   if(!paths.length)return [];
+   for(let path of paths)result.add(path)
+  }
+  return [...result]
+ }
+ return async(ns,id)=>{
+  let item=await json(resource(ns+':'+id,'items','.json'));
+  return item?walk(item.model):model(ns+':item/'+id)
+ }
 }
 
+// Explicit aliases for split textures. Do not search arbitrary directories by
+// suffix: a map decoration, GUI slot or particle can share the item's name.
+function partPalette(folder,id,raw,has){
+ const first=(...keys)=>keys.find(has), all=(...keys)=>keys.every(has)?keys:[];
+ let m;
+ if(folder==='banner'&&id==='ominous_banner')return all('block/white_wool','block/light_gray_wool','block/gray_wool','block/black_wool','block/light_blue_wool','item/stick');
+ if(folder==='items'&&id==='copper_horn')return all('item/goat_horn','item/copper_ingot');
+ if(folder==='spawn_egg'&&id==='poison_arrow')return all('item/tipped_arrow_base','mob_effect/poison');
+ if((m=id.match(/^(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black)_banner$/))){
+  let cloth=first('block/'+m[1]+'_wool','block/'+m[1]+'_concrete');
+  if(!cloth)return [];
+  // The game dyes a neutral mask. A dyed block supplies actual RGB samples.
+  let pole=first('item/stick','block/oak_planks');
+  return folder==='hmi_cloth'||!pole?[cloth]:[cloth,pole]
+ }
+ if(folder==='boat'){
+  if(id==='oak_boat_chest')return [first('entity/chest/normal','item/oak_chest_boat')];
+  if((m=id.match(/^(.+)_chest$/))){
+   let material=m[1],suffix=material==='bamboo'?'_chest_raft':'_chest_boat';
+   return [first('item/'+material+suffix,'entity/chest_boat/'+material)]
+  }
+ }
+ if(folder==='bucket'||folder==='milk'){
+  if((m=id.match(/^axolotl_bucket_(lucy|blue|gold|cyan|wild)$/))){
+   let mob='entity/axolotl/axolotl_'+m[1];
+   if(!has(mob))return m[1]==='lucy'?['item/axolotl_bucket']:[];
+   return raw.endsWith('_3d')?[mob]:all(mob,'item/water_bucket')
+  }
+  if(id==='sulfur_cube')return all('entity/sulfur_cube/sulfur_cube_inner','entity/sulfur_cube/sulfur_cube_outer');
+  if(id==='sulfur_cube_inner'||id==='sulfur_cube_outer')return ['entity/sulfur_cube/'+id];
+  if(id==='lava')return [first('block/lava_still','item/lava_bucket')];
+  if(id==='tadpole')return [first('entity/tadpole/tadpole','item/tadpole_bucket')];
+  if(id==='swamp_water')return ['item/tadpole_bucket'];
+  if(id==='water'||id==='milk')return ['item/'+id+'_bucket']
+ }
+ if(folder==='sea_flower'&&id==='glass_water')return ['item/water_bucket'];
+ if(folder==='sea_flower'&&id==='dead_glass_water')return ['block/water_still'];
+ if((m=id.match(/^(.+_seeds)_particle_\d+$/))&&folder===m[1]+'_particles')return ['item/'+m[1]];
+ if(folder==='spawn_egg'&&(m=id.match(/^(golden_axe|golden_sword|iron_sword)_(piglin|vex2?)$/)))return ['item/'+m[1]];
+ if(folder==='items'&&id==='tnt')return all('block/tnt_side','block/tnt_top','block/tnt_bottom');
+ if(folder==='items'&&(m=id.match(/^((?:soul_|copper_)?torch)_flame$/)))return ['block/'+m[1]];
+ if(folder==='flower'||folder==='sapling-flower'){
+  if((m=id.match(/^pitcher_plant_(top|bottom)$/)))return [first('block/pitcher_crop_'+m[1]+'_stage_4','item/pitcher_plant')];
+  if(/^cactus_(sapling|dirt)$/.test(id))return all('block/cactus_side','block/cactus_top');
+  if(/^(warped_nylium_sapling|warped_nylium_dirt|nether_dirt)$/.test(id))return all('block/warped_nylium','block/warped_nylium_side');
+  if(/^(crimson_nylium_sapling|crimson_dirt)$/.test(id))return all('block/crimson_nylium','block/crimson_nylium_side');
+  if(id==='wither_dirt'||id==='soulsand_sapling')return ['block/soul_sand'];
+  if(id==='pale_dirt'||id==='pale_sapling')return all('block/pale_moss_block','block/dirt')
+ }
+ const parts={
+  'banner_pattern/banner_pattern_template':'item/bordure_indented_banner_pattern',
+  'pottery_sherd/pottery_sherd_template':'item/angler_pottery_sherd',
+  'sapling-flower/dark_dirt':'block/coarse_dirt',
+  'food/suspicious_stew_base':'item/suspicious_stew',
+  'stew_flowers/suspicious_stew_mushrooms':'item/suspicious_stew',
+  'items/dragon_breath_bottle':'item/glass_bottle','items/dragon_breath_overlay':'item/dragon_breath',
+  'items/experience_overlay':'item/experience_bottle','items/honey_overlay':'item/honey_bottle',
+  'items/ominous_overlay':'item/ominous_bottle','items/flint_and_steel_3d_flint':'item/flint',
+  'items/mace_breach':'item/mace','items/mace_density':'item/mace',
+  'items/chest':'entity/chest/normal','items/spider':'entity/spider/spider',
+  'items/compass':'item/compass_16','items/recovery_compass':'item/recovery_compass_16',
+  'dye/dye_bundle':'item/bundle','seed/seed_bundle':'item/bundle'
+ };
+ let key=parts[folder+'/'+id];return key?[key]:[]
+}
+
+async function mapFiles(){
+ discardBatches();
+ const exact=new Map(),byName=new Map(),resolve=B?modelResolver(B):null;
+ function add(m,k,v){m.set(k,m.has(k)?null:v)}
+ for(let n of B?.names||[]){add(exact,n,n);add(byName,base(n),n)}
+ const memo=new Map();
+ async function matchImage(n){
+  if(!B)return [];
+  if(B.bundle)return B.names;
+  if(B.single)return [B.name];
+  if(exact.has(n))return [n];
+  let sub=n.match(/(?:^|\/)assets\/([^/]+)\/textures\/(.+)$/);
+  let ns=sub?.[1]||'minecraft',root='assets/'+ns+'/textures/',folder=n.split('/').at(-2);
+  let raw=stem(n),id=raw.replace(/_3d$/,'');
+  let path=k=>root+k+'.png',has=k=>!!k&&exact.has(path(k));
+  let simple=k=>['item/'+k,'block/'+k].filter(has).map(path);
+  let options=simple(id);
+  if(options.length===1)return options;
+  if(!sub&&!options.length&&byName.get(id+'.png'))return [byName.get(id+'.png')];
+  if(sub&&!sub[2].startsWith('item/')&&ns!=='minecraft')return [];
+  // Resolve aliases (including waxed blocks) and composite models on demand.
+  let vanilla=ns==='minecraft';
+  if(vanilla){
+   id=raw.replace(/_without_outline$/,'').replace(/(?:_3d)+(?:_\d+)?$/,'');
+   if(folder==='food')id=id.replace(/^raw_(?=beef$|chicken$|cod$|mutton$|porkchop$|rabbit$|salmon$)/,'');
+   if(folder==='items')id=({__proto__:null,mace3d:'mace',carrot_stick:'carrot_on_a_stick',empty_map:'map'})[id]||id;
+   if(folder==='chain'&&!options.length&&/^(iron_)?chain$/.test(id))id=id==='chain'?'iron_chain':'chain';
+   if(folder==='trident'&&id==='trident_gui')id='trident'
+  }
+  if(!/^[a-z0-9_-]+$/.test(id))return [];
+  let token=ns+':'+id;
+  if(!memo.has(token))memo.set(token,await resolve(ns,id));
+  let paths=memo.get(token);
+  if(paths.length&&paths.length<=32&&paths.every(k=>exact.has(k)))return paths;
+  if(vanilla&&/^waxed_((exposed_|weathered_|oxidized_)?copper(_.*)?|.*cut_copper.*)$/.test(id))id=id.slice(6);
+  if(vanilla&&id==='enchanted_golden_apple')id='golden_apple';
+  options=simple(id);
+  if(options.length===1)return options;
+  if(!vanilla)return [];
+  if(options.length===2){
+   if(['flower','sapling-flower'].includes(folder))return [path('block/'+id)];
+   if(/(?:^|_)(?:candle|chain|hanging_sign|sign|lantern|bars|door|repeater|comparator|item_frame|sea_pickle|turtle_egg|resin_clump|sugar_cane)$/.test(id))return [path('item/'+id)];
+   return []
+  }
+  if(id.endsWith('_bed')){
+   let color=id.slice(0,-4);
+   if(has('entity/bed/'+color))return [path('entity/bed/'+color)];
+   let sides=['head_up','head_east','head_west','foot_up','foot_east','foot_west','foot_south'].map(s=>'block/'+id+'_'+s);
+   if(sides.every(has))return sides.concat(['block/bed_head_north','block/bed_down'].filter(has)).map(path)
+  }
+  let parts=partPalette(folder,id,raw,has);
+  if(parts.length&&parts.every(has))return {parts:parts.map(path)};
+  return []
+ }
+ let next=[];autoRefs.clear();
+ for(let n of A?.names||[]){
+  let match=await matchImage(n),paths=match.parts||match;
+  let r=fresh(n,paths[0]||null);
+  r.more=paths.slice(1);
+  autoRefs.set(n,{paths,approx:!!match.parts});
+  next.push(r)
+ }
+ rows=next;
+ cur=rows.find(r=>r.n.endsWith('/tools/diamond_sword_3d.png'))||rows.find(r=>r.on)||rows[0];
+}
 // Per-image overrides are shared by the editor, model layers and ZIP export.
 function opt(r,k){
  return r.tune?.[k]??(k==='reverse'?$('reverse').checked:$(k).value)
@@ -904,7 +1089,7 @@ function resetInput(){
 function batchRows(){
  const q=$('query').value.trim().toLowerCase(),type=$('matchType').value,scope=$('which').value;
  let match=rows.filter(r=>type==='single'?r===cur:(type==='file'?base(r.n):r.n).toLowerCase().includes(q));
- let chosen=match.filter(r=>r.ref&&(scope==='any'||(scope==='checked'?r.on:scope==='unchecked'?!r.on:scope==='edited'?edited(r):false)));
+ let chosen=match.filter(r=>r.ref&&(scope==='any'||(scope==='checked'?r.on:scope==='unchecked'?!r.on:scope==='edited'?edited(r):scope==='approx'?estimated(r):false)));
  return {chosen,skip:match.filter(r=>!r.ref).length}
 }
 function plan(r){
@@ -960,7 +1145,7 @@ function redrawBatch(){
 function openBatch(single=false){
  resetInput();$('query').value=single?'':$('search').value;
  $('matchType').value=single?'single':$('search').value&&shown().some(r=>!base(r.n).toLowerCase().includes($('search').value.toLowerCase()))?'path':'file';
- $('which').value=single?'any':({yes:'checked',edit:'edited',no:'unlinked'})[$('filter').value]||'any';
+ $('which').value=single?'any':({yes:'checked',edit:'edited',no:'unlinked',approx:'approx'})[$('filter').value]||'any';
  $('quick').replaceChildren();
  for(let word of [...new Set([...(cur?stem(cur.n).split('_').filter(x=>x.length>2):[]),'sword','pickaxe','diamond','iron'])].slice(0,5)){
   let b=document.createElement('button');b.textContent=word;b.onclick=()=>{$('query').value=word;$('matchType').value='file';redrawBatch()};$('quick').append(b)
@@ -1000,14 +1185,14 @@ $('undoBatch').onclick=()=>{
  if(!batchStack.length)msg(undo.length+tr(' 枚への一括設定を取り消しました。'))
 };
 
-function shown(){let f=$('filter').value,q=$('search').value.toLowerCase();return rows.filter(r=>r.n.toLowerCase().includes(q)&&(!f||(f==='yes'?r.on:f==='no'?!r.ref:f==='auto'?!!r.ref:edited(r))))}
+function shown(){let f=$('filter').value,q=$('search').value.toLowerCase();return rows.filter(r=>r.n.toLowerCase().includes(q)&&(!f||(f==='yes'?r.on:f==='no'?!r.ref:f==='auto'?!!r.ref:f==='approx'?estimated(r):edited(r))))}
 function edited(r){return Object.keys(r.tune||{}).length||r.grad||r.mode||r.match!==r.ref||refKey(r)!==JSON.stringify(initialOf(r))||Object.keys(r.pix).length}
 function list(scroll=false){
  let items=shown(),frag=document.createDocumentFragment(),selected;
  $('count').textContent=rows.filter(r=>r.on).length+' / '+rows.length+tr(' 選択');$('shown').textContent=amount(items.length,' 件');
  for(let r of items){
  let el=document.createElement('div'),box=document.createElement('input'),label=document.createElement('div'),note=document.createElement('small');el.className='file'+(r===cur?' on':'');el.title=r.n+'\n'+effective(r);box.type='checkbox';box.checked=r.on;box.disabled=!r.ref;box.onclick=e=>{e.stopPropagation();r.on=box.checked;list();if(three)update()};el.onclick=()=>run(()=>select(r));
- label.textContent=stem(r.n);note.textContent=(r.n.split('/').at(-2)||'PNG')+(edited(r)?tr('　● 編集'):'')+(!r.ref?tr('　未対応'):'');label.append(note);el.append(box,label);frag.append(el);if(r===cur)selected=el
+ label.textContent=stem(r.n);note.textContent=(r.n.split('/').at(-2)||'PNG')+(edited(r)?tr('　● 編集'):'')+(!r.ref?tr('　未対応'):'');if(estimated(r)){note.textContent+=' · '+tr('推定');note.style.color='#e6bc82'}label.append(note);el.append(box,label);frag.append(el);if(r===cur)selected=el
  }
  $('list').replaceChildren(frag);if(selected&&scroll)$('list').scrollTop=selected.offsetTop-$('list').offsetTop-50
 }
@@ -1015,7 +1200,7 @@ function list(scroll=false){
 async function select(r,reset=true){
  status();
  if(three)preferredScope=$('scope').value;
- cur=r;history=[];three=false;zoom=1;faces=[];$('variant').hidden=true;$('gradLocal').value=r?.grad||'';src=dst=ref=null;colors=[];list(reset);
+ cur=r;$('approxNote').hidden=!estimated(r);history=[];three=false;zoom=1;faces=[];$('variant').hidden=true;$('gradLocal').value=r?.grad||'';src=dst=ref=null;colors=[];list(reset);
  $('custom').open=false;
  $('title').textContent=r?stem(r.n):tr('ファイルを選択');$('path').textContent=r?.n||'';$('local').value=r?.mode||'';
  $('refname').textContent=r?.ref||tr('対応なし ・ 元の色を維持');$('palette').replaceChildren();$('refChips').replaceChildren();$('legend').hidden=true;
@@ -1344,7 +1529,8 @@ $('local').onchange=()=>{if(cur){cur.mode=$('local').value;cur.on=!!cur.ref;list
 
 // All consumers use the same ordered set of source paths.
 const refsOf=r=>r?.ref?[r.ref,...(r.more||[])]:[];
-const initialOf=r=>B?.bundle?B.names.slice():r?.match?[r.match]:[];
+const initialOf=r=>autoRefs.get(r?.n)?.paths.slice()||[];
+const estimated=r=>!!autoRefs.get(r?.n)?.approx&&refKey(r)===JSON.stringify(initialOf(r));
 const refKey=r=>JSON.stringify(refsOf(r));
 let priorRefs=[],selection=new Set(),rev=0,thumbQueue=Promise.resolve();
 function flushRefs(){priorRefs=[];selection.clear();rev++;observer.disconnect()}
@@ -1482,7 +1668,7 @@ async function openPack(id,f,provided=null){
  if(id==='a'){A=pack;selectedModels.clear()}else B=pack;
  $('export').hidden=!!A?.single;panel(false);
  $(id+'n').textContent=f.name+'　·　'+amount(pack.names.length,' 枚');$('search').value=$('filter').value='';
- mapFiles();status();await select(cur);resize()
+ await mapFiles();status();await select(cur);resize()
 }
 for(let id of ['a','b']){
  let el=$(id),label=el.parentElement;
@@ -1513,7 +1699,10 @@ $('load').onchange=()=>{let f=$('load').files[0];$('load').value='';run(async()=
  let idx=rows.indexOf(cur);
  let next=rows.map((r,i)=>{let t=x.rows[i],more=x.v>=4?t.more??[]:[];
  check(Array.isArray(more)&&more.every(n=>n!==t.ref&&B.names.includes(n))&&(!more.length||t.ref)&&new Set(more).size===more.length,tr('無効な参照画像'));
- check(t.n===r.n&&(!t.ref||B.names.includes(t.ref))&&[...modes,'','keep'].includes(t.mode)&&Object.entries(t.pix).every(([i,v])=>/^\d+$/.test(i)&&(['keep','shade','exact'].includes(v)||Number.isInteger(v)&&v>=0&&v<=16777215)),tr('無効な設定'));return {...r,more,tune:cleanTune(t.tune),grad:['on','off'].includes(t.grad)?t.grad:'',mode:t.mode,pix:t.pix,ref:t.ref,on:!!(t.ref&&t.on)}});
+ check(t.n===r.n&&(!t.ref||B.names.includes(t.ref))&&[...modes,'','keep'].includes(t.mode)&&Object.entries(t.pix).every(([i,v])=>/^\d+$/.test(i)&&(['keep','shade','exact'].includes(v)||Number.isInteger(v)&&v>=0&&v<=16777215)),tr('無効な設定'));
+ // Add newly available defaults to old projects without opting them into export.
+ if(!t.ref&&!t.match&&r.match){t.ref=r.match;more=initialOf(r).slice(1);t.on=false}
+ return {...r,more,tune:cleanTune(t.tune),grad:['on','off'].includes(t.grad)?t.grad:'',mode:t.mode,pix:t.pix,ref:t.ref,on:!!(t.ref&&t.on)}});
  discardBatches();rows=next;$('mode').value=x.mode;
  $('gradient').checked=x.v>=2&&!!x.gradient;$('strength').value=x.strength??40;$('reverse').checked=!!x.reverse;
  $('axis').value=['x','y'].includes(x.axis)?x.axis:'auto';$('minimum').value=['2','3','4','6'].includes(x.minimum)?x.minimum:'2';
@@ -1526,7 +1715,7 @@ async function sample(){
  let p=u8(12*12*4);pattern.forEach((row,y)=>[...row].forEach((c,x)=>{if(c!==' '){put(p,12*y+x,sw[c.charCodeAt(0)-97]);p[(12*y+x)*4+3]=255}}));
  return archive(await encode({w:12,h:12,p}),name,true)
  }
- A=await make('sample_blade.png',[0x273249,0xc2e0ff,0x65a4fe,0x466aca,0xd79363,0x795248]);B=await make('mint.png',[0x123239,0xd0fff3,0x46e6c1,0x278680,0xf8bf7b,0x805532]);mapFiles();status();await select(cur);resize()
+ A=await make('sample_blade.png',[0x273249,0xc2e0ff,0x65a4fe,0x466aca,0xd79363,0x795248]);B=await make('mint.png',[0x123239,0xd0fff3,0x46e6c1,0x278680,0xf8bf7b,0x805532]);await mapFiles();status();await select(cur);resize()
 }
 
 // Keep the document offline. Switching languages updates labels without
