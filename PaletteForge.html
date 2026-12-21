@@ -1,0 +1,1578 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:">
+<title>Palette Forge 0.3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101317;color:#edf1f5;font:14px/1.55 "Yu Gothic UI",Meiryo,sans-serif;--mint:#7ae1bf;--line:#30373f;--muted:#9caab7}main{max-width:1760px;margin:auto;padding:17px 2.2vw}header,.row,.bar,.tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{margin-bottom:18px}strong{font:700 22px Arial;letter-spacing:-.7px}strong span,b,.accent{color:var(--mint)}small,.sub{font-size:12px;color:var(--muted);overflow-wrap:anywhere}button,input,select,.btn{font:inherit;color:inherit;background:#232931;border:1px solid #39434e;border-radius:7px;padding:8px 11px;min-width:0}button,select,.btn,input[type=checkbox]{cursor:pointer}button:hover,.btn:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}.primary{background:var(--mint);color:#092b23;font-weight:bold;border:1px solid var(--mint)}.sources{display:grid;grid-template-columns:1fr 1fr;gap:14px}.source{padding:12px 16px;background:#191e24;display:flex;align-items:center;gap:12px;border:1px dashed #485561;border-radius:10px;cursor:pointer;min-width:0}.source:hover,.drag{border-color:var(--mint);background:#1d2d2d}.source div{overflow:hidden;flex:1}.source small{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.tag{background:#253c39;color:var(--mint);border-radius:7px;font:bold 17px Arial;padding:10px 13px}.layout{display:grid;grid-template-columns:clamp(225px,20vw,315px) minmax(0,1fr) 284px;gap:14px}section{background:#191e24;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}h2{font-size:15px;margin:0 0 12px}h3{font-size:13px;margin:15px 0 7px;color:#c9d3db}#info{padding:12px 2px;color:var(--mint);font-size:13px;overflow-wrap:anywhere}.wide{width:100%}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.split>*{min-width:0}.file{display:flex;align-items:center;gap:5px;margin:2px 0;padding:6px;border-radius:6px;cursor:pointer}.file:hover{background:#222831}.file div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px/1.5 Consolas,monospace;flex:1}.file small{display:block;font:11px/1.4 Arial}.on{background:#203632!important;color:var(--mint);border-color:#458f7d}input{accent-color:var(--mint)}#list{height:clamp(305px,54vh,780px);overflow:auto;margin:10px -8px 0;scrollbar-width:thin;scrollbar-color:#434c55 transparent}.tabs button{flex:1;padding:6px;white-space:nowrap;font-size:13px}.stage{height:clamp(245px,28vw,495px);background-color:#252b32;background-image:conic-gradient(#2c333b 25%,transparent 0 50%,#2c333b 0 75%,transparent 0);background-size:22px 22px;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:auto;position:relative}.stage canvas{image-rendering:pixelated;touch-action:none;cursor:crosshair;flex:none}#title{font:600 18px Consolas,monospace;overflow-wrap:anywhere}.note{background:#11161b;border-radius:7px;padding:10px;font-size:12px;color:#aabac5;margin-top:12px}.sep{border-top:1px solid var(--line);margin:15px 0}.swatches{display:flex;flex-wrap:wrap;gap:4px;max-height:118px;overflow:auto;padding:3px}.swatches button{width:24px;height:24px;padding:0;border-radius:4px;border-color:#ffffff32}.swatches button:hover,.swatches .pick{outline:2px solid white}.compact{font-size:12px;padding:6px 9px}.logo{image-rendering:pixelated}#ref{image-rendering:pixelated;max-width:90px;max-height:90px;width:80px;object-fit:contain}.hide{display:none!important}summary{cursor:pointer}footer{padding:14px 0;color:var(--muted);font-size:12px}body.busy main{pointer-events:none;opacity:.7}body.busy #info{color:white}#hint{min-height:39px}#tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}#tools button{font-size:13px;padding:7px 2px}#tools button:last-child{grid-column:span 2}#popup{width:min(580px,95vw);color:inherit;background:#1b2026;border:1px solid #46525c;border-radius:12px}dialog::backdrop{background:#000a}#matches{height:48vh;overflow:auto}#matches button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;margin-top:4px;font-size:12px}
+@media(max-width:1080px){.layout{grid-template-columns:220px minmax(0,1fr)}#panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}}@media(max-width:720px){.layout,.sources,#panel{display:block}section,.source{margin-bottom:10px}#list{height:140px}.stage{height:180px}.source{padding:8px}.source .btn{font-size:12px}}
+
+#batch{width:min(900px,96vw);max-height:93vh;color:inherit;background:#191e24;border:1px solid #46525c;border-radius:14px;padding:20px 24px;box-shadow:0 20px 80px #0008}
+#batch h2,#batch h3{margin:0}#batch h2{font-size:18px}#batch h3{color:#c7d5dc}
+#batchGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;padding:17px 0}
+#batchGrid .bar{margin-bottom:9px}#batchGrid select,#batchGrid input:not([type=checkbox]){padding:7px 8px;font-size:13px}
+#batchList{border-radius:8px;background:#12161b;max-height:clamp(150px,36vh,355px);overflow:auto;margin-bottom:8px;scrollbar-width:thin}
+#batchList>div{padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #262c32;font-size:12px}
+#batchList span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:Consolas,monospace}
+#batchList small{white-space:nowrap;color:#99dac6}#quick{gap:5px;margin:9px 0 15px}#quick button{padding:4px 7px;font:12px Consolas,monospace}
+.brow,.numeric{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:7px;margin:6px 0;font-size:13px}
+.numeric{grid-template-columns:1fr 72px;margin:0;min-width:0}.brow.active span{color:var(--mint)}
+.brow.active select{border-color:#559783;background:#1a302d}.batchFooter{border-top:1px solid var(--line);padding-top:15px}
+#openBatch{width:100%;margin:0 0 10px;background:#243d37;border-color:#42695e;color:var(--mint);font-weight:600}
+#undoBatch{color:var(--mint)}#batchHint{max-width:450px}#effective{font-size:12px;overflow-wrap:anywhere;color:#b0c3c9}
+#currentBox{border:1px solid #36484a;background:#172425;padding:10px;border-radius:9px;margin-top:12px}
+#currentBox select{padding:6px;font-size:12px}#currentBox .split{gap:6px;margin:8px 0}
+#panel h2{margin-bottom:6px}#panel select{font-size:13px}#list{height:clamp(320px,51vh,800px)}
+.stage canvas{user-select:none;-webkit-touch-callout:none}.stage canvas.drawing{outline:2px solid #7ae1bf;outline-offset:-2px}.stage canvas.rotating{cursor:grabbing}
+#batchHelp{line-height:1.6;margin-top:8px}#groupUndo{margin:0 0 10px}#groupUndo:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:6px;background:#1f302e;padding:8px 12px;border-radius:7px}
+@media(max-width:780px){#batchGrid{grid-template-columns:minmax(0,1fr);gap:14px}#batch{padding:14px}#batchList{max-height:114px}.brow{grid-template-columns:95px 1fr}.batchFooter{position:sticky;bottom:-14px;background:#191e24;padding:9px 0}}
+
+#popup{width:min(890px,96vw);max-height:93vh;padding:20px}
+#popup h2{font-size:18px;margin:0}#popup .pickGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin:18px 0;gap:22px}
+#popup .pickRow{margin:10px 0;font-size:12px}#popup #matches{height:clamp(210px,45vh,480px)}
+#matches,#chosen{scrollbar-width:thin;scrollbar-color:#495760 transparent}
+#chosen{height:clamp(115px,23vh,260px);margin-top:8px}
+#matches label,#chosen button{display:flex;align-items:center;gap:9px;min-width:0;padding:7px 9px;border-radius:7px;color:inherit;text-align:left;font:13px Consolas,monospace;background:#20262d;margin-bottom:4px;cursor:pointer;width:100%;border:1px solid transparent}
+#matches label:hover,#chosen button:hover{border-color:var(--mint)}
+#matches span,#chosen span,.refChip span{min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#matches small,#chosen small{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#matches canvas,#chosen canvas,.refChip canvas{width:32px;height:32px;object-fit:contain;image-rendering:pixelated;flex:none}
+#pickPalette{max-height:110px}#pickPalette i,.legendDot{height:19px;width:19px;border-radius:4px;box-shadow:inset 0 0 0 1px #ffffff33}
+#refChips{display:flex;gap:5px;flex-wrap:wrap;max-height:124px;overflow:auto;margin-top:7px}
+.refChip{max-width:100%;display:flex;align-items:center;gap:5px;background:#242c35;padding:3px 8px;border-radius:6px;font:12px Consolas,monospace}
+#legend{padding:10px;margin:0 0 10px;background:#11161b;border-radius:8px;max-height:210px;overflow:auto}
+#legend .line{display:flex;gap:8px;align-items:center;font-size:12px;padding:2px 0}
+.legendDot{display:inline-block;width:13px;height:13px;flex:none}
+#legend .line small{margin-left:auto}#legend .line code{font-size:12px}
+#tools button[data-act]:before{display:inline-block;content:"";background:var(--tool);width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:1px}
+#tools button[data-act=clear]:before{display:none}
+#pickNote{min-height:36px}#refChips:empty{display:none}
+@media(max-width:760px){#popup .pickGrid{grid-template-columns:1fr;gap:12px}#popup #matches{height:21vh}#chosen{height:14vh}#popup{padding:12px}#popup .batchFooter{bottom:-12px}}
+
+[hidden],.start .editorOnly,.start .layout,.start footer,.start #groupUndo,main:not(.start) #intro,main:not(.start) #startFoot{display:none!important}
+body{font-family:Inter,"Segoe UI","Yu Gothic UI",Meiryo,sans-serif;background:#101317;color:#e4ecf1}
+main{padding:16px clamp(14px,2vw,44px)}
+header{padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.version{font:12px Consolas,monospace;background:#212930;color:#acbfca;padding:4px 7px;border-radius:5px}
+#lang,.settings summary{background:transparent;border:1px solid #38424b;padding:8px 10px;border-radius:7px;font-size:13px}
+.settings{position:relative}.settings div{position:absolute;top:calc(100% + 5px);right:0;z-index:6;display:grid;gap:6px;padding:8px;background:#151b21;border:1px solid var(--line);border-radius:10px;width:max-content;box-shadow:0 12px 30px #0007}
+.settings .btn{text-align:center}#intro{text-align:center;padding-top:clamp(20px,7vh,95px)}
+#intro h1{font-size:clamp(22px,3.1vw,40px);letter-spacing:-.035em;margin:19px 0 7px}
+#intro p,#startFoot p{color:#a2b2bd;margin:0 0 32px;font-size:15px}
+.example{display:flex;align-items:center;justify-content:center;gap:22px;color:#82dabc;font-size:27px}
+.example canvas{width:116px;height:116px;image-rendering:pixelated}
+.sources{gap:12px}.source{padding:8px 12px;gap:10px;border:1px solid #333b43;background:#171c21}
+.source .tag{font-size:13px;padding:6px 9px}
+.start .sources{max-width:850px;margin:auto;gap:20px}
+.start .source{display:grid;grid-template-columns:1fr;padding:26px;text-align:center;justify-items:center;gap:14px;outline:1px dashed #41535b;outline-offset:-6px;background:#1a2026;border-radius:16px;font-weight:600;font-size:17px}
+.start .source:hover,.start .drag{outline-color:var(--mint);background:#1b2a2c}
+.start .source div{width:100%}.start .source small{font-weight:400;margin-top:5px}
+.start .tag{font-size:18px;background:#233e3b;color:var(--mint);padding:8px 13px;border-radius:10px}
+.start .source .btn{color:#12352a;border:0;background:var(--mint);padding:9px 30px;font-size:14px}
+#startFoot,.start #info{text-align:center}#startFoot p{font-size:12px;margin-top:20px}#tryDemo{font-size:14px;color:var(--mint);border:none;background:none}
+#info{padding:9px 2px;font-size:12px;color:#93cbc0}.start #info{margin-top:10px}
+.layout{grid-template-columns:clamp(215px,19vw,300px) minmax(0,1fr) clamp(250px,21vw,315px);align-items:start}
+.layout section{border-radius:12px;padding:15px;background:#181d22}
+.layout section:nth-child(2){background:#15191f}
+#list{height:clamp(215px,calc(100vh - 470px),850px)}
+#path{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#title{max-width:100%;font-size:17px}#count{font-size:12px}
+.stage{height:clamp(230px,min(30vw,42vh),530px)}
+#hint{min-height:0;font-size:12px}.switch,.tabs{border-radius:9px;display:flex;gap:3px;padding:4px;background:#10151a}
+.switch button,.tabs button{padding:6px 14px;flex:1;background:transparent;border-color:transparent;color:#9aabb7}
+.switch button.on,.tabs button.on{background:#273b3a!important;color:var(--mint);border-color:#365853}
+#panel h3{font-weight:600;font-size:14px;margin-top:20px}
+#panel select{padding:9px}#currentBox{background:#11171c;border:1px solid #303b40;margin-top:20px;padding:13px}
+#effective{margin:6px 0 10px}#custom summary{font-size:13px;color:var(--mint)}
+#custom .split{grid-template-columns:1fr}#custom label small{display:block;margin-bottom:4px}
+#modeHelp,.tip{line-height:1.7;margin:10px 0}.tip{margin-top:18px}
+#gradControls{margin-top:10px}#gradControls .split{margin:8px 0}#gradControls select{padding:7px 2px}
+#tools{margin-top:7px}#tools button{white-space:normal;min-height:40px;line-height:1.3}
+#openBatch{font-size:13px}#refChips{max-height:85px}.swatches{max-height:93px}
+#palette button{width:26px;height:26px;border-radius:5px}
+#palette button.pick{outline-color:#edf3f5}
+#panel{display:block}#batch .brow{grid-template-columns:125px minmax(0,1fr)}
+#batch .numeric{grid-template-columns:1fr 69px}#batch .brow select{width:100%}
+#batch .brow span{overflow-wrap:anywhere}
+footer{padding-top:12px;max-width:960px}
+@media(max-width:1100px){.layout{grid-template-columns:210px minmax(0,1fr) 235px}.layout section{padding:10px}#panel{grid-column:auto}#panel .split{grid-template-columns:1fr}#list{height:43vh}}
+@media(max-width:945px){.layout{grid-template-columns:210px minmax(0,1fr)}#panel{grid-column:1/-1}.stage{height:32vw}#panel .split{grid-template-columns:1fr 1fr}.start .sources{display:grid}}
+@media(max-width:720px){.layout,.start .sources{display:block}.start .source{padding:19px;gap:10px}.example canvas{width:68px;height:68px}#list{height:130px}.stage{height:42vw}.start .source{margin-bottom:10px}#intro{padding-top:8px}#intro p{margin-bottom:20px}header>.row{gap:6px}header button,#lang,.settings summary{padding:6px;font-size:12px}#batch .brow{grid-template-columns:85px minmax(0,1fr)}#panel{margin-bottom:0}}
+</style>
+<main class="start" id="app">
+<header><div class="row"><svg width="34" height="34" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#83eac7" d="M0 0h8v3H3v2H0z"/><path fill="#3da189" d="M0 5h3v3H0z"/><path fill="#ffbe78" d="M4 4h3v2H4z"/></svg><strong>Palette <span>Forge</span></strong><small class="version">v0.3</small></div>
+<div class="row"><select id="lang" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="zh-Hans">简体中文</option></select><details class="settings editorOnly"><summary>設定ファイル</summary><div><button id="save">設定を保存</button><label class="btn">設定を開く<input type="file" id="load" accept=".json" hidden></label></div></details>
+<button class="editorOnly" id="png">PNG 保存</button><button class="primary editorOnly" id="export">ZIP 書き出し ↓</button></div></header>
+<div id="intro">
+<div class="example"><canvas id="exA"></canvas><span>→</span><canvas id="exB"></canvas></div>
+<h1>テクスチャの色を合わせる</h1>
+<p>元の画像と、使いたい色が入った画像を選びます。</p></div>
+<div class="sources"><label class="source"><span class="tag">1</span><div>色を変える画像<small id="an">リソースパック ZIP または PNG</small></div><span class="btn compact">選択</span><input type="file" id="a" accept=".png,.zip" hidden></label>
+<label class="source"><span class="tag">2</span><div>色の見本<small id="bn">Minecraft の JAR、ZIP、PNG（複数可）</small></div><span class="btn compact">選択</span><input type="file" id="b" accept=".jar,.zip,.png" multiple hidden></label></div>
+<div id="info" role="status"></div>
+<div id="startFoot"><button id="tryDemo">サンプルで試す</button><p>ブラウザ内で処理します。ファイルは送信されません。</p></div>
+<div id="groupUndo" hidden><span id="groupMessage"></span><button id="undoBatch" class="compact">一括設定を取り消す ↶</button></div><div class="layout"><section><div class="bar"><h2>テクスチャ</h2><small id="count"></small></div>
+<input type="search" id="search" class="wide" placeholder="名前・フォルダで検索">
+<select class="wide" id="filter" style="margin:8px 0"><option value="">すべて</option><option value="yes">選択済み</option><option value="no">未対応</option><option value="edit">個別設定あり</option><option value="auto">対応あり</option></select>
+<button id="openBatch">まとめて変更</button><div class="bar"><small id="shown"></small><div><button class="compact" id="all">表示分を選択</button> <button class="compact" id="none">解除</button></div></div><div id="list"></div>
+<small>チェックした画像だけ色を変更します。</small></section>
+<section><div class="bar"><div id="title"></div><div class="tabs"><button id="uv" class="on">2D</button><button id="model">3D</button></div></div>
+<div class="bar" style="margin:8px 0"><small id="path"></small><div class="row"><button class="compact" id="minus">−</button><button class="compact" id="fit">等倍表示</button><button class="compact" id="plus">＋</button></div></div>
+<select id="variant" hidden style="width:100%;margin-bottom:10px" title="この画像を使うモデルを切り替え"></select><div class="split"><div><div class="bar" style="margin:0 0 6px">変換前 <small id="size"></small></div><div class="stage"><canvas id="before"></canvas></div></div><div><div class="bar accent" style="margin:0 0 6px">変換後 <small id="diff"></small></div><div class="stage"><canvas id="after"></canvas></div></div></div>
+<div class="note" id="hint"></div>
+<div class="bar" style="margin-top:16px"><b>パレット</b><div><button class="compact" id="auto">自動に戻す</button> <button id="choose" class="compact">色の見本を選ぶ</button></div></div>
+<div class="sub" id="refname"></div><div id="refChips"></div><div class="row" style="margin:10px 0"><div style="flex:1" class="swatches" id="palette"></div></div>
+<small>色を選んで画像をなぞると、その色で塗れます。</small>
+</section>
+<section id="panel">
+<div class="switch"><button id="colorTab" class="on">配色</button><button id="penTab">ブラシ</button></div>
+<div id="colorPane"><h3>全体の変換方法</h3><select class="wide" id="mode"><option value="safe">近い色だけ置換</option><option value="exact">見本の色だけ使う</option><option value="shade" selected>陰影を残す</option></select>
+<div id="range"><div class="bar"><h3>変換する色差の上限</h3><b id="threshold"></b></div><input class="wide" id="limit" type="range" min="1" max="50" value="12"><small>小さいほど元の色を残します。</small></div>
+
+<div class="sub" style="margin-top:6px" id="modeHelp"></div>
+<div style="margin:10px 0"></div>
+<label class="row"><input type="checkbox" id="gradient"><b>グラデーション</b></label>
+
+<div id="gradControls" hidden>
+<div class="bar">強さ <b id="power"></b></div><input class="wide" id="strength" type="range" min="0" max="100" value="40">
+<div class="split"><select id="axis" title="方向"><option value="auto">縦・横</option><option value="x">横だけ</option><option value="y">縦だけ</option></select>
+<select id="minimum" title="同じ色が並ぶ長さ"><option value="2">2 px 以上</option><option value="3">3 px 以上</option><option value="4">4 px 以上</option><option value="6">6 px 以上</option></select></div>
+<label class="row" style="margin:8px 0"><input id="reverse" type="checkbox">明暗を反転</label>
+</div><div id="currentBox"><div class="bar"><b>この画像の設定</b></div><div id="effective"></div>
+<details id="custom"><summary>この画像だけ変更</summary><div class="split"><label><small>変換方式</small><select id="local" class="wide"><option value="">全体に従う</option><option value="safe">遠い色を保護</option><option value="exact">完全置換</option><option value="shade">陰影維持</option><option value="keep">元の色を維持</option></select></label><label><small>グラデーション</small><select class="wide" id="gradLocal" ><option value="">全体に従う</option><option value="on">ON</option><option value="off">OFF</option></select></label></div><button id="own" class="compact wide">数値を編集</button></details><div id="tintStats"><small id="gradInfo"></small><div id="tones" class="row" style="gap:2px;margin-top:6px"></div></div></div><div class="sub tip">一部だけ変更するときは「ブラシ」を選びます。</div></div><div id="penPane" hidden><div class="bar"><h3>なぞった部分</h3><small id="marked"></small></div>
+<div id="tools"><button data-act="keep" class="on">元の色を保護</button><button data-act="exact">完全置換</button><button data-act="shade">陰影維持</button><button data-act="clear">指定を消す</button><button data-act="paint">指定色で塗る</button></div>
+<h3>筆の範囲</h3><select class="wide" id="scope"><option value="pixel">1 ピクセル</option><option value="fill">隣り合う同色</option><option value="color">画像全体の同色</option><option value="face">3D の面</option><option value="cube">3D のパーツ全体</option></select>
+<label class="row" style="margin:12px 0;font-size:13px"><input type="checkbox" id="mask">編集範囲を色分け</label><div id="legend" hidden></div>
+<div class="split"><button id="undo" class="compact">一筆戻す ↶</button><button id="reset" class="compact">指定を全消去</button></div><div class="note" id="inspect">画素にカーソルを合わせて色を確認</div></div></section></div>
+<footer><details><summary>使い方</summary>
+<p>① 左の一覧で画像を選びます。チェックした画像は ZIP に変換後の色で保存し、それ以外は元のまま残します。</p>
+<p>②「配色」で全体の変換方法を選びます。色の見本が未設定なら「色の見本を選ぶ」から追加してください。複数の見本を組み合わせられます。</p>
+<p>③ 左ドラッグで塗り、右ドラッグで回転します。Ctrl + Z で一筆戻します。編集範囲の色分けは書き出しに含まれません。</p>
+<p>④ PNG は現在の画像を保存し、ZIP はパック全体を保存します。作業を再開するには、設定ファイルと同じ元画像・見本を読み込んでください。</p>
+<p>3D は簡易表示です。ゲーム内の着色や特殊効果は含みません。同じ画素を使う面は一緒に変わります。</p></details></footer>
+<dialog id="popup" aria-labelledby="pickTitle">
+<div class="bar"><h2 id="pickTitle">参照パレットを作る</h2><button id="close" class="compact" aria-label="閉じる">✕</button></div>
+<div class="pickGrid">
+<div><input class="wide" id="find" type="search" placeholder="アイテム名・パスで検索　例　diamond" aria-label="参照元を検索">
+<div class="bar pickRow"><small id="found"></small><label><input type="checkbox" id="itemOnly"> item のみ</label></div>
+<div id="matches"></div></div>
+<div class="combine"><div class="bar"><b id="selCount"></b><button class="compact" id="emptySel">全解除</button></div>
+<div id="chosen"></div>
+<div class="bar pickRow"><b>統合プレビュー</b><small id="totalColors"></small></div>
+<div class="swatches" id="pickPalette"></div>
+<p class="sub" id="pickNote" role="status"></p></div></div>
+<div class="bar batchFooter"><div class="row"><button id="initialRef" class="compact">自動参照に戻す</button><button id="reuse" class="compact">前回の組み合わせ</button></div>
+<div class="row"><button id="dismiss">キャンセル</button><button id="acceptRefs" class="primary">適用</button></div></div>
+</dialog>
+<dialog id="batch" aria-labelledby="batchTitle">
+<div class="bar"><h2 id="batchTitle">まとめて設定</h2><button id="batchClose" aria-label="閉じる" class="compact">✕</button></div>
+<div id="batchGrid"><div class="queryCol">
+<div class="bar"><h3>対象を絞り込む</h3><button id="justCurrent" class="compact">この画像だけ</button></div>
+<input id="query" type="search" class="wide" placeholder="名前に含む文字　例　diamond">
+<div class="split" style="margin-top:8px"><select id="matchType" aria-label="検索範囲"><option value="file">ファイル名</option><option value="path">フォルダも含む</option><option value="single">この画像だけ</option></select>
+<select id="which" aria-label="対象の選択"><option value="any">対応あり</option><option value="checked">チェック済み</option><option value="unchecked">未チェック</option><option value="edited">個別設定あり</option><option value="unlinked">未対応のみ</option></select></div>
+<div class="row" id="quick"></div>
+<div class="bar"><b id="matchCount"></b><small id="skipCount"></small></div>
+<div id="batchList"></div>
+<small id="listLegend">右の数値はグラデーションの強さです。</small>
+</div>
+<div class="changeCol"><div class="bar"><h3>変更する項目</h3><button class="compact" id="resetBatch">入力をクリア</button></div>
+<div class="brow"><span>変換方式</span><select id="bm"><option value="">変更しない</option><option value="exact">完全置換</option><option value="safe">遠い色を保護</option><option value="shade">陰影維持</option><option value="keep">元の色を維持</option><option value="inherit">全体設定に戻す</option></select></div>
+<div class="brow"><span>色差上限</span><div class="numeric"><select id="bl" aria-label="色差の操作"></select><input aria-label="色差" id="bln" type="number" min="1" max="50" value="12"></div></div>
+<div class="brow"><span>グラデーション</span><select id="bg"><option value="">変更しない</option><option value="on">ON</option><option value="off">OFF</option><option value="inherit">全体設定に戻す</option></select></div>
+<div class="brow"><span>強さ (%)</span><div class="numeric"><select id="bs" aria-label="強さの操作"></select><input aria-label="強さ" id="bsn" type="number" min="0" max="100" value="40"></div></div>
+<input aria-label="強さのスライダー" id="bslider" type="range" min="0" max="100" value="40" class="wide">
+<div class="brow"><span>方向</span><select id="ba"><option value="">変更しない</option><option value="auto">縦・横</option><option value="x">横だけ</option><option value="y">縦だけ</option><option value="inherit">全体設定に戻す</option></select></div>
+<div class="brow"><span>連続する長さ</span><select id="bnm"><option value="">変更しない</option><option value="2">2 px 以上</option><option value="3">3 px 以上</option><option value="4">4 px 以上</option><option value="6">6 px 以上</option><option value="inherit">全体設定に戻す</option></select></div>
+<div class="brow"><span>明暗の反転</span><select id="br"><option value="">変更しない</option><option value="yes">反転する</option><option value="no">反転しない</option><option value="inherit">全体設定に戻す</option></select></div>
+<div class="note" id="batchHelp"></div>
+<label class="row" style="margin-top:12px"><input type="checkbox" id="activate">対象に書き出し用のチェックを入れる</label>
+</div></div>
+<div class="bar batchFooter"><small id="batchHint" role="status"></small><div class="row"><button id="cancelBatch">キャンセル</button><button id="applyBatch" class="primary">適用</button></div></div>
+</dialog></main>
+<script>
+'use strict';
+const zh={
+ "日本語": "日本語",
+ "設定ファイル": "项目",
+ "設定を保存": "保存设置",
+ "設定を開く": "加载设置",
+ "PNG 保存": "保存 PNG",
+ "ZIP 書き出し ↓": "导出 ZIP ↓",
+ "テクスチャの色を合わせる": "为纹理重新配色",
+ "元の画像と、使いたい色が入った画像を選びます。": "选择原始纹理和提供颜色的参考图片。",
+ "色を変える画像": "原始纹理",
+ "リソースパック ZIP または PNG": "资源包 ZIP 或 PNG",
+ "選択": "选择",
+ "色の見本": "颜色来源",
+ "Minecraft の JAR、ZIP、PNG（複数可）": "Minecraft JAR、ZIP 或多张 PNG",
+ "サンプルで試す": "试用示例",
+ "ブラウザ内で処理します。ファイルは送信されません。": "所有处理都在浏览器内完成，文件不会上传。",
+ "一括設定を取り消す ↶": "撤销批量操作 ↶",
+ "テクスチャ": "纹理",
+ "すべて": "全部",
+ "選択済み": "已勾选",
+ "未対応": "未匹配",
+ "個別設定あり": "已自定义",
+ "対応あり": "已匹配",
+ "まとめて変更": "批量编辑",
+ "表示分を選択": "全选当前列表",
+ "解除": "取消勾选",
+ "チェックした画像だけ色を変更します。": "只修改已勾选的纹理。",
+ "等倍表示": "适应窗口",
+ "変換前": "原图",
+ "変換後": "效果",
+ "パレット": "调色板",
+ "自動に戻す": "自动匹配",
+ "色の見本を選ぶ": "选择参考图",
+ "色を選んで画像をなぞると、その色で塗れます。": "选择颜色后，在任意预览图上拖动即可绘制。",
+ "配色": "配色",
+ "ブラシ": "画笔",
+ "全体の変換方法": "默认配色方式",
+ "近い色だけ置換": "仅替换相近色",
+ "見本の色だけ使う": "仅使用调色板中的颜色",
+ "陰影を残す": "保留明暗",
+ "変換する色差の上限": "色差上限",
+ "小さいほど元の色を残します。": "数值越小，保留的原色越多。",
+ "グラデーション": "渐变",
+ "強さ": "强度",
+ "縦・横": "自动",
+ "横だけ": "仅水平",
+ "縦だけ": "仅垂直",
+ "2 px 以上": "至少 2 像素",
+ "3 px 以上": "至少 3 像素",
+ "4 px 以上": "至少 4 像素",
+ "6 px 以上": "至少 6 像素",
+ "明暗を反転": "反转明暗",
+ "この画像の設定": "当前纹理",
+ "この画像だけ変更": "仅调整当前纹理",
+ "変換方式": "配色方式",
+ "全体に従う": "使用默认值",
+ "遠い色を保護": "仅相近色",
+ "完全置換": "完全替换",
+ "陰影維持": "保留明暗",
+ "元の色を維持": "保留原色",
+ "数値を編集": "编辑数值",
+ "一部だけ変更するときは「ブラシ」を選びます。": "需要局部调整时，请选择“画笔”。",
+ "なぞった部分": "画笔操作",
+ "元の色を保護": "保护原色",
+ "指定を消す": "清除标记",
+ "指定色で塗る": "指定颜色",
+ "筆の範囲": "画笔范围",
+ "1 ピクセル": "单个像素",
+ "隣り合う同色": "相连的同色区域",
+ "画像全体の同色": "所有同色像素",
+ "3D の面": "3D 表面",
+ "3D のパーツ全体": "3D 部件",
+ "編集範囲を色分け": "按编辑类型高亮",
+ "一筆戻す ↶": "撤销一笔 ↶",
+ "指定を全消去": "清除全部标记",
+ "画素にカーソルを合わせて色を確認": "将指针移到像素上查看颜色",
+ "使い方": "使用说明",
+ "① 左の一覧で画像を選びます。チェックした画像は ZIP に変換後の色で保存し、それ以外は元のまま残します。": "① 在左侧选择纹理。导出的 ZIP 中只有已勾选的纹理会改变颜色，其他文件保持原样。",
+ "②「配色」で全体の変換方法を選びます。色の見本が未設定なら「色の見本を選ぶ」から追加してください。複数の見本を組み合わせられます。": "② 在“配色”中选择默认方式。未匹配的图片可通过“选择参考图”添加一张或多张参考图。",
+ "③ 左ドラッグで塗り、右ドラッグで回転します。Ctrl + Z で一筆戻します。編集範囲の色分けは書き出しに含まれません。": "③ 按住左键拖动绘制，按住右键拖动旋转。Ctrl + Z 撤销一笔。高亮标记不会导出。",
+ "④ PNG は現在の画像を保存し、ZIP はパック全体を保存します。作業を再開するには、設定ファイルと同じ元画像・見本を読み込んでください。": "④ PNG 保存当前纹理，ZIP 保存整个资源包。要继续编辑，请重新打开相同的原图和参考图，再加载设置。",
+ "3D は簡易表示です。ゲーム内の着色や特殊効果は含みません。同じ画素を使う面は一緒に変わります。": "3D 预览不含游戏内染色和特效。共用像素的表面会一起改变。",
+ "参照パレットを作る": "创建调色板",
+ "item のみ": "仅物品",
+ "全解除": "清空",
+ "統合プレビュー": "合并预览",
+ "自動参照に戻す": "自动匹配",
+ "前回の組み合わせ": "上次选择",
+ "キャンセル": "取消",
+ "適用": "应用",
+ "まとめて設定": "批量设置",
+ "対象を絞り込む": "筛选纹理",
+ "この画像だけ": "仅当前图片",
+ "ファイル名": "文件名",
+ "フォルダも含む": "包含文件夹",
+ "チェック済み": "已勾选",
+ "未チェック": "未勾选",
+ "未対応のみ": "未匹配",
+ "右の数値はグラデーションの強さです。": "右侧数值表示渐变强度。",
+ "変更する項目": "修改选项",
+ "入力をクリア": "清空输入",
+ "変更しない": "保持不变",
+ "全体設定に戻す": "使用默认设置",
+ "色差上限": "色差上限",
+ "強さ (%)": "强度 (%)",
+ "方向": "方向",
+ "連続する長さ": "连续长度",
+ "明暗の反転": "反转明暗",
+ "反転する": "反转",
+ "反転しない": "不反转",
+ "対象に書き出し用のチェックを入れる": "勾选这些纹理用于导出",
+ "名前・フォルダで検索": "搜索名称或文件夹",
+ "この画像を使うモデルを切り替え": "切换使用当前纹理的模型",
+ "同じ色が並ぶ長さ": "同色连续长度",
+ "閉じる": "关闭",
+ "アイテム名・パスで検索　例　diamond": "搜索物品名或路径，例如 diamond",
+ "参照元を検索": "搜索参考图",
+ "名前に含む文字　例　diamond": "名称包含，例如 diamond",
+ "検索範囲": "搜索范围",
+ "対象の選択": "筛选对象",
+ "色差の操作": "色差操作",
+ "色差": "色差",
+ "強さの操作": "强度操作",
+ "強さのスライダー": "强度滑块",
+ "展開サイズ超過": "解压后大小超出限制",
+ "元のファイルは ZIP または PNG を選んでください": "请选择 ZIP 或 PNG 作为原图",
+ "通常の ZIP / JAR を選択してください（ZIP64 非対応）": "请选择标准 ZIP 或 JAR，不支持 ZIP64",
+ "ZIP 目録エラー": "ZIP 目录错误",
+ "重複または非対応のパス ": "重复或不支持的路径 ",
+ "非対応の圧縮方式": "不支持此压缩方式",
+ "ZIP データの破損": "ZIP 数据损坏",
+ "ファイルが大きすぎます ": "文件过大 ",
+ "CRC 不一致 ": "CRC 不匹配 ",
+ "PNG がありません": "未找到 PNG",
+ "PNG 形式ではありません": "不是 PNG 文件",
+ "PNG サイズ上限を超えています": "PNG 尺寸超出限制",
+ "APNG は非対応です": "不支持 APNG",
+ "非対応 PNG（8bit RGBA に変換してください）": "不支持此 PNG，请转换为 8 位 RGBA",
+ "PNG 破損": "PNG 损坏",
+ "PNG フィルタ異常": "PNG 滤波器错误",
+ "参照色は 1〜8192 色までです": "请选择包含 1 至 8192 种颜色的参考图",
+ "画像の色数が多すぎます": "图片颜色过多",
+ "色差上限 ": "色差上限 ",
+ "元の色": "原色",
+ "% ・ ": "% · ",
+ "横": "水平",
+ "縦": "垂直",
+ "縦横": "自动",
+ " 反転": " 反转",
+ "　グラデーション OFF": " · 渐变关闭",
+ "対象 ": "匹配 ",
+ " 枚": " 张",
+ "参照なし ": "未匹配 ",
+ " 枚を除外": " 张已跳过",
+ "適用後の強さを表示。○ は書き出し対象外。": "显示应用后的强度。○ 表示不参与导出。",
+ " 枚ではグラデーションが無効です。必要に応じて ON を指定してください。": " 张纹理未启用渐变。需要时请选择 ON。",
+ "色差上限は「遠い色を保護」で有効です。": "色差上限仅对“仅相近色”有效。",
+ " 枚は未チェックです。": " 张未勾选。",
+ "増減は現在の値が基準です。上限と下限で止まります。": "从当前数值开始增减，不会超过上下限。",
+ "選んだ項目だけを上書きします。手塗り、保護範囲、参照先は維持します。": "仅修改已选择的选项。保留手绘、保护标记和参考图。",
+ " 枚に適用": " 张 · 应用",
+ "未対応の画像には参照先を指定してください。": "请先为未匹配的纹理指定参考图。",
+ "該当する画像がありません。": "没有匹配的纹理。",
+ "数値を範囲内の整数で入力してください。": "请输入范围内的整数。",
+ "変更したい項目を選んでください。": "请选择要修改的选项。",
+ "」を含む画像": "」匹配的纹理",
+ "絞り込み文字なし ・ 対象の全画像": "未输入关键词 · 所有符合条件的纹理",
+ "指定値にする": "设为",
+ "＋ 増やす": "＋ 增加",
+ "− 減らす": "− 减少",
+ "全体に戻す": "使用默认值",
+ " 枚に設定を適用しました。": " 张纹理已更新。",
+ "一括設定を取り消しました。さらに前の操作も取り消せます。": "已撤销批量操作。可以继续撤销更早的操作。",
+ " 枚への一括設定を取り消しました。": " 张纹理已还原。",
+ " 選択": " 已勾选",
+ " 件": " 条",
+ "　● 編集": " · 已编辑",
+ "　未対応": " · 未匹配",
+ "ファイルを選択": "选择文件",
+ "対応なし ・ 元の色を維持": "未匹配 · 保留原色",
+ "指定色で塗る　": "绘制 ",
+ "指定色": "指定颜色",
+ "手塗り": "手绘",
+ "最も近い見本の色に置き換えます。": "替换为调色板中最接近的颜色。",
+ "参照色と離れた色はそのまま残します。": "与调色板色差过大的颜色保持不变。",
+ "明るさを保って色味を変更します。参照元にない色も生じます。": "改变色调并保留亮度，可能生成调色板以外的颜色。",
+ "部分編集した場所以外は変換しません。": "只修改手动标记的部分。",
+ "この画像では無効です。": "当前纹理已禁用。",
+ " px に中間色を適用。手動指定は維持します。": " 像素已应用渐变。手动标记保持不变。",
+ " px 変更": " 像素已修改",
+ " px 指定": " 像素已标记",
+ "左ドラッグで連続編集、右ドラッグで回転。": "左键拖动绘制，右键拖动旋转。",
+ " UV を共有する面は一緒に変わります。": " 共用像素的表面会一起改变。",
+ "左右どちらの画像でも、押したままなぞって塗れます。": "在任意预览图上按住左键拖动即可绘制。",
+ " 3D では面やパーツも選べます。": " 切换到 3D 可以选择表面或部件。",
+ " 3D 表示に対応するモデルはありません。": " 没有可用的 3D 模型。",
+ " 他の画像の面は表示のみです。": " 其他纹理的表面仅供查看。",
+ " 未取得の画像が ": " 缺少 ",
+ " 枚あります。": " 张图片。",
+ " 先頭フレームを表示中。": " 正在显示第一帧。",
+ "この画像は 2D で表示します。対応モデルに切り替えると 3D に戻ります。": "当前纹理使用 2D 预览。切换到支持的模型后会自动恢复 3D。",
+ "全体": "适应窗口",
+ "参照を変更してから部分編集してください。": "请先选择参考图再进行局部编辑。",
+ "別の画像　": "其他纹理 ",
+ "　パーツ ": " · 部件 ",
+ "　手塗り ": " · 手绘 ",
+ "統合後の色数は 8192 色までです。": "合并后最多支持 8192 种颜色。",
+ " 枚　·　": " 张 · ",
+ " 色（重複を除く）": " 种颜色（已去重）",
+ " ・ 先頭 300 件を表示": " · 显示前 300 条",
+ "条件に合う画像がありません。": "没有符合条件的图片。",
+ " 枚を選択": " 张已选",
+ " 枚を適用": " 张 · 应用",
+ "色を集計中…": "正在统计颜色…",
+ "左の候補をチェックしてください。検索を変えても選択は残ります。": "勾选左侧图片。更改搜索词后仍会保留选择。",
+ " を外す": " · 移除",
+ " 色": " 种颜色",
+ "重複色と透明な画素を除いて統合します。今の画像にだけ適用します。": "合并时忽略透明像素和重复颜色。仅用于当前纹理。",
+ " 色見本は先頭 220 色です。": " 仅显示前 220 种颜色。",
+ "複数選択できるのは色の見本用の PNG だけです。": "只有 PNG 参考图支持多选。",
+ "合計 300 MB 未満の画像を指定してください。": "请选择总大小小于 300 MB 的文件。",
+ "同名の画像があります。ファイル名を変えてください。": "文件名重复，请先重命名。",
+ "PNG を選んでください。": "请选择 PNG。",
+ "複数 PNG": "多张 PNG",
+ "サンプル編集中　・　上のファイルを選ぶと自分の画像で始められます。": "示例模式 · 选择上方文件即可编辑自己的图片。",
+ "次に、色を変える画像を選んでください。": "接下来请选择原始纹理。",
+ "次に、色の見本を選んでください。": "接下来请选择颜色来源。",
+ " 枚に参照あり　／　": " 张已匹配 · ",
+ " 枚は未対応のため維持　・　元ファイルは上書きしません。": " 张未匹配并保留原色。原始文件不会被覆盖。",
+ "エラー　": "错误 · ",
+ "読み込み中…": "正在加载…",
+ "300 MB 未満のファイルを使用してください": "请选择小于 300 MB 的文件",
+ "ファイルを変更すると選択と個別設定が初期化されます。続けますか？": "切换文件会重置选择和自定义设置。是否继续？",
+ "参照のある画像をチェックしてください": "请勾选至少一张已有参考图的纹理",
+ "変換中　": "正在转换 ",
+ "。該当画像のチェックを外して再試行してください。": "。请取消勾选该图片后重试。",
+ "完了　": "完成 · ",
+ " 枚を処理し、": " 张已处理，",
+ " 枚の配色を変更しました。": " 张已重新配色。",
+ "元画像と見本を読み込んでから保存してください。": "请先加载原始纹理和参考图。",
+ "保存時と同じ元画像と見本を読み込んでください": "请重新打开保存设置时使用的原始纹理和参考图。",
+ "無効な参照画像": "无效的参考图",
+ "無効な設定": "无效的设置"
+};
+const strings={
+ "日本語": "日本語",
+ "設定ファイル": "Project",
+ "設定を保存": "Save settings",
+ "設定を開く": "Load settings",
+ "PNG 保存": "Save PNG",
+ "ZIP 書き出し ↓": "Export ZIP ↓",
+ "テクスチャの色を合わせる": "Recolor your textures",
+ "元の画像と、使いたい色が入った画像を選びます。": "Choose your original textures and a source for the new colors.",
+ "色を変える画像": "Original textures",
+ "リソースパック ZIP または PNG": "Resource pack ZIP or PNG",
+ "選択": "Browse",
+ "色の見本": "Palette source",
+ "Minecraft の JAR、ZIP、PNG（複数可）": "Minecraft JAR, ZIP or one or more PNG files",
+ "サンプルで試す": "Try a sample",
+ "ブラウザ内で処理します。ファイルは送信されません。": "Files stay in your browser. Nothing is uploaded.",
+ "一括設定を取り消す ↶": "Undo batch ↶",
+ "テクスチャ": "Textures",
+ "すべて": "All textures",
+ "選択済み": "Selected",
+ "未対応": "Unmatched",
+ "個別設定あり": "Customized",
+ "対応あり": "Matched",
+ "まとめて変更": "Batch edit",
+ "表示分を選択": "Select shown",
+ "解除": "Clear",
+ "チェックした画像だけ色を変更します。": "Only checked textures will be recolored.",
+ "等倍表示": "Fit",
+ "変換前": "Original",
+ "変換後": "Result",
+ "パレット": "Palette",
+ "自動に戻す": "Auto-match",
+ "色の見本を選ぶ": "Choose sources",
+ "色を選んで画像をなぞると、その色で塗れます。": "Select a swatch, then drag on either preview to paint.",
+ "配色": "Colors",
+ "ブラシ": "Brush",
+ "全体の変換方法": "Default color mapping",
+ "近い色だけ置換": "Replace close matches",
+ "見本の色だけ使う": "Nearest palette color",
+ "陰影を残す": "Preserve shading",
+ "変換する色差の上限": "Color distance limit",
+ "小さいほど元の色を残します。": "Lower values keep more of the original colors.",
+ "グラデーション": "Gradient",
+ "強さ": "Strength",
+ "縦・横": "Auto",
+ "横だけ": "Horizontal",
+ "縦だけ": "Vertical",
+ "2 px 以上": "2+ pixels",
+ "3 px 以上": "3+ pixels",
+ "4 px 以上": "4+ pixels",
+ "6 px 以上": "6+ pixels",
+ "明暗を反転": "Reverse shading",
+ "この画像の設定": "This texture",
+ "この画像だけ変更": "Override defaults",
+ "変換方式": "Mapping",
+ "全体に従う": "Use default",
+ "遠い色を保護": "Close matches",
+ "完全置換": "Nearest color",
+ "陰影維持": "Preserve shading",
+ "元の色を維持": "Keep original",
+ "数値を編集": "Edit values",
+ "一部だけ変更するときは「ブラシ」を選びます。": "Use the Brush tab to change individual areas.",
+ "なぞった部分": "Brush action",
+ "元の色を保護": "Protect",
+ "指定を消す": "Erase edits",
+ "指定色で塗る": "Paint",
+ "筆の範囲": "Brush scope",
+ "1 ピクセル": "Pixel",
+ "隣り合う同色": "Connected color",
+ "画像全体の同色": "Same color everywhere",
+ "3D の面": "3D face",
+ "3D のパーツ全体": "3D part",
+ "編集範囲を色分け": "Highlight edits by type",
+ "一筆戻す ↶": "Undo stroke ↶",
+ "指定を全消去": "Clear all edits",
+ "画素にカーソルを合わせて色を確認": "Hover over a pixel to inspect its color.",
+ "使い方": "Quick guide",
+ "① 左の一覧で画像を選びます。チェックした画像は ZIP に変換後の色で保存し、それ以外は元のまま残します。": "1. Select a texture in the list. The exported ZIP includes your edits on checked textures and keeps all other files intact.",
+ "②「配色」で全体の変換方法を選びます。色の見本が未設定なら「色の見本を選ぶ」から追加してください。複数の見本を組み合わせられます。": "2. Choose a mapping under Colors. For unmatched textures, use Choose sources to add one or more reference images.",
+ "③ 左ドラッグで塗り、右ドラッグで回転します。Ctrl + Z で一筆戻します。編集範囲の色分けは書き出しに含まれません。": "3. Drag to paint or right-drag to rotate. Ctrl + Z undoes a stroke. Edit highlights are excluded from exports.",
+ "④ PNG は現在の画像を保存し、ZIP はパック全体を保存します。作業を再開するには、設定ファイルと同じ元画像・見本を読み込んでください。": "4. PNG saves the current texture. ZIP saves the entire pack. To resume later, reopen the same files and load your saved settings.",
+ "3D は簡易表示です。ゲーム内の着色や特殊効果は含みません。同じ画素を使う面は一緒に変わります。": "The 3D preview omits in-game tinting and special effects. Faces that share pixels will change together.",
+ "参照パレットを作る": "Build a palette",
+ "item のみ": "Items only",
+ "全解除": "Clear all",
+ "統合プレビュー": "Combined palette",
+ "自動参照に戻す": "Auto-match",
+ "前回の組み合わせ": "Reuse last selection",
+ "キャンセル": "Cancel",
+ "適用": "Apply",
+ "まとめて設定": "Batch edit",
+ "対象を絞り込む": "Select textures",
+ "この画像だけ": "Current only",
+ "ファイル名": "Filename",
+ "フォルダも含む": "Include folders",
+ "チェック済み": "Checked",
+ "未チェック": "Unchecked",
+ "未対応のみ": "Unmatched only",
+ "右の数値はグラデーションの強さです。": "Values show gradient strength.",
+ "変更する項目": "Changes",
+ "入力をクリア": "Reset fields",
+ "変更しない": "No change",
+ "全体設定に戻す": "Use default",
+ "色差上限": "Distance limit",
+ "強さ (%)": "Strength (%)",
+ "方向": "Direction",
+ "連続する長さ": "Min. run",
+ "明暗の反転": "Reverse shading",
+ "反転する": "Reverse",
+ "反転しない": "Normal",
+ "対象に書き出し用のチェックを入れる": "Include these textures in the export",
+ "名前・フォルダで検索": "Search name or folder",
+ "この画像を使うモデルを切り替え": "Choose a model that uses this texture",
+ "同じ色が並ぶ長さ": "Minimum run of the same color",
+ "閉じる": "Close",
+ "アイテム名・パスで検索　例　diamond": "Search name or path, e.g. diamond",
+ "参照元を検索": "Search source textures",
+ "名前に含む文字　例　diamond": "Name contains, e.g. diamond",
+ "検索範囲": "Match by",
+ "対象の選択": "Filter textures",
+ "色差の操作": "Distance operation",
+ "色差": "Distance",
+ "強さの操作": "Strength operation",
+ "強さのスライダー": "Strength slider",
+ "展開サイズ超過": "Decompression limit exceeded",
+ "元のファイルは ZIP または PNG を選んでください": "Choose a ZIP or PNG for the original",
+ "通常の ZIP / JAR を選択してください（ZIP64 非対応）": "Choose a standard ZIP or JAR. ZIP64 is unsupported.",
+ "ZIP 目録エラー": "Invalid ZIP directory",
+ "重複または非対応のパス ": "Duplicate or unsupported path ",
+ "非対応の圧縮方式": "Unsupported compression",
+ "ZIP データの破損": "Corrupt ZIP data",
+ "ファイルが大きすぎます ": "File too large ",
+ "CRC 不一致 ": "CRC mismatch ",
+ "PNG がありません": "No PNG files found",
+ "PNG 形式ではありません": "Invalid PNG file",
+ "PNG サイズ上限を超えています": "PNG exceeds the size limit",
+ "APNG は非対応です": "Animated PNG is unsupported",
+ "非対応 PNG（8bit RGBA に変換してください）": "Unsupported PNG. Convert it to 8-bit RGBA.",
+ "PNG 破損": "Corrupt PNG",
+ "PNG フィルタ異常": "Invalid PNG filter",
+ "参照色は 1〜8192 色までです": "Choose a palette with 1 to 8,192 colors",
+ "画像の色数が多すぎます": "Too many colors in image",
+ "色差上限 ": "Distance ",
+ "元の色": "Original",
+ "% ・ ": "% · ",
+ "横": "horizontal",
+ "縦": "vertical",
+ "縦横": "auto",
+ " 反転": " reversed",
+ "　グラデーション OFF": " · Gradient off",
+ "対象 ": "Matches ",
+ " 枚": " images",
+ "参照なし ": "Unmatched ",
+ " 枚を除外": " skipped",
+ "適用後の強さを表示。○ は書き出し対象外。": "Preview of gradient strength. ○ means excluded from export.",
+ " 枚ではグラデーションが無効です。必要に応じて ON を指定してください。": " images have gradients disabled. Switch gradients on to use these values.",
+ "色差上限は「遠い色を保護」で有効です。": "Distance applies to close matches only.",
+ " 枚は未チェックです。": " images are unchecked.",
+ "増減は現在の値が基準です。上限と下限で止まります。": "Adjustments start from the current value and stop at the allowed limits.",
+ "選んだ項目だけを上書きします。手塗り、保護範囲、参照先は維持します。": "Only selected fields will change. Brush edits, protected pixels and source images are preserved.",
+ " 枚に適用": " images · Apply",
+ "未対応の画像には参照先を指定してください。": "Choose a palette for unmatched textures first.",
+ "該当する画像がありません。": "No matching textures.",
+ "数値を範囲内の整数で入力してください。": "Enter a whole number within the allowed range.",
+ "変更したい項目を選んでください。": "Choose a setting to change.",
+ "」を含む画像": "」 in the name",
+ "絞り込み文字なし ・ 対象の全画像": "No search term · All eligible images",
+ "指定値にする": "Set to",
+ "＋ 増やす": "+ Increase",
+ "− 減らす": "− Decrease",
+ "全体に戻す": "Use default",
+ " 枚に設定を適用しました。": " images updated.",
+ "一括設定を取り消しました。さらに前の操作も取り消せます。": "Batch undone. You can undo earlier batches too.",
+ " 枚への一括設定を取り消しました。": " images restored.",
+ " 選択": " selected",
+ " 件": " matches",
+ "　● 編集": " · Edited",
+ "　未対応": " · Unmatched",
+ "ファイルを選択": "Choose a file",
+ "対応なし ・ 元の色を維持": "No match · Original colors kept",
+ "指定色で塗る　": "Paint ",
+ "指定色": "Custom color",
+ "手塗り": "Paint",
+ "最も近い見本の色に置き換えます。": "Use the nearest color from the palette.",
+ "参照色と離れた色はそのまま残します。": "Keep colors that are too far from the palette.",
+ "明るさを保って色味を変更します。参照元にない色も生じます。": "Retain the original lightness. This can create colors outside the palette.",
+ "部分編集した場所以外は変換しません。": "Only brush edits will change this texture.",
+ "この画像では無効です。": "Disabled for this texture.",
+ " px に中間色を適用。手動指定は維持します。": " px shaded. Brush edits preserved.",
+ " px 変更": " px changed",
+ " px 指定": " px edited",
+ "左ドラッグで連続編集、右ドラッグで回転。": "Drag to paint. Right-drag to rotate.",
+ " UV を共有する面は一緒に変わります。": " Faces sharing pixels change together.",
+ "左右どちらの画像でも、押したままなぞって塗れます。": "Drag on either image to paint.",
+ " 3D では面やパーツも選べます。": " Select 3D to edit a face or part.",
+ " 3D 表示に対応するモデルはありません。": " No 3D model available.",
+ " 他の画像の面は表示のみです。": " Other textures are read-only in this view.",
+ " 未取得の画像が ": " Missing textures ",
+ " 枚あります。": " in total.",
+ " 先頭フレームを表示中。": " Showing the first frame.",
+ "この画像は 2D で表示します。対応モデルに切り替えると 3D に戻ります。": "No model for this image. 3D will resume on the next supported texture.",
+ "全体": "Fit",
+ "参照を変更してから部分編集してください。": "Choose a palette before painting.",
+ "別の画像　": "Other texture ",
+ "　パーツ ": " · Part ",
+ "　手塗り ": " · Paint ",
+ "統合後の色数は 8192 色までです。": "Combined palette exceeds 8,192 colors.",
+ " 枚　·　": " sources · ",
+ " 色（重複を除く）": " unique colors",
+ " ・ 先頭 300 件を表示": " · First 300 shown",
+ "条件に合う画像がありません。": "No matching images.",
+ " 枚を選択": " selected",
+ " 枚を適用": " sources · Apply",
+ "色を集計中…": "Collecting colors…",
+ "左の候補をチェックしてください。検索を変えても選択は残ります。": "Check images on the left. Selections persist across searches.",
+ " を外す": " · Remove",
+ " 色": " colors",
+ "重複色と透明な画素を除いて統合します。今の画像にだけ適用します。": "Duplicates and transparent pixels are omitted. Applies to this texture only.",
+ " 色見本は先頭 220 色です。": " Showing the first 220 swatches.",
+ "複数選択できるのは色の見本用の PNG だけです。": "Only palette PNGs support multi-file selection.",
+ "合計 300 MB 未満の画像を指定してください。": "Choose files totaling under 300 MB.",
+ "同名の画像があります。ファイル名を変えてください。": "Duplicate filenames. Rename the files first.",
+ "PNG を選んでください。": "Choose a PNG.",
+ "複数 PNG": "PNG set",
+ "サンプル編集中　・　上のファイルを選ぶと自分の画像で始められます。": "Sample · Choose your own files above to start a project.",
+ "次に、色を変える画像を選んでください。": "Now choose your original textures.",
+ "次に、色の見本を選んでください。": "Now choose a palette source.",
+ " 枚に参照あり　／　": " matched · ",
+ " 枚は未対応のため維持　・　元ファイルは上書きしません。": " unmatched, kept as is. Originals stay intact.",
+ "エラー　": "Error · ",
+ "読み込み中…": "Loading…",
+ "300 MB 未満のファイルを使用してください": "Choose a file under 300 MB",
+ "ファイルを変更すると選択と個別設定が初期化されます。続けますか？": "Changing files resets custom settings and selections. Continue?",
+ "参照のある画像をチェックしてください": "Select at least one texture with a palette",
+ "変換中　": "Converting ",
+ "。該当画像のチェックを外して再試行してください。": ". Uncheck this image and try again.",
+ "完了　": "Done · ",
+ " 枚を処理し、": " processed, ",
+ " 枚の配色を変更しました。": " recolored.",
+ "元画像と見本を読み込んでから保存してください。": "Open your original and palette files before saving.",
+ "保存時と同じ元画像と見本を読み込んでください": "Reopen the same original and palette files first.",
+ "無効な参照画像": "Invalid palette source",
+ "無効な設定": "Invalid settings"
+};
+let locale='ja';
+try{let saved=localStorage.getItem('palette-forge.locale');locale=['en','zh-Hans'].includes(saved)?saved:'ja'}catch{}
+function amount(n,key){
+ if(locale==='en'&&n===1)return n+({' 枚':' image',' 件':' match',' 枚　·　':' source · ',' 枚を適用':' source · Apply',' 枚に適用':' image · Apply',' 色':' color',' 色（重複を除く）':' unique color'})[key];
+ return n+tr(key)
+}
+function tr(key){return locale==='ja'?key:(locale==='en'?strings:zh)[key]??key}
+
+'use strict';
+const $=id=>document.getElementById(id), enc=new TextEncoder(),dec=new TextDecoder(), u8=n=>new Uint8Array(n),view=a=>new DataView(a.buffer,a.byteOffset,a.byteLength),sleep=()=>new Promise(r=>setTimeout(r,0)),base=n=>n.split('/').pop(),stem=n=>base(n).replace(/\.png$/i,''),msg=t=>$('info').textContent=t;
+function check(ok,t){if(!ok)throw Error(t)}
+const crcTable=Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++)i=i&1?(i>>>1)^0xedb88320:i>>>1;return i});
+function crc(a){let c=-1;for(let n of a)c=(c>>>8)^crcTable[(c^n)&255];return (~c)>>>0}
+async function stream(bytes,kind,inflate,max=67108864){
+ let reader=new Blob([bytes]).stream().pipeThrough(inflate?new DecompressionStream(kind):new CompressionStream(kind)).getReader(),out=[],size=0;
+ while(true){let {done,value}=await reader.read();if(done)break;size+=value.length;if(size>max){reader.cancel();throw Error(tr('展開サイズ超過'))}out.push(value)}
+ return new Uint8Array(await new Blob(out).arrayBuffer())
+}
+function archive(data,name,ref){
+ const files=new Map(),d=view(data),U=i=>d.getUint32(i,true),S=i=>d.getUint16(i,true);
+ if(U(0)===0x474e5089)return {name,files:new Map([[name,{read:async()=>data}]]),single:true,names:[name],id:crc(data)};
+ check(ref||!name.toLowerCase().endsWith('.jar'),tr('元のファイルは ZIP または PNG を選んでください'));
+ let end=data.length-22;while(end>=0&&end>=data.length-65557&&U(end)!==0x06054b50)end--;
+ check(end>=0&&U(end)===0x06054b50&&S(end+10)<65535,tr('通常の ZIP / JAR を選択してください（ZIP64 非対応）'));
+ let i=U(end+16);
+ for(let k=S(end+10);k--;){
+ check(U(i)===0x02014b50,tr('ZIP 目録エラー'));
+ const method=S(i+10),sum=U(i+16),cs=U(i+20),size=U(i+24),off=U(i+42),path=dec.decode(data.subarray(i+46,i+46+S(i+28)));
+ check(!files.has(path)&&!path.includes('�')&&!/(^\/|\\|(^|\/)\.\.(\/|$)|:|\x00)/.test(path),tr('重複または非対応のパス ')+path);
+ check(!(S(i+8)&1)&&[0,8].includes(method),tr('非対応の圧縮方式'));
+ const start=off+30+S(off+26)+S(off+28),raw=data.subarray(start,start+cs);
+ check(U(off)===0x04034b50&&raw.length===cs,tr('ZIP データの破損'));
+ files.set(path,{method,sum,size,raw,async read(){check(size<=33554432,tr('ファイルが大きすぎます ')+path);let bytes=method?await stream(raw,'deflate-raw',true,size):raw;check(bytes.length===size&&crc(bytes)===sum,tr('CRC 不一致 ')+path);return bytes}});
+ i+=46+S(i+28)+S(i+30)+S(i+32)
+ }
+ let names=[...files.keys()].filter(n=>/\.png$/i.test(n)&&!n.includes('__MACOSX/'));
+ if(names.some(n=>n.includes('/textures/')))names=names.filter(n=>n.includes('/textures/'));
+ check(names.length,tr('PNG がありません'));return {files,name,names:names.sort(),id:crc(data)}
+}
+function writeZip(files,changes){
+ let body=[],dir=[],offset=0,ds=0;
+ for(let [name,e] of files){
+ let b=changes.get(name),raw=b||e.raw,size=b?b.length:e.size,method=b?0:e.method,sum=b?crc(b):e.sum,n=enc.encode(name);
+ let h=u8(30),d=view(h);d.setUint32(0,0x04034b50,true);[20,2048,method,0,33].forEach((x,i)=>d.setUint16(4+2*i,x,true));[sum,raw.length,size].forEach((x,i)=>d.setUint32(14+i*4,x,true));d.setUint16(26,n.length,true);
+ let c=u8(46),v=view(c);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);c.set(h.subarray(4),6);v.setUint32(42,offset,true);body.push(h,n,raw);dir.push(c,n);offset+=30+n.length+raw.length;ds+=46+n.length
+ }
+ let end=u8(22),d=view(end);d.setUint32(0,0x06054b50,true);d.setUint16(8,files.size,true);d.setUint16(10,files.size,true);d.setUint32(12,ds,true);d.setUint32(16,offset,true);return new Blob([...body,...dir,end],{type:'application/zip'})
+}
+
+async function decode(a){
+ let d=view(a),w=d.getUint32(16),h=d.getUint32(20),depth=a[24],type=a[25],pal,alpha,parts=[];
+ check(d.getUint32(0)===0x89504e47&&d.getUint32(4)===0x0d0a1a0a,tr('PNG 形式ではありません'));check(w&&h&&w*h<=4194304&&w<=16384&&h<=16384,tr('PNG サイズ上限を超えています'));
+ for(let i=8;i+12<=a.length;){let l=d.getUint32(i),key=dec.decode(a.subarray(i+4,i+8)),b=a.subarray(i+8,i+8+l);if(key==='IDAT')parts.push(b);if(key==='PLTE')pal=b;if(key==='tRNS')alpha=b;if(key==='acTL')throw Error(tr('APNG は非対応です'));i+=12+l}
+ const channels=[1,0,3,1,2,0,4][type],stride=Math.ceil(w*depth*channels/8),step=Math.ceil(channels*depth/8);
+ check(channels&&!a[28]&&(depth===8||[0,3].includes(type)&&[1,2,4].includes(depth)),tr('非対応 PNG（8bit RGBA に変換してください）'));
+ let data=await stream(new Blob(parts),'deflate',true,(stride+1)*h),p=u8(w*h*4),t=0;
+ check(data.length===(stride+1)*h,tr('PNG 破損'));
+ for(let y=0;y<h;y++){
+ let start=y*(stride+1)+1,f=data[start-1];check(f<=4,tr('PNG フィルタ異常'));
+ for(let x=0;x<stride;x++){
+ let j=start+x,a=x>=step?data[j-step]:0,b=y?data[j-stride-1]:0,c=y&&x>=step?data[j-step-stride-1]:0;
+ let pa=Math.abs(b-c),pb=Math.abs(a-c),pc=Math.abs(a+b-2*c);
+ data[j]+=f===0?0:f===1?a:f===2?b:f===3?(a+b)>>1:pa<=pb&&pa<=pc?a:pb<=pc?b:c
+ }
+ for(let x=0;x<w;x++){
+ let j=start+x*channels;
+ if(type===0){
+ let k=(data[start+(x*depth>>3)]>>(8-depth-x*depth%8))&((1<<depth)-1),gray=Math.round(k*255/((1<<depth)-1));
+ p[t++]=gray;p[t++]=gray;p[t++]=gray;p[t++]=alpha&&view(alpha).getUint16(0)===k?0:255
+ }else if(type===3){let k=(data[start+(x*depth>>3)]>>(8-depth-x*depth%8))&((1<<depth)-1);p[t++]=pal[k*3];p[t++]=pal[k*3+1];p[t++]=pal[k*3+2];p[t++]=alpha?.[k]??255}
+ else{p[t++]=data[j];p[t++]=data[j+(channels>=3?1:0)];p[t++]=data[j+(channels>=3?2:0)];p[t++]=type===4||type===6?data[j+channels-1]:type===2&&alpha&&alpha[1]===data[j]&&alpha[3]===data[j+1]&&alpha[5]===data[j+2]?0:255}
+ }}
+ return {w,h,p}
+}
+function chunk(name,a){let c=u8(a.length+12);view(c).setUint32(0,a.length);c.set(enc.encode(name),4);c.set(a,8);view(c).setUint32(c.length-4,crc(c.subarray(4,-4)));return c}
+async function encode({w,h,p}){
+ let head=u8(13);view(head).setUint32(0,w);view(head).setUint32(4,h);head.set([8,6],8);let data=u8(h*(w*4+1));for(let y=0;y<h;y++)data.set(p.subarray(y*w*4,(y+1)*w*4),y*(w*4+1)+1);
+ return new Uint8Array(await new Blob([new Uint8Array([137,80,78,71,13,10,26,10]),chunk('IHDR',head),chunk('IDAT',await stream(data,'deflate',false)),chunk('IEND',u8(0))]).arrayBuffer())
+}
+const rgb=(p,i)=>(p[4*i]<<16)+(p[4*i+1]<<8)+p[4*i+2],hex=c=>'#'+c.toString(16).padStart(6,'0'),put=(p,i,c)=>{p[i*4]=c>>16;p[i*4+1]=c>>8;p[i*4+2]=c};
+const lin=Array.from({length:256},(_,i)=>i<=10?i/3294.6:((i/255+.055)/1.055)**2.4);
+function lab(c){
+ let r=lin[c>>16],g=lin[(c>>8)&255],b=lin[c&255],l=Math.cbrt(.41222147*r+.53633254*g+.05144599*b),m=Math.cbrt(.2119035*r+.68069955*g+.10739696*b),s=Math.cbrt(.08830246*r+.28171884*g+.6299787*b);
+ return [.21045426*l+.79361779*m-.00407205*s,1.9779985*l-2.42859221*m+.45059371*s,.02590404*l+.78277177*m-.80867577*s]
+}
+function shade(L,a,b){
+ let l=(L+.39633778*a+.21580376*b)**3,m=(L-.10556135*a-.06385417*b)**3,s=(L-.08948418*a-1.29148555*b)**3,f=x=>Math.round(255*Math.max(0,Math.min(1,x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055)));
+ return (f(4.07674166*l-3.30771159*m+.23096993*s)<<16)+(f(-1.268438*l+2.6097574*m-.3413194*s)<<8)+f(-.00419609*l-.70341861*m+1.7076147*s)
+}
+function palette({p}){let set=new Set();for(let i=0;i<p.length/4;i++)if(p[i*4+3])set.add(rgb(p,i));check(set.size&&set.size<=8192,tr('参照色は 1〜8192 色までです'));return [...set].map(c=>[c,...lab(c)]).sort((a,b)=>a[1]-b[1])}
+// Select the nearest darker and lighter palette stops in OKLab.
+// Only add intermediate shades to eligible runs; leave manual edits intact.
+function gradientOn(r){
+ return r.grad==='on'||(r.grad!=='off'&&$('gradient').checked)
+}
+function rampRuns(image,out,colors,r,eligible){
+ const {w,h,p}=image,fw=image.fw||w,fh=image.fh||h,dir=opt(r,'axis'),
+ strength=+opt(r,'strength')/100,min=+opt(r,'minimum'),stops=new Map(),lut=new Map();
+ if(!strength||colors.length<2)return 0;
+ const runs=new Uint16Array(w*h),position=new Float32Array(w*h);
+ function scan(first,step,length){
+  for(let a=0;a<length;){
+   let i=first+a*step;if(!eligible[i]){a++;continue}
+   let c=rgb(out,i),b=a+1;
+   for(;b<length;b++){let j=first+b*step;if(!eligible[j]||rgb(out,j)!==c)break}
+   let size=b-a;
+   if(size>=min){
+    let reversed=opt(r,'reverse'),lo=rgb(p,i),hi=rgb(p,first+(b-1)*step);
+    if(lo!==hi&&lab(lo)[0]<lab(hi)[0])reversed=!reversed;
+    for(let k=0;k<size;k++){let q=i+k*step;if(size>runs[q]){
+     runs[q]=size;position[q]=(reversed?-1:1)*(1-2*k/(size-1))
+    }}
+   }
+   a=b
+  }
+ }
+ if(dir!=='x')for(let x=0;x<w;x++)for(let y=0;y<h;y+=fh)scan(y*w+x,w,Math.min(h-y,fh));
+ if(dir!=='y')for(let y=0;y<h;y++)for(let x=0;x<w;x+=fw)scan(y*w+x,1,Math.min(w-x,fw));
+ function getStops(c){
+  if(stops.has(c))return stops.get(c);
+  let base=lab(c),pair=[null,null],score=[Infinity,Infinity],near=[null,null],best=[Infinity,Infinity];
+  for(let q of colors){
+   let dl=q[1]-base[0],side=dl>0?1:0;if(Math.abs(dl)<.004)continue;
+   let dc=(base[1]-q[2])**2+(base[2]-q[3])**2,d=dl*dl+dc*3;
+   if(d<best[side]){near[side]=q;best[side]=d}
+   if(dc<.012&&d<score[side]){pair[side]=q;score[side]=d}
+  }
+  if(!pair[0]&&!pair[1])pair=near;
+  let entry=[base,...pair];stops.set(c,entry);return entry
+ }
+ let changed=0;
+ for(let i=0;i<w*h;i++){
+  if(!runs[i]||!position[i])continue;
+  let c=rgb(out,i),pos=position[i],key=c*1024+Math.round(pos*255)+256;
+  let value=lut.get(key);
+  if(value===undefined){
+   let [base,dark,light]=getStops(c),q=pos>0?light:dark;
+   if(!q)continue;
+   let t=Math.abs(pos)*strength*Math.min(1,.125/Math.max(.001,Math.abs(q[1]-base[0])));
+   value=shade(...base.map((v,j)=>v+(q[j+1]-v)*t));
+   if(lut.size<65536)lut.set(key,value)
+  }
+  if(c!==value){put(out,i,value);changed++}
+ }
+ return changed
+}
+
+function recolor(image,colors,r){
+ let {w,h,p}=image,eligible=gradientOn(r)&&colors.length>1?u8(w*h):null;
+ let out=p.slice(),cache=new Map(),diff=0,mode=r.mode||$('mode').value,limit=(+opt(r,'limit')/100)**2;
+ for(let i=0;i<w*h;i++){
+ if(!p[i*4+3])continue;
+ let act=r.pix[i]??mode,c=rgb(p,i),dst=c;
+ if(typeof act==='number')dst=act;
+ else if(act!=='keep'&&colors.length){
+ let pair=cache.get(c);
+ if(!pair){
+ check((cache.size+1)*colors.length<50000000,tr('画像の色数が多すぎます'));
+ let [l,a,b]=lab(c),best=Infinity,q;
+ for(let entry of colors){let d=(entry[1]-l)**2+(entry[2]-a)**2+(entry[3]-b)**2;if(d<best){best=d;q=entry;if(!d)break}}
+ pair={allowed:best<=limit,exact:q[0],safe:best<=limit?q[0]:c,shade:best?shade(l,q[2],q[3]):c};cache.set(c,pair)
+ }
+ dst=pair[act];
+ if(eligible&&r.pix[i]===undefined&&(act!=='safe'||pair.allowed))eligible[i]=1
+ }
+ if(dst!==c){diff++;put(out,i,dst)}
+ }
+ let changed=0,tones=[];
+ if(eligible){
+  let flat=out.slice();changed=rampRuns(image,out,colors,r,eligible);
+  if(changed){diff=0;let set=new Set();for(let i=0;i<w*h;i++){
+   let c=rgb(out,i);if(c!==rgb(p,i))diff++;
+   if(set.size<22&&c!==rgb(flat,i))set.add(c)
+  }tones=[...set].sort((a,b)=>lab(a)[0]-lab(b)[0])}
+ }
+ return {w,h,p:out,diff,changed,tones}
+}
+let A,B,rows=[],cur,src,dst,ref,colors=[],history=[],act='keep',paint=0,zoom=1,want3D=false,preferredScope='cube',three=false,faces=[],hits,rot=[-.63,.32],busy=false,demo=true;
+const fresh=(n,match)=>({n,match,ref:match,more:B?.bundle?B.names.slice(1):[],on:!!match,pix:{},mode:'',grad:'',tune:{}});
+function mapFiles(){
+ discardBatches();
+ const exact=new Map(),byName=new Map();
+ function add(m,k,v){m.set(k,m.has(k)?null:v)}
+ for(let n of B?.names||[]){add(exact,n,n);add(byName,base(n),n)}
+ rows=(A?.names||[]).map(n=>{
+ let file=base(n).replace(/_3d\.png$/,'.png'),ns=n.match(/(?:^|\/)assets\/([^/]+)\/textures\//)?.[1]||'minecraft',root='assets/'+ns+'/textures/',item=root+'item/'+file,block=root+'block/'+file;
+ let match=B?.bundle?B.names[0]:B?.single?B.name:exact.get(n)||null;
+ if(!match&&B){
+ let options=[item,block].filter(x=>exact.has(x));
+ if(options.length===1)match=options[0];else if(!options.length&&!n.includes('/textures/'))match=byName.get(file)||null
+ }
+ return fresh(n,match)
+ });
+ cur=rows.find(r=>r.n.endsWith('/tools/diamond_sword_3d.png'))||rows.find(r=>r.on)||rows[0];
+}
+
+// Per-image overrides are shared by the editor, model layers and ZIP export.
+function opt(r,k){
+ return r.tune?.[k]??(k==='reverse'?$('reverse').checked:$(k).value)
+}
+function cleanTune(t){
+ let o={};if(!t)return o;
+ for(let [k,lo,hi] of [['strength',0,100],['limit',1,50]])if(Number.isInteger(t[k])&&t[k]>=lo&&t[k]<=hi)o[k]=t[k];
+ if(['auto','x','y'].includes(t.axis))o.axis=t.axis;
+ if(['2','3','4','6'].includes(t.minimum))o.minimum=t.minimum;
+ if(typeof t.reverse==='boolean')o.reverse=t.reverse;
+ return o
+}
+function effective(r){
+ let m=r.mode||$('mode').value;
+ return ({safe:tr('色差上限 ')+opt(r,'limit'),keep:tr('元の色'),exact:tr('完全置換'),shade:tr('陰影維持')})[m]+(gradientOn(r)&&m!=='keep'?'　✦ '+opt(r,'strength')+tr('% ・ ')+({x:tr('横'),y:tr('縦'),auto:tr('縦横')})[opt(r,'axis')]+' '+opt(r,'minimum')+'px'+(opt(r,'reverse')?tr(' 反転'):''):tr('　グラデーション OFF'))
+}
+const batchKeys=['bm','bg','bs','bl','ba','bnm','br'];
+let batchStack=[],lastBatch='';
+function refreshUndo(){
+ $('groupUndo').hidden=!batchStack.length;
+ $('groupMessage').textContent=lastBatch
+}
+function discardBatches(){batchStack=[];refreshUndo()}
+function resetInput(){
+ for(let id of batchKeys)$(id).value='';
+ $('activate').checked=false;$('bsn').value=$('bslider').value=$('strength').value;$('bln').value=$('limit').value
+}
+function batchRows(){
+ const q=$('query').value.trim().toLowerCase(),type=$('matchType').value,scope=$('which').value;
+ let match=rows.filter(r=>type==='single'?r===cur:(type==='file'?base(r.n):r.n).toLowerCase().includes(q));
+ let chosen=match.filter(r=>r.ref&&(scope==='any'||(scope==='checked'?r.on:scope==='unchecked'?!r.on:scope==='edited'?edited(r):false)));
+ return {chosen,skip:match.filter(r=>!r.ref).length}
+}
+function plan(r){
+ let tune={...r.tune},mode=r.mode,grad=r.grad,on=r.on||$('activate').checked;
+ if($('bm').value)mode=$('bm').value==='inherit'?'':$('bm').value;
+ if($('bg').value)grad=$('bg').value==='inherit'?'':$('bg').value;
+ for(let [id,k] of [['bs','strength'],['bl','limit'],['ba','axis'],['bnm','minimum'],['br','reverse']]){
+  let v=$(id).value;if(!v)continue;
+  if(v==='inherit')delete tune[k];
+  else if(id==='bs'||id==='bl'){
+   let num=+$(id+'n').value;
+   if(v!=='set')num=Number(opt(r,k))+(v==='add'?num:-num);
+   tune[k]=Math.max(id==='bs'?0:1,Math.min(id==='bs'?100:50,num))
+  }else tune[k]=k==='reverse'?v==='yes':v
+ }
+ return {mode,grad,on,tune}
+}
+function redrawBatch(){
+ let single=$('matchType').value==='single';if(single)$('which').value='any';
+ $('query').disabled=single;$('which').disabled=single;
+ let {chosen,skip}=batchRows(),n=chosen.length;
+ let valid=true;
+ for(let id of ['bs','bl']){
+  let op=$(id).value,input=$(id+'n');input.disabled=op==='inherit';
+  input.min=id==='bl'||['add','sub'].includes(op)?1:0;
+  if(op&&op!=='inherit'&&(input.value===''||!input.checkValidity()))valid=false
+ }
+ $('bslider').disabled=$('bs').value==='inherit';
+ for(let el of document.querySelectorAll('.brow'))el.classList.toggle('active',!!el.querySelector('select').value);
+ let pending=batchKeys.some(id=>$(id).value)||$('activate').checked;
+ $('matchCount').textContent=tr('対象 ')+n+tr(' 枚');
+ $('skipCount').textContent=skip?tr('参照なし ')+skip+tr(' 枚を除外'):'';
+ let frag=document.createDocumentFragment(),off=0,disabled=0,nonSafe=0;
+ for(let r of chosen){
+  let next=plan(r),line=document.createElement('div'),label=document.createElement('span'),val=document.createElement('small');
+  if(!next.on)off++;if(!gradientOn(next)||(next.mode||$('mode').value)==='keep')disabled++;
+  if((next.mode||$('mode').value)!=='safe')nonSafe++;
+  label.textContent=stem(r.n);val.textContent=(!next.on?'○ ':'')+(gradientOn(next)&&next.mode!=='keep'?opt(next,'strength')+'%':'OFF · '+opt(next,'strength')+'%');
+  line.title=r.n+'\n'+effective(r)+' → '+effective(next);line.append(label,val);frag.append(line)
+ }
+ $('batchList').replaceChildren(frag);
+ $('listLegend').textContent=tr('適用後の強さを表示。○ は書き出し対象外。');
+ let help=[];
+ if(disabled&&['bs','ba','bnm','br'].some(id=>$(id).value))help.push(disabled+tr(' 枚ではグラデーションが無効です。必要に応じて ON を指定してください。'));
+ if(nonSafe&&$('bl').value)help.push(tr('色差上限は「遠い色を保護」で有効です。'));
+ if(off)help.push(off+tr(' 枚は未チェックです。'));
+ if(['bs','bl'].some(id=>['add','sub'].includes($(id).value)))help.push(tr('増減は現在の値が基準です。上限と下限で止まります。'));
+ $('batchHelp').textContent=help.join(' ')||tr('選んだ項目だけを上書きします。手塗り、保護範囲、参照先は維持します。');
+ $('applyBatch').disabled=!valid||!n||!pending;
+ $('applyBatch').textContent=amount(n,' 枚に適用');
+ $('batchHint').textContent=!n?($('which').value==='unlinked'?tr('未対応の画像には参照先を指定してください。'):tr('該当する画像がありません。')):!valid?tr('数値を範囲内の整数で入力してください。'):!pending?tr('変更したい項目を選んでください。'):single?base(cur.n):$('query').value.trim()?'「'+$('query').value.trim()+tr('」を含む画像'):tr('絞り込み文字なし ・ 対象の全画像')
+}
+function openBatch(single=false){
+ resetInput();$('query').value=single?'':$('search').value;
+ $('matchType').value=single?'single':$('search').value&&shown().some(r=>!base(r.n).toLowerCase().includes($('search').value.toLowerCase()))?'path':'file';
+ $('which').value=single?'any':({yes:'checked',edit:'edited',no:'unlinked'})[$('filter').value]||'any';
+ $('quick').replaceChildren();
+ for(let word of [...new Set([...(cur?stem(cur.n).split('_').filter(x=>x.length>2):[]),'sword','pickaxe','diamond','iron'])].slice(0,5)){
+  let b=document.createElement('button');b.textContent=word;b.onclick=()=>{$('query').value=word;$('matchType').value='file';redrawBatch()};$('quick').append(b)
+ }
+ redrawBatch();$('batch').showModal();if(!single){$('query').focus();$('query').select()}
+}
+for(let id of ['bs','bl']){
+ for(let [v,label] of [['',tr('変更しない')],['set',tr('指定値にする')],['add',tr('＋ 増やす')],['sub',tr('− 減らす')],['inherit',tr('全体に戻す')]])$(id).add(new Option(label,v));
+ $(id+'n').oninput=()=>{if(!$(id).value)$(id).value='set';if(id==='bs')$('bslider').value=$('bsn').value}
+}
+$('bslider').oninput=()=>{if(!$('bs').value)$('bs').value='set';$('bsn').value=$('bslider').value};
+$('batch').oninput=redrawBatch;
+$('openBatch').onclick=()=>openBatch();
+$('own').onclick=()=>openBatch(true);
+$('justCurrent').onclick=()=>{if(!cur)return;$('matchType').value='single';$('which').value='any';redrawBatch()};
+$('resetBatch').onclick=()=>{resetInput();redrawBatch()};
+$('cancelBatch').onclick=$('batchClose').onclick=()=>$('batch').close();
+function refreshSettings(){
+ if(cur){$('local').value=cur.mode;$('gradLocal').value=cur.grad}
+ list();update();refreshUndo()
+}
+$('applyBatch').onclick=()=>{
+ if($('applyBatch').disabled)return;
+ let {chosen}=batchRows(),undo=[];
+ for(let r of chosen){
+  let old={mode:r.mode,grad:r.grad,on:r.on,tune:r.tune},next=plan(r);
+  undo.push({r,old,next});Object.assign(r,next)
+ }
+ if(undo.length){batchStack.push(undo);if(batchStack.length>15)batchStack.shift()}
+ lastBatch=chosen.length+tr(' 枚に設定を適用しました。');
+ $('batch').close();refreshSettings()
+};
+$('undoBatch').onclick=()=>{
+ let undo=batchStack.pop();if(!undo)return;
+ for(let {r,old,next} of undo)for(let k of ['mode','grad','on','tune'])if(r[k]===next[k]&&old[k]!==next[k])r[k]=old[k];
+ lastBatch=tr('一括設定を取り消しました。さらに前の操作も取り消せます。');refreshSettings();
+ if(!batchStack.length)msg(undo.length+tr(' 枚への一括設定を取り消しました。'))
+};
+
+function shown(){let f=$('filter').value,q=$('search').value.toLowerCase();return rows.filter(r=>r.n.toLowerCase().includes(q)&&(!f||(f==='yes'?r.on:f==='no'?!r.ref:f==='auto'?!!r.ref:edited(r))))}
+function edited(r){return Object.keys(r.tune||{}).length||r.grad||r.mode||r.match!==r.ref||refKey(r)!==JSON.stringify(initialOf(r))||Object.keys(r.pix).length}
+function list(scroll=false){
+ let items=shown(),frag=document.createDocumentFragment(),selected;
+ $('count').textContent=rows.filter(r=>r.on).length+' / '+rows.length+tr(' 選択');$('shown').textContent=amount(items.length,' 件');
+ for(let r of items){
+ let el=document.createElement('div'),box=document.createElement('input'),label=document.createElement('div'),note=document.createElement('small');el.className='file'+(r===cur?' on':'');el.title=r.n+'\n'+effective(r);box.type='checkbox';box.checked=r.on;box.disabled=!r.ref;box.onclick=e=>{e.stopPropagation();r.on=box.checked;list();if(three)update()};el.onclick=()=>run(()=>select(r));
+ label.textContent=stem(r.n);note.textContent=(r.n.split('/').at(-2)||'PNG')+(edited(r)?tr('　● 編集'):'')+(!r.ref?tr('　未対応'):'');label.append(note);el.append(box,label);frag.append(el);if(r===cur)selected=el
+ }
+ $('list').replaceChildren(frag);if(selected&&scroll)$('list').scrollTop=selected.offsetTop-$('list').offsetTop-50
+}
+
+async function select(r,reset=true){
+ status();
+ if(three)preferredScope=$('scope').value;
+ cur=r;history=[];three=false;zoom=1;faces=[];$('variant').hidden=true;$('gradLocal').value=r?.grad||'';src=dst=ref=null;colors=[];list(reset);
+ $('custom').open=false;
+ $('title').textContent=r?stem(r.n):tr('ファイルを選択');$('path').textContent=r?.n||'';$('local').value=r?.mode||'';
+ $('refname').textContent=r?.ref||tr('対応なし ・ 元の色を維持');$('palette').replaceChildren();$('refChips').replaceChildren();$('legend').hidden=true;
+ for(let id of ['before','after'])$(id).width=1;
+ $('size').textContent=$('diff').textContent='';$('model').disabled=true;$('png').disabled=true;
+ $('export').disabled=!A||A.single||demo;$('choose').disabled=!B||!r||B.single;$('auto').disabled=!B||!r;
+ $('undo').disabled=true;$('hint').textContent='';$('marked').textContent='';$('inspect').textContent=tr('画素にカーソルを合わせて色を確認');
+ $('own').disabled=!r?.ref;$('effective').textContent='';
+ if(!r){$('tintStats').hidden=true;return}
+ src=await readImg(A,r.n);faces=await geometry(r.n);$('model').disabled=!faces.length;
+ if(r.ref){
+ let paths=refsOf(r),result=await combined(paths,true);
+ colors=result.colors;showRefs(paths,result.thumbs);
+ for(let [c] of colors){let b=document.createElement('button');b.style.background=hex(c);b.title=hex(c);b.onclick=()=>pick(c);$('palette').append(b)}
+ if(colors.length)pick(colors[0][0],false);if(act==='paint')setAct('keep')
+ }
+ $('png').disabled=false;$('scope').querySelectorAll('option').forEach(o=>o.disabled=['face','cube'].includes(o.value)&&!faces.length);
+ three=want3D&&!!faces.length;
+ if(three)$('scope').value=preferredScope;
+ else if(['face','cube'].includes($('scope').value))$('scope').value='pixel';update()
+}
+function pick(c,toggle=true){paint=c;$('tools').lastElementChild.textContent=tr('指定色で塗る　')+hex(c);for(let el of $('palette').children)el.classList.toggle('pick',el.title===hex(c));if(toggle){panel(true);setAct('paint');if($('mask').checked)update()}}
+function setAct(x){act=x;for(let el of $('tools').children)el.classList.toggle('on',el.dataset.act===act)}
+
+const categoryNames={keep:'元の色を保護',exact:'完全置換',shade:'陰影維持',paint:'指定色'};
+const batchWords=['変更しない','指定値にする','＋ 増やす','− 減らす','全体に戻す'];
+const categories={
+ keep:[0x3ed8ff,tr('元の色を保護')],exact:[0xffbb49,tr('完全置換')],shade:[0xb59aff,tr('陰影維持')],paint:[0xff639c,tr('指定色')]
+};
+for(let t of $('tools').children)if(categories[t.dataset.act])t.style.setProperty('--tool',hex(categories[t.dataset.act][0]));
+function paintMark(i,swatch){
+ if(i<swatch.length)return swatch[i];
+ let theta=(i*2.3999632297)%(2*Math.PI);
+ return shade(.61+(i%3)*.087,.165*Math.cos(theta),.165*Math.sin(theta))
+}
+function editOverlay(){
+ let active=$('mask').checked;$('legend').hidden=!active;
+ $('tools').lastElementChild.style.setProperty('--tool',hex(categories.paint[0]));
+ if(!active)return dst;
+ let out={...dst,p:dst.p.slice()},counts=new Map(),labels=new Map(),swatch=[0xff639c,0x65eb8b,0xff7855,0xe3ef66,0x3d8afa,0xf556ef,0x3ce5c2,0xf9faff],index=0;
+ for(let item of Object.values(cur.pix))counts.set(item,(counts.get(item)||0)+1);
+ $('legend').replaceChildren();
+ for(let item of ['keep','exact','shade',...Array.from(counts.keys()).filter(v=>typeof v==='number')]){
+  let fixed=typeof item==='string',color=fixed?categories[item][0]:paintMark(index++,swatch);
+  labels.set(item,color);
+  if(item===paint)$('tools').lastElementChild.style.setProperty('--tool',hex(color));
+  let line=document.createElement('div'),mark=document.createElement('i'),count=document.createElement('small');
+  line.className='line';mark.className='legendDot';mark.style.background=hex(color);
+  line.append(mark,fixed?categories[item][1]:tr('手塗り'));
+  if(!fixed){
+   let orig=document.createElement('i'),code=document.createElement('code');
+   orig.className='legendDot';orig.style.background=code.textContent=hex(item);line.append(orig,code)
+  }
+  count.textContent=(counts.get(item)||0)+' px';line.append(count);$('legend').append(line)
+ }
+ for(let i in cur.pix)put(out.p,+i,labels.get(cur.pix[i]));
+ return out
+}
+
+function update(){
+ $('threshold').textContent=$('limit').value;$('range').classList.toggle('hide',$('mode').value!=='safe');
+ $('modeHelp').textContent=({exact:tr('最も近い見本の色に置き換えます。'),safe:tr('参照色と離れた色はそのまま残します。'),shade:tr('明るさを保って色味を変更します。参照元にない色も生じます。'),keep:tr('部分編集した場所以外は変換しません。')})[$('mode').value];
+ $('own').disabled=!cur?.ref;$('effective').textContent=cur?effective(cur):'';
+ if(!src)return;dst=recolor(src,colors,cur);
+ $('gradControls').hidden=!$('gradient').checked;
+ $('power').textContent=$('strength').value+'%';
+ $('tintStats').hidden=!gradientOn(cur);$('gradInfo').textContent=!gradientOn(cur)?tr('この画像では無効です。'):dst.changed+tr(' px に中間色を適用。手動指定は維持します。');
+ $('tones').replaceChildren();
+ for(let c of dst.tones){let el=document.createElement('span');el.style.cssText='width:10px;height:16px;border-radius:2px;background:'+hex(c);el.title=hex(c);$('tones').append(el)}
+ $('variant').hidden=!three||$('variant').options.length<2;$('size').textContent=src.w+' × '+src.h;$('diff').textContent=dst.diff+tr(' px 変更');
+ $('marked').textContent=Object.keys(cur.pix).length+tr(' px 指定');$('undo').disabled=!history.length;
+ $('hint').textContent=three?tr('左ドラッグで連続編集、右ドラッグで回転。')+tr(' UV を共有する面は一緒に変わります。'):tr('左右どちらの画像でも、押したままなぞって塗れます。')+(faces.length?tr(' 3D では面やパーツも選べます。'):tr(' 3D 表示に対応するモデルはありません。'));
+ if(three){
+ if(extras.length)$('hint').textContent+=tr(' 他の画像の面は表示のみです。');
+ if(missing)$('hint').textContent+=tr(' 未取得の画像が ')+missing+tr(' 枚あります。');
+ if(src.fh<src.h||src.fw<src.w)$('hint').textContent+=tr(' 先頭フレームを表示中。')
+ }else if(want3D&&!faces.length)$('hint').textContent=tr('この画像は 2D で表示します。対応モデルに切り替えると 3D に戻ります。');
+ $('model').classList.toggle('on',three);$('uv').classList.toggle('on',!three);
+ let show=editOverlay();
+ if(three)render(show);else{blit($('before'),src);blit($('after'),show)}resize()
+}
+function blit(c,{w,h,p}){c.width=w;c.height=h;c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(p),w,h),0,0)}
+function resize(){for(let id of ['before','after']){let c=$(id),s=c.parentElement,z=Math.min((s.clientWidth-12)/c.width,(s.clientHeight-12)/c.height)*zoom;c.style.width=c.width*z+'px';c.style.height=c.height*z+'px';s.style.justifyContent=c.width*z>s.clientWidth?'start':'center';s.style.alignItems=c.height*z>s.clientHeight?'start':'center'}$('fit').textContent=zoom===1?tr('全体'):Math.round(zoom*100)+'%'}
+window.onresize=resize;
+
+function turn(p,axis,t,o=[0,0,0]){
+ let i=(axis+1)%3,j=(axis+2)%3,a=p[i]-o[i],b=p[j]-o[j],q=p.slice();
+ q[i]=a*Math.cos(t)-b*Math.sin(t)+o[i];q[j]=a*Math.sin(t)+b*Math.cos(t)+o[j];return q
+}
+// Build a reverse index once so shared textures can be viewed on each model.
+function resolveTexture(m,name){
+ for(let i=0;i<12&&name?.startsWith('#');i++)name=m.textures?.[name.slice(1)];
+ return typeof name==='string'&&!name.startsWith('#')?name:null
+}
+function texturePath(model,key){
+ let prefix=model.slice(0,model.lastIndexOf('assets/'));
+ let [ns,path]=key.includes(':')?key.split(':'):['minecraft',key];
+ return prefix+'assets/'+ns+'/textures/'+path+'.png'
+}
+async function indexModels(){
+ if(A.index)return;
+ A.index=new Map();
+ for(let [model,entry] of A.files){
+  if(!model.includes('/models/')||!model.endsWith('.json')||entry.size>2000000)continue;
+  try{
+   let m=JSON.parse(dec.decode(await entry.read()));if(!m.elements?.length)continue;
+   let keys=new Set();
+   for(let e of m.elements)for(let f of Object.values(e.faces||{})){
+    let name=resolveTexture(m,f.texture);if(name)keys.add(texturePath(model,name))
+   }
+   for(let key of keys){if(!A.index.has(key))A.index.set(key,[]);A.index.get(key).push(model)}
+  }catch{}
+ }
+}
+async function readImg(pack,n){
+ let im=await decode(await pack.files.get(n).read());
+ im.fw=im.w;im.fh=im.h;im.x0=im.y0=0;
+ let entry=pack.files.get(n+'.mcmeta');
+ if(entry)try{
+  let a=JSON.parse(dec.decode(await entry.read())).animation;
+  if(a){
+   let fw=a.width??(a.height?im.w:Math.min(im.w,im.h)),fh=a.height??(a.width?im.h:Math.min(im.w,im.h));
+   let num=a.frames?.[0]?.index??a.frames?.[0]??0;
+   if(Number.isInteger(fw)&&Number.isInteger(fh)&&fw>0&&fh>0&&!(im.w%fw)&&!(im.h%fh)){
+    im.fw=fw;im.fh=fh;
+    if(Number.isInteger(num)&&num>=0&&num<im.w*im.h/(fw*fh)){im.x0=num%(im.w/fw)*fw;im.y0=Math.floor(num/(im.w/fw))*fh}
+   }
+  }
+ }catch{}
+ return im
+}
+let extras=[],selectedModels=new Map(),missing=0;
+async function geometry(n){
+ extras=[];missing=0;
+ let menu=$('variant');menu.replaceChildren();menu.hidden=true;
+ if(A.single||!n.includes('/textures/'))return [];
+ await indexModels();
+ let paths=(A.index.get(n)||[]).slice().sort((a,b)=>{
+  let rank=x=>base(x)===stem(n)+'.json'?0:base(x)===stem(n)+'_3d.json'?1:2;
+  return rank(a)-rank(b)||a.length-b.length
+ });
+ if(!paths.length)return [];
+ for(let path of paths)menu.add(new Option(base(path).slice(0,-5),path));
+ if(paths.includes(selectedModels.get(n)))menu.value=selectedModels.get(n);
+ let path=menu.value;
+ try{
+ let m=JSON.parse(dec.decode(await A.files.get(path).read())),out=[],textures=new Map([[n,{image:src,active:true}]]);
+ const corners={north:[3,2,0,1],south:[6,7,5,4],east:[7,3,1,5],west:[2,6,4,0],up:[2,3,7,6],down:[4,5,1,0]};
+ if(!m.elements||m.elements.length>1500)return [];
+ for(let [cube,e] of m.elements.entries()){
+ let pts=Array.from({length:8},(_,k)=>{
+ let p=[0,1,2].map((x,i)=>(k&(1<<i)?e.to:e.from)[i]),r=e.rotation;
+ if(r){
+  let origin=r.origin||[8,8,8];
+  if(['x','y','z'].includes(r.axis)){
+   let ax='xyz'.indexOf(r.axis),theta=r.angle*Math.PI/180;
+   p=turn(p,ax,theta,origin);
+   if(r.rescale&&Math.abs(Math.cos(theta))>.01)p=p.map((v,i)=>i===ax?v:origin[i]+(v-origin[i])/Math.abs(Math.cos(theta)))
+  }else for(let i=0;i<3;i++)if(r['xyz'[i]])p=turn(p,i,r['xyz'[i]]*Math.PI/180,origin)
+ }
+ return p
+ });
+ for(let [dir,f] of Object.entries(e.faces||{})){
+ let name=resolveTexture(m,f.texture);
+ if(!name||!f.uv||!Object.hasOwn(corners,dir))continue;
+ let target=texturePath(path,name);
+ if(!textures.has(target)){
+  let pack=A.files.has(target)?A:B?.files.has(target)?B:null,tex=null;
+  if(pack)try{
+   let image=await readImg(pack,target),r=pack===A?rows.find(row=>row.n===target):null;
+   tex={image,r,target,colors:[]};extras.push(tex);
+   if(r?.ref)tex.colors=(await combined(refsOf(r))).colors
+  }catch{}
+  if(!tex)missing++;textures.set(target,tex)
+ }
+ let tex=textures.get(target);if(!tex)continue;
+ let im=tex.image,uv=f.uv.map((v,i)=>v*(i%2?im.fh:im.fw)/16+(i%2?im.y0:im.x0));
+ if(!uv.every(Number.isFinite))continue;
+ let [a,b,c,d]=uv,coords=[[a,b],[c,b],[c,d],[a,d]],k=(f.rotation||0)/90;
+ out.push({cube,tex,uv,pts:corners[dir].map(i=>pts[i]),coords:coords.map((_,i)=>coords[(i-k+4)%4])})
+ }}
+ if(out.length){
+ let all=out.flatMap(f=>f.pts),center=[0,1,2].map(i=>{let arr=all.map(p=>p[i]);return (Math.min(...arr)+Math.max(...arr))/2}),radius=Math.max(.01,...all.map(p=>Math.hypot(...p.map((x,i)=>x-center[i]))));
+ for(let f of out)f.pts=f.pts.map(p=>p.map((x,i)=>(x-center[i])/radius))
+ }return out
+ }catch{return []}
+}
+const R=420;
+function render(show){
+ let depth=new Float32Array(R*R).fill(-Infinity),left=u8(R*R*4),right=left.slice();hits=new Int32Array(R*R*2).fill(-1);
+ for(let tex of extras)tex.result=tex.r?.on&&tex.colors.length?recolor(tex.image,tex.colors,tex.r):tex.image;
+ for(let [fi,f] of faces.entries()){
+ let im=f.tex.image,preview=f.tex.active?show:f.tex.result;
+ let pts=f.pts.map(p=>{let [x,y,z]=turn(turn(p,1,rot[0]),0,rot[1]);return [R*(.5+.47*x),R*(.5-.47*y),z]});
+ let [a,b,,d]=pts,dx=b[0]-a[0],dy=b[1]-a[1],ex=d[0]-a[0],ey=d[1]-a[1],det=dx*ey-dy*ex;// The projected basis uses screen Y down. Negative area is a back
+ // face, including the near side of inside-out outline shells.
+ if(det<.001)continue;
+ let xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),[u,v,,t]=f.coords;
+ let minx=Math.max(0,Math.floor(Math.min(...xs))),maxx=Math.min(R,Math.ceil(Math.max(...xs))),maxy=Math.min(R,Math.ceil(Math.max(...ys)));
+ for(let y=Math.max(0,Math.floor(Math.min(...ys)));y<maxy;y++)for(let x=minx;x<maxx;x++){
+ let X=x+.5-a[0],Y=y+.5-a[1],s=(X*ey-Y*ex)/det,k=(Y*dx-X*dy)/det;
+ if(s<0||s>=1||k<0||k>=1)continue;
+ let z=a[2]+s*(b[2]-a[2])+k*(d[2]-a[2]),i=y*R+x;if(z<depth[i])continue;
+ let l=Math.floor(u[0]+s*(v[0]-u[0])+k*(t[0]-u[0])),h=Math.floor(u[1]+s*(v[1]-u[1])+k*(t[1]-u[1]));
+ let j=h*im.w+l;if(l<0||l>=im.w||h<0||h>=im.h||!im.p[j*4+3])continue;
+ depth[i]=z;hits[i*2]=fi;hits[i*2+1]=f.tex.active?j:-1;
+ put(left,i,rgb(im.p,j));put(right,i,rgb(preview.p,j));left[4*i+3]=right[4*i+3]=im.p[4*j+3]
+ }}
+ blit($('before'),{w:R,h:R,p:left});blit($('after'),{w:R,h:R,p:right})
+}
+function snapshot(){history.push({pix:{...cur.pix},on:cur.on});if(history.length>25)history.shift()}
+function edit(i,fi,g=null){
+ let {w,h,p}=src;if(i<0||!p[4*i+3])return;if(!cur.ref){msg(tr('参照を変更してから部分編集してください。'));return}
+ let c=rgb(p,i),scope=g?.scope||$('scope').value,indices=new Set([i]);
+ if(scope==='color'){for(let j=0;j<w*h;j++)if(p[j*4+3]&&rgb(p,j)===c)indices.add(j)}
+ if(scope==='fill')for(let j of indices)for(let q of [j-w,j+w,j%w?j-1:-1,j%w<w-1?j+1:-1])if(p[q*4+3]&&rgb(p,q)===c)indices.add(q);
+ if(fi>=0&&['face','cube'].includes(scope))for(let f of faces){
+ if(!f.tex.active)continue;
+ if(scope==='face'?f!==faces[fi]:f.cube!==faces[fi].cube)continue;
+ let [a,b,c,d]=f.uv;for(let y=Math.max(0,Math.floor(Math.min(b,d)));y<Math.min(h,Math.max(b,d));y++)for(let x=Math.max(0,Math.floor(Math.min(a,c)));x<Math.min(w,Math.max(a,c));x++)if(p[(y*w+x)*4+3])indices.add(y*w+x)
+ }
+ if(g){for(let j of indices)g.seen.add(j)}
+ let target=act==='clear'?undefined:act==='paint'?paint:act;
+ if(cur.on&&[...indices].every(j=>cur.pix[j]===target))return;
+ if(!g||!g.dirty)snapshot();
+ for(let j of indices)if(act==='clear')delete cur.pix[j];else cur.pix[j]=act==='paint'?paint:act;
+ cur.on=true;if(g){g.dirty=true;deferPaint()}else{list();update()}
+}
+
+// A stroke owns one history entry. In 3D, sample the hit buffer along the
+// screen path to avoid linking unrelated UV islands across a face boundary.
+let gesture=null,paintFrame=0;
+function point(c,e){
+ let r=c.getBoundingClientRect();
+ return [Math.floor((e.clientX-r.left)*c.width/r.width),Math.floor((e.clientY-r.top)*c.height/r.height)]
+}
+function at(c,x,y){
+ if(x<0||y<0||x>=c.width||y>=c.height)return [-1,-1];
+ let i=y*c.width+x;return three?[hits[2*i+1],hits[2*i]]:[i,-1]
+}
+function deferPaint(){
+ if(!paintFrame)paintFrame=requestAnimationFrame(()=>{paintFrame=0;update()})
+}
+function strokePath(g,point){
+ let [x0,y0]=g.last,[x1,y1]=point;g.last=point;
+ let n=Math.max(1,Math.abs(x1-x0),Math.abs(y1-y0));
+ for(let k=0;k<=n;k++){
+  let x=Math.round(x0+(x1-x0)*k/n),y=Math.round(y0+(y1-y0)*k/n);
+  let [i,fi]=at(g.c,x,y);if(i<0||g.seen.has(i)&&!['cube','face'].includes(g.scope))continue;
+  if(fi>=0&&['cube','face'].includes(g.scope)){
+   let key=g.scope==='cube'?faces[fi].cube:fi;if(g.regions.has(key))continue;g.regions.add(key)
+  }
+  edit(i,fi,g)
+ }
+}
+function beginPaint(g){
+ if(gesture!==g)return;
+ g.state='draw';panel(true);g.c.classList.add('drawing');strokePath(g,g.last)
+}
+function advance(g,e){
+ if(!g||g.id!==e.pointerId)return;
+ if(g.state==='draw'){strokePath(g,point(g.c,e));return}
+ let x=e.clientX-g.x,y=e.clientY-g.y;
+ if(g.state==='rotate'){rot=[g.angle[0]+x*.012,g.angle[1]+y*.012];deferPaint()}
+}
+function endGesture(e,cancel=false){
+ let g=gesture;if(!g||(e&&e.pointerId!==g.id))return;
+ 
+ if(!cancel&&e){
+  advance(g,e);
+
+ }
+ gesture=null;g.c.classList.remove('drawing','rotating');
+ if(g.c.hasPointerCapture(g.id))g.c.releasePointerCapture(g.id);
+ if(paintFrame){cancelAnimationFrame(paintFrame);paintFrame=0}
+ if(g.dirty)list();
+ if(g.dirty||g.state==='rotate')update()
+}
+for(let id of ['before','after']){
+ let c=$(id);
+ c.oncontextmenu=e=>e.preventDefault();
+ c.onpointerdown=e=>{
+  if(gesture||!dst||busy||(!three&&e.button!==0)||![0,2].includes(e.button))return;
+  e.preventDefault();c.setPointerCapture(e.pointerId);
+  let g=gesture={id:e.pointerId,c,x:e.clientX,y:e.clientY,angle:rot.slice(),last:point(c,e),scope:$('scope').value,state:'start',seen:new Set(),regions:new Set(),dirty:false};
+  if(three&&e.button===2){g.state='rotate';c.classList.add('rotating')}
+  else beginPaint(g)
+ };
+ c.onpointermove=e=>{
+  if(!dst||busy)return;
+  if(gesture){
+   if(gesture.c!==c||gesture.id!==e.pointerId)return;
+   let samples=e.getCoalescedEvents?.();
+   if(samples?.length)for(let sample of samples)advance(gesture,sample);
+   advance(gesture,e)
+  }
+  let [i,fi]=at(c,...point(c,e));let mark=cur.pix[i];
+  if(i<0&&fi>=0)$('inspect').textContent=tr('別の画像　')+base(faces[fi].tex.target);
+  if(i>=0&&src.p[4*i+3])$('inspect').textContent='('+i%src.w+', '+Math.floor(i/src.w)+')　'+hex(rgb(src.p,i))+' → '+hex(rgb(dst.p,i))+(fi>=0?tr('　パーツ ')+(faces[fi].cube+1):'')+(mark===undefined?'':typeof mark==='number'?tr('　手塗り ')+hex(mark):'　'+categories[mark][1])
+ };
+ c.onpointerup=e=>endGesture(e);
+ c.onpointercancel=c.onlostpointercapture=e=>endGesture(e,true)
+}
+window.addEventListener('blur',()=>endGesture(null,true));
+window.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&!busy&&!gesture&&!document.querySelector('dialog[open]')&&!e.target.matches('input,select,textarea')){
+  e.preventDefault();$('undo').click()
+ }
+});
+
+
+$('model').onclick=()=>{if(!faces.length)return;want3D=three=true;zoom=1;$('scope').value=preferredScope;update()};
+$('uv').onclick=()=>{if(three)preferredScope=$('scope').value;want3D=three=false;zoom=1;if(['cube','face'].includes($('scope').value))$('scope').value='pixel';update()};
+$('scope').onchange=()=>{if(['cube','face'].includes($('scope').value)){want3D=three=true;zoom=1;update()}};
+ $('variant').onchange=()=>run(async()=>{selectedModels.set(cur.n,$('variant').value);faces=await geometry(cur.n);three=want3D&&!!faces.length;update()});
+ for(let id of ['gradient','axis','minimum','reverse','strength'])$(id).oninput=update;
+ $('gradLocal').onchange=()=>{if(cur){cur.grad=$('gradLocal').value;cur.on=!!cur.ref;update();list()}};
+for(let el of $('tools').children)el.onclick=()=>setAct(el.dataset.act);
+$('undo').onclick=()=>{if(history.length){Object.assign(cur,history.pop());update();list()}};
+$('reset').onclick=()=>{if(cur){snapshot();cur.pix={};list();update()}};
+$('plus').onclick=()=>{zoom=Math.min(zoom*1.5,16);resize()};$('minus').onclick=()=>{zoom=Math.max(zoom/1.5,.5);resize()};$('fit').onclick=()=>{zoom=1;resize()};
+$('search').oninput=$('filter').onchange=()=>{list();$('list').scrollTop=0};
+for(let id of ['all','none'])$(id).onclick=()=>{for(let r of shown())r.on=!!r.ref&&id==='all';list();if(three)update()};
+$('mode').onchange=$('limit').oninput=$('mask').onchange=update;
+$('local').onchange=()=>{if(cur){cur.mode=$('local').value;cur.on=!!cur.ref;list();update()}};
+
+// All consumers use the same ordered set of source paths.
+const refsOf=r=>r?.ref?[r.ref,...(r.more||[])]:[];
+const initialOf=r=>B?.bundle?B.names.slice():r?.match?[r.match]:[];
+const refKey=r=>JSON.stringify(refsOf(r));
+let priorRefs=[],selection=new Set(),rev=0,thumbQueue=Promise.resolve();
+function flushRefs(){priorRefs=[];selection.clear();rev++;observer.disconnect()}
+async function combined(paths,withThumbs=false){
+ let map=new Map(),thumbs=[];
+ for(let name of paths){
+  let img=await readImg(B,name);
+  if(withThumbs)thumbs.push(thumb(img));
+  for(let q of palette(img))map.set(q[0],q);
+  check(map.size<=8192,tr('統合後の色数は 8192 色までです。'))
+ }
+ return {colors:[...map.values()].sort((a,b)=>a[1]-b[1]),thumbs}
+}
+function thumb(img){
+ let c=document.createElement('canvas'),size=Math.min(64,Math.max(img.fw,img.fh)),scale=size/Math.max(img.fw,img.fh);
+ let w=Math.max(1,Math.round(img.fw*scale)),h=Math.max(1,Math.round(img.fh*scale)),p=u8(w*h*4);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  let i=y*w+x,j=(img.y0+Math.floor(y*img.fh/h))*img.w+img.x0+Math.floor(x*img.fw/w);
+  put(p,i,rgb(img.p,j));p[4*i+3]=img.p[4*j+3]
+ }
+ blit(c,{w,h,p});return c
+}
+function showRefs(paths,images){
+ $('refname').textContent=amount(paths.length,' 枚　·　')+amount(colors.length,' 色（重複を除く）');
+ $('refChips').replaceChildren();
+ paths.forEach((n,i)=>{
+  let tag=document.createElement('div'),title=document.createElement('span');
+  tag.className='refChip';title.textContent=stem(n);tag.title=n;tag.append(images[i],title);$('refChips').append(tag)
+ })
+}
+const observer=new IntersectionObserver(entries=>{
+ for(let {target,isIntersecting} of entries)if(isIntersecting){
+  observer.unobserve(target);
+  thumbQueue=thumbQueue.then(async()=>{
+   if(!target.isConnected||!$('popup').open)return;
+   try{let img=await readImg(B,target.dataset.n);if(target.isConnected)target.replaceWith(thumb(img))}catch{}
+  })
+ }
+},{root:$('matches'),rootMargin:'70px'});
+function nameElement(n){
+ let label=document.createElement('span'),path=document.createElement('small');
+ label.textContent=stem(n);path.textContent=n.includes('/')?n.slice(0,n.lastIndexOf('/')).split('/textures/').pop():'PNG';label.append(path);return label
+}
+function matches(){
+ observer.disconnect();let q=$('find').value.trim().toLowerCase(),a=B.names.filter(n=>(!$('itemOnly').checked||n.includes('/textures/item/'))&&n.toLowerCase().includes(q));
+ a.sort((x,y)=>Number(stem(y).toLowerCase().startsWith(q))-Number(stem(x).toLowerCase().startsWith(q)));
+ $('matches').replaceChildren();$('matches').scrollTop=0;
+ $('found').textContent=amount(a.length,' 件')+(a.length>300?tr(' ・ 先頭 300 件を表示'):'');
+ for(let n of a.slice(0,300)){
+  let line=document.createElement('label'),cb=document.createElement('input'),c=document.createElement('canvas');
+  line.title=n;cb.type='checkbox';cb.checked=selection.has(n);cb.dataset.n=c.dataset.n=n;
+  cb.onchange=()=>{if(cb.checked)selection.add(n);else selection.delete(n);review()};
+  line.append(cb,c,nameElement(n));line.classList.toggle('on',cb.checked);$('matches').append(line);observer.observe(c)
+ }
+ if(!a.length)$('matches').textContent=tr('条件に合う画像がありません。')
+}
+async function review(){
+ let version=++rev,names=[...selection];
+ for(let box of $('matches').querySelectorAll('input')){
+  box.checked=selection.has(box.dataset.n);box.parentElement.classList.toggle('on',box.checked)
+ }
+ $('chosen').replaceChildren();$('pickPalette').replaceChildren();
+ $('selCount').textContent=names.length+tr(' 枚を選択');$('totalColors').textContent='';
+ $('acceptRefs').disabled=true;$('acceptRefs').textContent=amount(names.length,' 枚を適用');
+ $('pickNote').textContent=names.length?tr('色を集計中…'):tr('左の候補をチェックしてください。検索を変えても選択は残ります。');
+ if(!names.length)return;
+ let slots=[];
+ for(let n of names){
+  let b=document.createElement('button'),c=document.createElement('canvas');
+  b.title=n+tr(' を外す');b.append(c,nameElement(n),'×');slots.push(c);
+  b.onclick=()=>{selection.delete(n);review()};$('chosen').append(b)
+ }
+ try{
+  let result=await combined(names,true);if(rev!==version)return;
+  slots.forEach((s,i)=>s.replaceWith(result.thumbs[i]));
+  $('totalColors').textContent=amount(result.colors.length,' 色');
+  for(let [c] of result.colors.slice(0,220)){
+   let s=document.createElement('i');s.title=hex(c);s.style.background=hex(c);$('pickPalette').append(s)
+  }
+  $('pickNote').textContent=tr('重複色と透明な画素を除いて統合します。今の画像にだけ適用します。')+(result.colors.length>220?tr(' 色見本は先頭 220 色です。'):'');
+  $('acceptRefs').disabled=false
+ }catch(e){if(rev===version)$('pickNote').textContent=e.message}
+}
+function change(names){
+ let [first,...more]=names;
+ cur.ref=first||null;cur.more=more;cur.on=!!cur.ref;
+ run(()=>select(cur,false))
+}
+$('auto').onclick=()=>change(initialOf(cur));
+$('choose').onclick=()=>{
+ $('popup').showModal();$('find').value='';$('itemOnly').checked=false;
+ $('itemOnly').parentElement.hidden=!B.names.some(n=>n.includes('/textures/item/'));
+ selection=new Set(refsOf(cur));$('reuse').disabled=!priorRefs.length;$('initialRef').disabled=!initialOf(cur).length;
+ matches();review();$('find').focus()
+};
+$('find').oninput=$('itemOnly').onchange=matches;
+$('emptySel').onclick=()=>{selection.clear();review()};
+$('initialRef').onclick=()=>{selection=new Set(initialOf(cur));review()};
+$('reuse').onclick=()=>{selection=new Set(priorRefs);review()};
+$('popup').onclose=()=>{rev++;observer.disconnect()};
+$('close').onclick=$('dismiss').onclick=()=>$('popup').close();
+$('acceptRefs').onclick=()=>{
+ if(!selection.size||$('acceptRefs').disabled)return;
+ priorRefs=[...selection];$('popup').close();change(priorRefs)
+};
+async function openFiles(id,files){
+ if(!files.length)return;
+ if(files.length===1)return openPack(id,files[0]);
+ check(id==='b'&&files.every(f=>/\.png$/i.test(f.name)),tr('複数選択できるのは色の見本用の PNG だけです。'));
+ check(files.reduce((s,f)=>s+f.size,0)<300*1024*1024,tr('合計 300 MB 未満の画像を指定してください。'));
+ let map=new Map(),identity=[],codes=new Set();
+ for(let f of files.sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)){
+  check(!map.has(f.name),tr('同名の画像があります。ファイル名を変えてください。'));
+  let bytes=new Uint8Array(await f.arrayBuffer()),one=archive(bytes,f.name,true);
+  check(one.single,tr('PNG を選んでください。'));
+  for(let [c] of palette(await decode(bytes)))codes.add(c);
+  check(codes.size<=8192,tr('統合後の色数は 8192 色までです。'));
+  map.set(f.name,one.files.get(f.name));identity.push([f.name,one.id])
+ }
+ let pack={bundle:true,name:tr('複数 PNG'),files:map,names:[...map.keys()],id:crc(enc.encode(JSON.stringify(identity)))};
+ await openPack(id,{size:0,name:pack.name},pack)
+}
+
+function status(){msg(demo?tr('サンプル編集中　・　上のファイルを選ぶと自分の画像で始められます。'):!A?tr('次に、色を変える画像を選んでください。'):!B?tr('次に、色の見本を選んでください。'):rows.filter(r=>r.ref).length+tr(' 枚に参照あり　／　')+rows.filter(r=>!r.ref).length+tr(' 枚は未対応のため維持　・　元ファイルは上書きしません。'))}
+async function run(fn){
+ if(busy)return;if(gesture)endGesture(null,true);busy=true;document.body.classList.add('busy');document.querySelector('main').inert=true;
+ try{await fn()}catch(e){msg(tr('エラー　')+e.message);console.error(e)}finally{busy=false;document.body.classList.remove('busy');document.querySelector('main').inert=false}
+}
+async function openPack(id,f,provided=null){
+ if(!f)return;msg(tr('読み込み中…'));check(f.size<300*1024*1024,tr('300 MB 未満のファイルを使用してください'));
+ let pack=provided||archive(new Uint8Array(await f.arrayBuffer()),f.name,id==='b');
+ if(!demo&&((id==='a'&&A)||(id==='b'&&B))&&(rows.some(edited)||rows.some(r=>r.on!==!!r.ref))&&!confirm(tr('ファイルを変更すると選択と個別設定が初期化されます。続けますか？'))){status();return}
+ flushRefs();if(demo){A=B=null;demo=false}
+ $('app').classList.toggle('start',!(id==='a'?B:A));$('tryDemo').hidden=true;
+ if(id==='a'){A=pack;selectedModels.clear()}else B=pack;
+ $('export').hidden=!!A?.single;panel(false);
+ $(id+'n').textContent=f.name+'　·　'+amount(pack.names.length,' 枚');$('search').value=$('filter').value='';
+ mapFiles();status();await select(cur);resize()
+}
+for(let id of ['a','b']){
+ let el=$(id),label=el.parentElement;
+ el.onchange=()=>{let files=[...el.files];el.value='';run(()=>openFiles(id,files))};
+ label.ondragover=e=>{e.preventDefault();label.classList.add('drag')};label.ondragleave=()=>label.classList.remove('drag');
+ label.ondrop=e=>{e.preventDefault();label.classList.remove('drag');let files=[...e.dataTransfer.files];run(()=>openFiles(id,files))}
+}
+function download(data,name){
+ let a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+$('png').onclick=()=>run(async()=>download(await encode(dst),stem(cur.n)+'-recolor.png'));
+$('export').onclick=()=>run(async()=>{
+ let targets=rows.filter(r=>r.on&&r.ref);check(targets.length,tr('参照のある画像をチェックしてください'));
+ let changes=new Map(),last,cols,k=0;
+ for(let r of targets){
+ if(!(k++%10)){msg(tr('変換中　')+k+' / '+targets.length+'　'+base(r.n));await sleep()}
+ try{let key=refKey(r);if(last!==key){cols=(await combined(refsOf(r))).colors;last=key}
+ let image=recolor(await readImg(A,r.n),cols,r);
+ if(image.diff)changes.set(r.n,await encode(image))
+ }catch(e){throw Error(r.n+' ／ '+e.message+tr('。該当画像のチェックを外して再試行してください。'))}
+ }
+ download(writeZip(A.files,changes),A.name.replace(/\.zip$/i,'')+'-recolor.zip');msg(tr('完了　')+targets.length+tr(' 枚を処理し、')+changes.size+tr(' 枚の配色を変更しました。'))
+});
+$('save').onclick=()=>{if(!A||!B||demo)return msg(tr('元画像と見本を読み込んでから保存してください。'));download(JSON.stringify({v:4,gradient:$('gradient').checked,strength:$('strength').value,axis:$('axis').value,minimum:$('minimum').value,reverse:$('reverse').checked,want3D,a:A.id,b:B.id,mode:$('mode').value,limit:$('limit').value,rows}),'PaletteForge.json')};
+$('load').onchange=()=>{let f=$('load').files[0];$('load').value='';run(async()=>{
+ if(!f)return;let x=JSON.parse(await f.text()),modes=['safe','shade','exact'];
+ check(A&&B&&!demo&&[1,2,3,4].includes(x.v)&&x.a===A.id&&x.b===B.id&&x.rows.length===rows.length&&modes.includes(x.mode),tr('保存時と同じ元画像と見本を読み込んでください'));
+ let idx=rows.indexOf(cur);
+ let next=rows.map((r,i)=>{let t=x.rows[i],more=x.v>=4?t.more??[]:[];
+ check(Array.isArray(more)&&more.every(n=>n!==t.ref&&B.names.includes(n))&&(!more.length||t.ref)&&new Set(more).size===more.length,tr('無効な参照画像'));
+ check(t.n===r.n&&(!t.ref||B.names.includes(t.ref))&&[...modes,'','keep'].includes(t.mode)&&Object.entries(t.pix).every(([i,v])=>/^\d+$/.test(i)&&(['keep','shade','exact'].includes(v)||Number.isInteger(v)&&v>=0&&v<=16777215)),tr('無効な設定'));return {...r,more,tune:cleanTune(t.tune),grad:['on','off'].includes(t.grad)?t.grad:'',mode:t.mode,pix:t.pix,ref:t.ref,on:!!(t.ref&&t.on)}});
+ discardBatches();rows=next;$('mode').value=x.mode;
+ $('gradient').checked=x.v>=2&&!!x.gradient;$('strength').value=x.strength??40;$('reverse').checked=!!x.reverse;
+ $('axis').value=['x','y'].includes(x.axis)?x.axis:'auto';$('minimum').value=['2','3','4','6'].includes(x.minimum)?x.minimum:'2';
+ if(x.v>=2)want3D=!!x.want3D;$('limit').value=x.limit;await select(rows[idx]);status()
+})};
+const demoPattern=['       aa   ','      abca  ','     abbcda ','    abbcda  ','   abbcda   ','  abbcda    ',' aabbda     ',' aefaa      ','  afefa     ',' afe aa     ','afea        ',' aa         '];
+async function sample(){
+ let pattern=demoPattern;
+ async function make(name,sw){
+ let p=u8(12*12*4);pattern.forEach((row,y)=>[...row].forEach((c,x)=>{if(c!==' '){put(p,12*y+x,sw[c.charCodeAt(0)-97]);p[(12*y+x)*4+3]=255}}));
+ return archive(await encode({w:12,h:12,p}),name,true)
+ }
+ A=await make('sample_blade.png',[0x273249,0xc2e0ff,0x65a4fe,0x466aca,0xd79363,0x795248]);B=await make('mint.png',[0x123239,0xd0fff3,0x46e6c1,0x278680,0xf8bf7b,0x805532]);mapFiles();status();await select(cur);resize()
+}
+
+// Keep the document offline. Switching languages updates labels without
+// reloading the pack or discarding undo history.
+
+function panel(painting){
+ $('penTab').classList.toggle('on',painting);$('colorTab').classList.toggle('on',!painting);
+ $('penPane').hidden=!painting;$('colorPane').hidden=painting
+}
+function setupUI(){
+ let bindings=[];
+ const w=document.createTreeWalker($('app'),NodeFilter.SHOW_TEXT);
+ while(w.nextNode()){
+  let node=w.currentNode,raw=node.nodeValue,k=raw.trim();
+  if(Object.hasOwn(strings,k))bindings.push(()=>node.nodeValue=raw.replace(k,tr(k)))
+ }
+ for(let el of document.querySelectorAll('[title],[placeholder],[aria-label]')){
+  for(let attr of ['title','placeholder','aria-label']){
+   let key=el.getAttribute(attr);if(key&&Object.hasOwn(strings,key))bindings.push(()=>el.setAttribute(attr,tr(key)))
+  }
+ }
+ function applyLanguage(){
+  document.documentElement.lang=locale;$('lang').value=locale;bindings.forEach(fn=>fn());
+  for(let [key,obj] of Object.entries(categories))obj[1]=tr(categoryNames[key]);
+  for(let id of ['bs','bl'])for(let [i,opt] of Array.from($(id).options).entries())opt.text=tr(batchWords[i]);
+  if(!demo)for(let [key,pack] of [['an',A],['bn',B]])if(pack)$(key).textContent=(pack.bundle?tr('複数 PNG'):pack.name)+'　·　'+amount(pack.names.length,' 枚');
+  if(cur&&src){
+   $('inspect').textContent=tr('画素にカーソルを合わせて色を確認');
+   $('refname').textContent=cur.ref?amount(refsOf(cur).length,' 枚　·　')+amount(colors.length,' 色（重複を除く）'):tr('対応なし ・ 元の色を維持');
+   if(colors.length)pick(paint,false);
+   if(batchStack.length)$('groupMessage').textContent=batchStack.at(-1).length+tr(' 枚に設定を適用しました。');
+   list();update()
+  }
+  if(!demo||src)status()
+ }
+ $('lang').onchange=()=>{locale=$('lang').value;try{localStorage.setItem('palette-forge.locale',locale)}catch{}applyLanguage()};
+ $('colorTab').onclick=()=>panel(false);$('penTab').onclick=()=>panel(true);
+ $('tryDemo').onclick=()=>run(async()=>{$('app').classList.remove('start');$('export').hidden=true;await sample();resize()});
+ document.addEventListener('click',e=>{if(!e.target.closest('.settings summary'))document.querySelector('.settings').open=false});
+ applyLanguage();drawSample()
+}
+function drawSample(){
+ for(let [id,sw] of [['exA',[0x37516d,0xdcf5ff,0x8ad5fc,0x5687d1,0xe6a863,0x955535]],['exB',[0x285e57,0xd5fff9,0x71efd0,0x34ae93,0xffc971,0xb56b36]]]){
+  let p=u8(576);demoPattern.forEach((row,y)=>[...row].forEach((c,x)=>{if(c!==' '){put(p,y*12+x,sw[c.charCodeAt(0)-97]);p[(12*y+x)*4+3]=255}}));blit($(id),{w:12,h:12,p})
+ }
+}
+
+setupUI();
+</script></html>
