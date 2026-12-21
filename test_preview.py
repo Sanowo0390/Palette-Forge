@@ -44,6 +44,12 @@ def test_preview():
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         page.goto(Path(__file__).with_name("PaletteForge.html").resolve().as_uri())
         page.set_default_timeout(5000)
+        version = page.locator("header .version").inner_text()
+        assert version.startswith("v") and page.title() == f"Palette Forge {version[1:]}"
+        docs = Path(__file__).parent
+        guide = (docs / "README.md").read_text("utf-8").splitlines()
+        assert guide[0] == f"# Palette Forge {version}" and f"## {version}" in guide
+        assert f"**アプリ {version}**" in (docs / "DEVELOPMENT.md").read_text("utf-8")
         page.locator("#a").set_input_files(temp / "fixture.zip")
         page.locator("body:not(.busy) #b").set_input_files(temp / "palette.png")
         page.locator("#model").click()
