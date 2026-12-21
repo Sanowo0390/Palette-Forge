@@ -69,10 +69,10 @@ def test_workflow():
         idle()
         page.locator("#b").set_input_files(root / "palette.zip")
         idle()
-        assert page.locator("#mode").input_value() == "shade"
+        assert page.is_checked("#preserve") and not page.is_checked("#near")
         assert page.evaluate("cur.n") == target
         assert page.evaluate("rows.filter(row => row.on).length") == 1
-        page.locator("#mode").select_option("exact")
+        page.uncheck("#preserve")
         page.locator("#choose").click()
         page.locator("#find").fill("extra")
         page.locator("#matches input").check()
@@ -98,7 +98,7 @@ def test_workflow():
 
         page.locator(".settings summary").click()
         download("#save", "settings.json")
-        assert json.loads((root / "settings.json").read_text("utf-8"))["v"] == 5
+        assert json.loads((root / "settings.json").read_text("utf-8"))["v"] == 6
         page.locator("#auto").click()
         idle()
         assert page.locator("#palette button").count() == 1

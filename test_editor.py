@@ -112,7 +112,7 @@ def test_editor():
         assert page.evaluate("cur.tune") == {}
         page.fill("#minimum", "7")
         page.fill("#dot", "3")
-        page.select_option("#mode", "nearShade")
+        page.check("#near")
         assert page.evaluate("""() => {
           let p=new Uint8Array([80,100,110,127,250,0,0,255]);
           let c=palette({p:new Uint8Array([80,110,100,255])});
@@ -125,7 +125,7 @@ def test_editor():
         page.fill("#dot", "1")
         page.locator("#load").set_input_files(folder / "project.json")
         idle()
-        assert page.evaluate("['dot','minimum','strengthValue','mode'].map(k=>$(k).value)") == [
+        assert page.evaluate("['dot','minimum','strengthValue'].map(k=>$(k).value).concat(modeOf(cur))") == [
             "3", "7", "75", "nearShade"]
         assert page.evaluate("""() => {
           for(let order of [[0,1],[1,0]]){

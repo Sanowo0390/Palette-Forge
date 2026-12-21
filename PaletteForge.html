@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:">
-<title>Palette Forge 0.4</title>
+<title>Palette Forge 0.5</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101317;color:#edf1f5;font:14px/1.55 "Yu Gothic UI",Meiryo,sans-serif;--mint:#7ae1bf;--line:#30373f;--muted:#9caab7}main{max-width:1760px;margin:auto;padding:17px 2.2vw}header,.row,.bar,.tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{margin-bottom:18px}strong{font:700 22px Arial;letter-spacing:-.7px}strong span,b,.accent{color:var(--mint)}small,.sub{font-size:12px;color:var(--muted);overflow-wrap:anywhere}button,input,select,.btn{font:inherit;color:inherit;background:#232931;border:1px solid #39434e;border-radius:7px;padding:8px 11px;min-width:0}button,select,.btn,input[type=checkbox]{cursor:pointer}button:hover,.btn:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}.primary{background:var(--mint);color:#092b23;font-weight:bold;border:1px solid var(--mint)}.sources{display:grid;grid-template-columns:1fr 1fr;gap:14px}.source{padding:12px 16px;background:#191e24;display:flex;align-items:center;gap:12px;border:1px dashed #485561;border-radius:10px;cursor:pointer;min-width:0}.source:hover,.drag{border-color:var(--mint);background:#1d2d2d}.source div{overflow:hidden;flex:1}.source small{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.tag{background:#253c39;color:var(--mint);border-radius:7px;font:bold 17px Arial;padding:10px 13px}.layout{display:grid;grid-template-columns:clamp(225px,20vw,315px) minmax(0,1fr) 284px;gap:14px}section{background:#191e24;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}h2{font-size:15px;margin:0 0 12px}h3{font-size:13px;margin:15px 0 7px;color:#c9d3db}#info{padding:12px 2px;color:var(--mint);font-size:13px;overflow-wrap:anywhere}.wide{width:100%}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.split>*{min-width:0}.file{display:flex;align-items:center;gap:5px;margin:2px 0;padding:6px;border-radius:6px;cursor:pointer}.file:hover{background:#222831}.file div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px/1.5 Consolas,monospace;flex:1}.file small{display:block;font:11px/1.4 Arial}.on{background:#203632!important;color:var(--mint);border-color:#458f7d}input{accent-color:var(--mint)}#list{height:clamp(305px,54vh,780px);overflow:auto;margin:10px -8px 0;scrollbar-width:thin;scrollbar-color:#434c55 transparent}.tabs button{flex:1;padding:6px;white-space:nowrap;font-size:13px}.stage{height:clamp(245px,28vw,495px);background-color:#252b32;background-image:conic-gradient(#2c333b 25%,transparent 0 50%,#2c333b 0 75%,transparent 0);background-size:22px 22px;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:auto;position:relative}.stage canvas{image-rendering:pixelated;touch-action:none;cursor:crosshair;flex:none}#title{font:600 18px Consolas,monospace;overflow-wrap:anywhere}.note{background:#11161b;border-radius:7px;padding:10px;font-size:12px;color:#aabac5;margin-top:12px}.sep{border-top:1px solid var(--line);margin:15px 0}.swatches{display:flex;flex-wrap:wrap;gap:4px;max-height:118px;overflow:auto;padding:3px}.swatches button{width:24px;height:24px;padding:0;border-radius:4px;border-color:#ffffff32}.swatches button:hover,.swatches .pick{outline:2px solid white}.compact{font-size:12px;padding:6px 9px}.logo{image-rendering:pixelated}#ref{image-rendering:pixelated;max-width:90px;max-height:90px;width:80px;object-fit:contain}.hide{display:none!important}summary{cursor:pointer}footer{padding:14px 0;color:var(--muted);font-size:12px}body.busy main{pointer-events:none;opacity:.7}body.busy #info{color:white}#hint{min-height:39px}#tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}#tools button{font-size:13px;padding:7px 2px}#tools button:last-child{grid-column:span 2}#popup{width:min(580px,95vw);color:inherit;background:#1b2026;border:1px solid #46525c;border-radius:12px}dialog::backdrop{background:#000a}#matches{height:48vh;overflow:auto}#matches button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;margin-top:4px;font-size:12px}
 @media(max-width:1080px){.layout{grid-template-columns:220px minmax(0,1fr)}#panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}}@media(max-width:720px){.layout,.sources,#panel{display:block}section,.source{margin-bottom:10px}#list{height:140px}.stage{height:180px}.source{padding:8px}.source .btn{font-size:12px}}
@@ -106,18 +106,56 @@ footer{padding-top:12px;max-width:960px}
 #bn{overflow-wrap:anywhere}
 
 #matches{max-height:42vh}
+
+.example>div{display:grid;justify-items:center;gap:6px}
+.example small{font-size:13px;color:#c2ced5}
+.example canvas{height:auto;width:150px}
+.demoMid span{font-size:26px;line-height:1}
+#exampleColors{display:grid;grid-template-columns:repeat(4,20px);gap:3px}
+#exampleColors i{height:20px;border-radius:4px}
+#demoTip{background:#17352f;border:1px solid #355d53;padding:9px 14px;border-radius:8px;margin-bottom:12px}
+#demoTip b{margin-right:12px;color:var(--mint)}
+.sectionHeading{font-size:12px;color:#b6c8d2;margin:14px 0 6px}
+.targetTabs{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.targetTabs button{padding:8px 4px;font-size:13px}
+.targetTabs .on,#eggOptions .on,#protectImage.on{background:#23463f;border-color:#4e8e7d;color:var(--mint)}
+#targetName{display:block;overflow-wrap:anywhere;margin:6px 0;color:#b9c9ce}
+#localActions{flex-wrap:wrap}
+.group{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.group label.row{gap:8px;cursor:pointer;padding:5px 0}
+.group small{line-height:1.55}
+#paletteOptions{padding-left:12px;border-left:2px solid #33514a;margin-top:8px}
+#range,#gradControls,#tonesBox{margin:5px 0 9px;padding:9px;background:#12181e;border-radius:8px;border:0}
+#colorPane .bar{gap:6px}
+#colorPane .bar label{font-size:12px}
+#currentBox{margin-top:12px;padding:10px}
+#currentBox.overridden{border-color:#427463}
+#currentStatus{color:var(--mint)}
+#currentBox b{font-size:13px}
+#effective{line-height:1.7}
+#eggOptions .row,#angles{margin:8px 0;flex-wrap:wrap}
+#eggSelect{max-width:100%}
+.stats{margin-top:9px;flex-wrap:wrap;gap:6px}
+#zoomValue,#angles .num{width:70px;padding:5px;text-align:right}
+#angles{font-size:12px;color:var(--muted)}
+#angles .num{margin-left:5px}
+@media(max-width:720px){.example canvas{width:86px}.example{gap:10px}#exampleColors{grid-template-columns:repeat(4,12px)}#exampleColors i{height:12px}#path{min-width:40px}}
+
+@media(min-width:946px) and (min-height:620px){.layout>section:nth-child(2){position:sticky;top:6px;align-self:start}}
+
 </style>
 <main class="start" id="app">
-<header><div class="row"><svg width="34" height="34" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#83eac7" d="M0 0h8v3H3v2H0z"/><path fill="#3da189" d="M0 5h3v3H0z"/><path fill="#ffbe78" d="M4 4h3v2H4z"/></svg><strong>Palette <span>Forge</span></strong><small class="version">v0.4</small></div>
+<header><div class="row"><svg width="34" height="34" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#83eac7" d="M0 0h8v3H3v2H0z"/><path fill="#3da189" d="M0 5h3v3H0z"/><path fill="#ffbe78" d="M4 4h3v2H4z"/></svg><strong>Palette <span>Forge</span></strong><small class="version">v0.5</small></div>
 <div class="row"><select id="lang" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="zh-Hans">简体中文</option></select><details class="settings editorOnly"><summary>設定ファイル</summary><div><button id="save">設定を保存</button><label class="btn">設定を開く<input type="file" id="load" accept=".json" hidden></label></div></details>
 <button class="editorOnly" id="png">PNG 保存</button><button class="primary editorOnly" id="export">ZIP 書き出し ↓</button></div></header>
 <div id="intro">
-<div class="example"><canvas id="exA"></canvas><span>→</span><canvas id="exB"></canvas></div>
+<div class="example"><div><canvas id="exA"></canvas><small>変換前</small></div><div class="demoMid"><div id="exampleColors"></div><small>色の見本</small><span>→</span></div><div><canvas id="exB"></canvas><small>変換後</small></div></div>
 <h1>テクスチャの色を合わせる</h1>
 <p>元の画像と、使いたい色が入った画像を選びます。</p></div>
 <div class="sources"><label class="source"><span class="tag">1</span><div>色を変える画像<small id="an">リソースパック ZIP または PNG</small></div><span class="btn compact">選択</span><input type="file" id="a" accept=".png,.zip" hidden></label>
 <label class="source"><span class="tag">2</span><div>色の見本<small id="bn">Minecraft の JAR、ZIP、PNG（複数可）</small></div><span class="btn compact">選択</span><input type="file" id="b" accept=".jar,.zip,.png" multiple hidden></label></div>
 <div id="info" role="status"></div>
+<div id="demoTip" hidden><b>サンプル</b> <span>紫の宝石をミント色に変換しています。「見本の色に合わせる」を切り替えて違いを確認できます。</span></div>
 <div id="startFoot"><button id="toneStart" hidden>見本なしで色調整</button><button id="tryDemo">サンプルで試す</button><p>ブラウザ内で処理します。ファイルは送信されません。</p></div>
 <div id="groupUndo" hidden><span id="groupMessage"></span><button id="undoBatch" class="compact">一括設定を取り消す ↶</button></div><div class="layout"><section><div class="bar"><h2>テクスチャ</h2><small id="count"></small></div>
 <input type="search" id="search" class="wide" placeholder="名前・フォルダで検索">
@@ -125,38 +163,60 @@ footer{padding-top:12px;max-width:960px}
 <button id="openBatch">まとめて変更</button><div class="bar"><small id="shown"></small><div><button class="compact" id="all">表示分を選択</button> <button class="compact" id="none">解除</button></div></div><div id="list"></div>
 <small>チェックした画像だけ色を変更します。</small></section>
 <section><div class="bar"><div id="title"></div><div class="tabs"><button id="uv" class="on">2D</button><button id="model">3D</button></div></div>
-<div class="bar" style="margin:8px 0"><small id="path"></small><div class="row"><button class="compact" id="minus">−</button><button class="compact" id="fit">等倍表示</button><button class="compact" id="plus">＋</button></div></div>
+<div class="bar" style="margin:8px 0"><small id="path"></small><div class="row"><button class="compact" id="minus">−</button><input class="num" id="zoomValue" type="number" aria-label="表示倍率 (%)" min="50" max="1600" value="100"><span>%</span><button class="compact" id="fit">全体</button><button class="compact" id="plus">＋</button></div></div>
 <select id="variant" hidden style="width:100%;margin-bottom:10px" title="この画像を使うモデルを切り替え"></select><div class="split"><div><div class="bar" style="margin:0 0 6px">変換前 <small id="size"></small></div><div class="stage"><canvas id="before"></canvas></div></div><div><div class="bar accent" style="margin:0 0 6px">変換後 <small id="diff"></small></div><div class="stage"><canvas id="after"></canvas></div></div></div>
-<div class="note" id="hint"></div><div class="row" id="parts" hidden></div>
+<div id="angles" class="row" hidden><label>横回転 (°) <input class="num" id="yawValue" type="number" min="-360" max="360"></label><label>縦回転 (°) <input class="num" id="pitchValue" type="number" min="-360" max="360"></label></div>
+<div class="bar stats"><small id="gridReadout"></small><small id="changedPixels"></small></div><div class="note" id="hint"></div><div class="row" id="parts" hidden></div>
 <div class="bar" style="margin-top:16px"><b>パレット</b><div><button class="compact" id="auto">自動に戻す</button> <button id="choose" class="compact">見本を選ぶ（複数可）</button></div></div>
+<div id="eggOptions" class="group" hidden><b>この卵の見本</b>
+<div class="row"><button class="compact" id="eggOriginal">卵</button><button class="compact" id="eggMob">モブ</button><button class="compact" id="eggMix">卵とモブ</button><select id="eggSelect" aria-label="モブの種類"></select></div>
+<small>モブの模様や体色も使えます。変更はこの画像だけに適用します。</small></div>
 <div class="sub" id="refname"></div><small id="approxNote" style="color:#e6bc82" hidden>推定パレット · 関連する素材の色を使用しています。</small><small id="recipeNote"></small><div id="refChips"></div><div class="row" style="margin:10px 0"><div style="flex:1" class="swatches" id="palette"></div></div>
 <small>色を選んで画像をなぞると、その色で塗れます。</small>
 </section>
 <section id="panel">
 <div class="switch"><button id="colorTab" class="on">配色</button><button id="penTab">ブラシ</button></div>
-<div id="colorPane"><h3>全体の変換方法</h3><select class="wide" id="mode"><option value="safe">近い色だけ置換</option><option value="exact">見本の色だけ使う</option><option value="shade" selected>陰影を残す</option><option value="nearShade">近い色だけ陰影を残す</option><option value="adjust">色調整のみ</option></select>
-<div id="range"><div class="bar"><h3>変換する色差の上限</h3><b id="threshold"></b></div><input class="wide" id="limit" type="range" min="1" max="50" value="12"><small>小さいほど元の色を残します。</small></div>
-
-<div class="sub" style="margin-top:6px" id="modeHelp"></div>
-<div style="margin:10px 0"></div>
-<label class="row"><input type="checkbox" id="gradient"><b>グラデーション</b></label>
-
+<div id="colorPane">
+<div class="sectionHeading">設定の適用先</div>
+<div class="targetTabs"><button id="forAll">全体設定</button><button id="forOne">この画像だけ</button></div>
+<small id="targetName"></small>
+<div class="row" id="localActions"><button class="compact" id="inheritAll">全体設定に戻す</button><button class="compact" id="protectImage">元の色を保護</button></div>
+<div class="group">
+<label class="row"><input type="checkbox" id="usePalette"><b>見本の色に合わせる</b></label>
+<small id="methodHint"></small>
+<div id="paletteOptions">
+<label class="row"><input type="checkbox" id="preserve">陰影を残す</label>
+<label class="row"><input type="checkbox" id="near">近い色だけ置換</label>
+<div id="range" hidden><div class="bar"><label for="limitValue">色差の上限</label><input class="num" type="number" id="limitValue" min="1" max="50" value="12"></div>
+<input class="wide" id="limit" type="range" aria-label="色差の上限" min="1" max="50" value="12">
+<small>小さくすると、見本から遠い色は置換しません。</small></div>
+<label class="row"><input type="checkbox" id="gradient">グラデーション</label>
 <div id="gradControls" hidden>
-<div class="bar"><label for="strengthValue">強さ (%)</label><input id="strengthValue" aria-label="強さ" class="num" type="number" min="0" max="100" value="40"></div><input class="wide" id="strength" type="range" min="0" max="100" value="40">
-<div class="split"><select id="axis" title="方向"><option value="auto">縦・横</option><option value="x">横だけ</option><option value="y">縦だけ</option></select>
-<label><small>最短の長さ（ドット）</small><input class="wide" id="minimum" type="number" min="2" max="16384" value="2"></label></div>
+<small>置換後に同じ色が続く場所に中間色を足します。</small>
+<div class="bar"><label for="strengthValue">強さ (%)</label><input id="strengthValue" aria-label="強さ" class="num" type="number" min="0" max="100" value="40"></div>
+<input class="wide" id="strength" aria-label="強さ" type="range" min="0" max="100" value="40">
+<div class="bar"><label for="axis">方向</label><select id="axis"><option value="auto">縦・横</option><option value="x">横だけ</option><option value="y">縦だけ</option></select></div>
+<div class="bar"><label for="minimum">最短の長さ（ドット）</label><input class="num" id="minimum" type="number" min="2" max="16384" value="2"></div>
 <div class="bar"><label for="dot">1ドットの幅（px）</label><input class="num" id="dot" type="number" min="0" max="64" value="0"></div>
 <small>0 で自動判定</small> <small id="dotHint"></small>
-<label class="row" style="margin:8px 0"><input id="reverse" type="checkbox">明暗を反転</label>
-</div><details id="tonesBox"><summary>色調整</summary><div class="bar"><label for="saturation">彩度</label><input type="number" class="num" id="saturationValue" aria-label="彩度" min="-100" max="100" value="0"></div><input class="wide" type="range" id="saturation" min="-100" max="100" value="0"><div class="bar"><label for="brightness">明るさ</label><input type="number" class="num" id="brightnessValue" aria-label="明るさ" min="-100" max="100" value="0"></div><input class="wide" type="range" id="brightness" min="-100" max="100" value="0"><div class="bar"><label for="contrast">コントラスト</label><input type="number" class="num" id="contrastValue" aria-label="コントラスト" min="-100" max="100" value="0"></div><input class="wide" type="range" id="contrast" min="-100" max="100" value="0"><div class="bar"><button id="resetTone" class="compact">色調整をリセット</button></div><small>全体に適用します。ブラシで指定した画素は維持します。</small></details><div id="currentBox"><div class="bar"><b>この画像の設定</b></div><div id="effective"></div>
-<details id="custom"><summary>この画像だけ変更</summary><div class="split"><label><small>変換方式</small><select id="local" class="wide"><option value="">全体に従う</option><option value="safe">遠い色を保護</option><option value="exact">完全置換</option><option value="shade">陰影維持</option><option value="nearShade">近い色だけ陰影を残す</option><option value="adjust">色調整のみ</option><option value="keep">元の色を維持</option></select></label><label><small>グラデーション</small><select class="wide" id="gradLocal" ><option value="">全体に従う</option><option value="on">ON</option><option value="off">OFF</option></select></label></div><button id="own" class="compact wide">数値を編集</button></details><div id="tintStats"><small id="gradInfo"></small><div id="tones" class="row" style="gap:2px;margin-top:6px"></div></div></div><div class="sub tip">一部だけ変更するときは「ブラシ」を選びます。</div></div><div id="penPane" hidden><div class="bar"><h3>なぞった部分</h3><small id="marked"></small></div>
+<label class="row"><input id="reverse" type="checkbox">明暗を反転</label>
+</div></div></div>
+<div class="group">
+<label class="row"><input id="toneOn" type="checkbox"><b>色調整</b></label>
+<small id="adjustHint"></small>
+<div id="tonesBox" hidden><div class="bar"><label for="saturation">彩度</label><input type="number" class="num" id="saturationValue" aria-label="彩度" min="-100" max="100" value="0"></div><input class="wide" type="range" id="saturation" min="-100" max="100" value="0"><div class="bar"><label for="brightness">明るさ</label><input type="number" class="num" id="brightnessValue" aria-label="明るさ" min="-100" max="100" value="0"></div><input class="wide" type="range" id="brightness" min="-100" max="100" value="0"><div class="bar"><label for="contrast">コントラスト</label><input type="number" class="num" id="contrastValue" aria-label="コントラスト" min="-100" max="100" value="0"></div><input class="wide" type="range" id="contrast" min="-100" max="100" value="0"><div class="bar"><button id="resetTone" class="compact">色調整をリセット</button></div></div>
+</div>
+<div id="currentBox"><div class="bar"><b>選択中の画像</b><small id="currentStatus"></small></div>
+<div id="effective"></div><button class="compact wide" id="showOne">この画像だけ変更</button>
+<div id="tintStats"><small id="gradInfo"></small><div id="tones" class="row" style="gap:2px;margin-top:6px"></div></div></div>
+</div><div id="penPane" hidden><div class="bar"><h3>なぞった部分</h3><small id="marked"></small></div>
 <div id="tools"><button data-act="keep" class="on">元の色を保護</button><button data-act="exact">完全置換</button><button data-act="shade">陰影維持</button><button data-act="clear">指定を消す</button><button data-act="paint">指定色で塗る</button></div>
 <h3>筆の範囲</h3><select class="wide" id="scope"><option value="pixel">1 ピクセル</option><option value="fill">隣り合う同色</option><option value="color">画像全体の同色</option><option value="face">3D の面</option><option value="cube">3D のパーツ全体</option></select>
 <label class="row" style="margin:12px 0;font-size:13px"><input type="checkbox" id="mask">編集範囲を色分け</label><div id="legend" hidden></div>
 <div class="split"><button id="undo" class="compact">一筆戻す ↶</button><button id="reset" class="compact">指定を全消去</button></div><div class="note" id="inspect">画素にカーソルを合わせて色を確認</div></div></section></div>
 <footer><details><summary>使い方</summary>
 <p>① 左の一覧で画像を選びます。チェックした画像は ZIP に変換後の色で保存し、それ以外は元のまま残します。</p>
-<p>②「配色」で全体の変換方法を選びます。色の見本が未設定なら「見本を選ぶ（複数可）」から追加してください。複数の見本を組み合わせられます。</p>
+<p>②「配色」で全体またはこの画像だけに適用する項目を選びます。色の見本が未設定なら「見本を選ぶ（複数可）」から追加してください。複数の見本を組み合わせられます。</p>
 <p>③ 左ドラッグで塗り、右ドラッグで回転します。Ctrl + Z で一筆戻します。編集範囲の色分けは書き出しに含まれません。</p>
 <p>④ PNG は現在の画像を保存し、ZIP はパック全体を保存します。作業を再開するには、設定ファイルと同じ元画像・見本を読み込んでください。</p>
 <p>3D は簡易表示です。ゲーム内の着色や特殊効果は含みません。同じ画素を使う面は一緒に変わります。</p></details></footer>
@@ -187,7 +247,8 @@ footer{padding-top:12px;max-width:960px}
 <small id="listLegend">右の数値はグラデーションの強さです。</small>
 </div>
 <div class="changeCol"><div class="bar"><h3>変更する項目</h3><button class="compact" id="resetBatch">入力をクリア</button></div>
-<div class="brow"><span>変換方式</span><select id="bm"><option value="">変更しない</option><option value="exact">完全置換</option><option value="safe">遠い色を保護</option><option value="shade">陰影維持</option><option value="nearShade">近い色だけ陰影を残す</option><option value="adjust">色調整のみ</option><option value="keep">元の色を維持</option><option value="inherit">全体設定に戻す</option></select></div>
+<div class="brow"><span>変換方式</span><select id="bm"><option value="">変更しない</option><option value="set">見本の色に合わせる</option><option value="adjust">色調整のみ</option><option value="keep">元の色を維持</option><option value="inherit">全体設定に戻す</option></select></div>
+<div class="row" id="batchOptions" hidden><label><input id="bPreserve" type="checkbox">陰影を残す</label><label><input id="bNear" type="checkbox">近い色だけ置換</label></div>
 <div class="brow"><span>色差上限</span><div class="numeric"><select id="bl" aria-label="色差の操作"></select><input aria-label="色差" id="bln" type="number" min="1" max="50" value="12"></div></div>
 <div class="brow"><span>グラデーション</span><select id="bg"><option value="">変更しない</option><option value="on">ON</option><option value="off">OFF</option><option value="inherit">全体設定に戻す</option></select></div>
 <div class="brow"><span>強さ (%)</span><div class="numeric"><select id="bs" aria-label="強さの操作"></select><input aria-label="強さ" id="bsn" type="number" min="0" max="100" value="40"></div></div>
@@ -204,6 +265,36 @@ footer{padding-top:12px;max-width:960px}
 <script>
 'use strict';
 const zh={
+ "設定の適用先": "设置范围",
+ "個別に変更した項目が優先されます。": "单独设置的选项优先。",
+ "見本の色に合わせる": "使用参考图配色",
+ "小さくすると、見本から遠い色は置換しません。": "数值越小，保留的原色越多。",
+ "置換後に同じ色が続く場所に中間色を足します。": "在替换后连续同色的点之间添加过渡色。",
+ "選択中の画像": "当前图片",
+ "全体設定を使用": "跟随全局设置",
+ "保護を解除": "取消保护",
+ "配色の後に調整します。ブラシで指定した画素は保護します。": "配色后调整，保留画笔标记的像素。",
+ "元の画像の色を調整します。ブラシで指定した画素は保護します。": "调整原图颜色，保留画笔标记的像素。",
+ "ブラシで指定した画素だけを変更します。": "仅应用画笔编辑。",
+ "見本を使わず、元の色から調整します。": "以原图颜色为基础进行调整。",
+ "元の明るさに近づけるため、見本にない色も作ります。": "保留明度时可能产生参考图中没有的颜色。",
+ "表示倍率 (%)": "缩放 (%)",
+ "横回転 (°)": "水平旋转 (°)",
+ "縦回転 (°)": "垂直旋转 (°)",
+ "1ドット": "每点",
+ "自動判定": "自动",
+ "手動": "手动",
+ "色が変わった画素": "变色像素",
+ "サンプル": "示例",
+ "紫の宝石をミント色に変換しています。「見本の色に合わせる」を切り替えて違いを確認できます。": "紫色宝石已改用薄荷色。切换“使用参考图配色”查看区别。",
+ "この卵の見本": "此刷怪蛋的参考图",
+ "卵": "刷怪蛋",
+ "モブ": "生物",
+ "卵とモブ": "刷怪蛋和生物",
+ "モブの種類": "生物变种",
+ "モブの模様や体色も使えます。変更はこの画像だけに適用します。": "可选用生物的花纹和体色，仅应用于此图。",
+ "色差の上限": "色差上限",
+ "全体設定": "全局设置",
  "同じモデルの別パーツ": "同一模型的其他部件",
  "見本を選ぶ（複数可）": "选择参考图（可多选）",
  "表示中を追加": "添加当前显示的结果",
@@ -304,7 +395,7 @@ const zh={
  "画素にカーソルを合わせて色を確認": "将指针移到像素上查看颜色",
  "使い方": "使用说明",
  "① 左の一覧で画像を選びます。チェックした画像は ZIP に変換後の色で保存し、それ以外は元のまま残します。": "① 在左侧选择纹理。导出的 ZIP 中只有已勾选的纹理会改变颜色，其他文件保持原样。",
- "②「配色」で全体の変換方法を選びます。色の見本が未設定なら「見本を選ぶ（複数可）」から追加してください。複数の見本を組み合わせられます。": "② 在“配色”中选择默认方式。未匹配的图片可通过“选择参考图”添加一张或多张参考图。",
+ "②「配色」で全体またはこの画像だけに適用する項目を選びます。色の見本が未設定なら「見本を選ぶ（複数可）」から追加してください。複数の見本を組み合わせられます。": "② 在“配色”中选择默认方式。未匹配的图片可通过“选择参考图”添加一张或多张参考图。",
  "③ 左ドラッグで塗り、右ドラッグで回転します。Ctrl + Z で一筆戻します。編集範囲の色分けは書き出しに含まれません。": "③ 按住左键拖动绘制，按住右键拖动旋转。Ctrl + Z 撤销一笔。高亮标记不会导出。",
  "④ PNG は現在の画像を保存し、ZIP はパック全体を保存します。作業を再開するには、設定ファイルと同じ元画像・見本を読み込んでください。": "④ PNG 保存当前纹理，ZIP 保存整个资源包。要继续编辑，请重新打开相同的原图和参考图，再加载设置。",
  "3D は簡易表示です。ゲーム内の着色や特殊効果は含みません。同じ画素を使う面は一緒に変わります。": "3D 预览不含游戏内染色和特效。共用像素的表面会一起改变。",
@@ -470,6 +561,36 @@ const zh={
  "無効な設定": "无效的设置"
 };
 const strings={
+ "設定の適用先": "Apply settings to",
+ "個別に変更した項目が優先されます。": "Per-image changes take priority.",
+ "見本の色に合わせる": "Use palette colors",
+ "小さくすると、見本から遠い色は置換しません。": "Lower values protect more colors from replacement.",
+ "置換後に同じ色が続く場所に中間色を足します。": "Blend shades along matching dots after mapping.",
+ "選択中の画像": "Current image",
+ "全体設定を使用": "Uses global settings",
+ "保護を解除": "Remove protection",
+ "配色の後に調整します。ブラシで指定した画素は保護します。": "Applied after mapping. Brush edits stay intact.",
+ "元の画像の色を調整します。ブラシで指定した画素は保護します。": "Adjust original colors. Brush edits stay intact.",
+ "ブラシで指定した画素だけを変更します。": "Only brush edits are applied.",
+ "見本を使わず、元の色から調整します。": "Use the original colors as the starting point.",
+ "元の明るさに近づけるため、見本にない色も作ります。": "Preserving lightness can create colors outside the palette.",
+ "表示倍率 (%)": "Zoom (%)",
+ "横回転 (°)": "Yaw (°)",
+ "縦回転 (°)": "Pitch (°)",
+ "1ドット": "1 dot",
+ "自動判定": "Automatic",
+ "手動": "Manual",
+ "色が変わった画素": "Pixels changed",
+ "サンプル": "Sample",
+ "紫の宝石をミント色に変換しています。「見本の色に合わせる」を切り替えて違いを確認できます。": "The purple gem uses the mint palette. Toggle “Use palette colors” to compare.",
+ "この卵の見本": "Palette for this egg",
+ "卵": "Egg",
+ "モブ": "Mob",
+ "卵とモブ": "Egg + mob",
+ "モブの種類": "Mob variant",
+ "モブの模様や体色も使えます。変更はこの画像だけに適用します。": "Try the mob’s markings and body colors on this image only.",
+ "色差の上限": "Color distance limit",
+ "全体設定": "Global",
  "同じモデルの別パーツ": "Other model parts",
  "見本を選ぶ（複数可）": "Select palettes",
  "表示中を追加": "Add visible results",
@@ -570,7 +691,7 @@ const strings={
  "画素にカーソルを合わせて色を確認": "Hover over a pixel to inspect its color.",
  "使い方": "Quick guide",
  "① 左の一覧で画像を選びます。チェックした画像は ZIP に変換後の色で保存し、それ以外は元のまま残します。": "1. Select a texture in the list. The exported ZIP includes your edits on checked textures and keeps all other files intact.",
- "②「配色」で全体の変換方法を選びます。色の見本が未設定なら「見本を選ぶ（複数可）」から追加してください。複数の見本を組み合わせられます。": "2. Choose a mapping under Colors. For unmatched textures, use Select palettes to add one or more reference images.",
+ "②「配色」で全体またはこの画像だけに適用する項目を選びます。色の見本が未設定なら「見本を選ぶ（複数可）」から追加してください。複数の見本を組み合わせられます。": "2. Choose a mapping under Colors. For unmatched textures, use Select palettes to add one or more reference images.",
  "③ 左ドラッグで塗り、右ドラッグで回転します。Ctrl + Z で一筆戻します。編集範囲の色分けは書き出しに含まれません。": "3. Drag to paint or right-drag to rotate. Ctrl + Z undoes a stroke. Edit highlights are excluded from exports.",
  "④ PNG は現在の画像を保存し、ZIP はパック全体を保存します。作業を再開するには、設定ファイルと同じ元画像・見本を読み込んでください。": "4. PNG saves the current texture. ZIP saves the entire pack. To resume later, reopen the same files and load your saved settings.",
  "3D は簡易表示です。ゲーム内の着色や特殊効果は含みません。同じ画素を使う面は一緒に変わります。": "The 3D preview omits in-game tinting and special effects. Faces that share pixels will change together.",
@@ -828,34 +949,139 @@ function palette({p}){let set=new Set();for(let i=0;i<p.length/4;i++)if(p[i*4+3]
 // Select the nearest darker and lighter palette stops in OKLab.
 // Only add intermediate shades to eligible runs; leave manual edits intact.
 function gradientOn(r){
- if(['keep','adjust'].includes(r.mode||$('mode').value))return false;
- return r.grad==='on'||(r.grad!=='off'&&$('gradient').checked)
+ return mapping(modeOf(r))&&(r?.grad==='on'||(r?.grad!=='off'&&defaults.gradient))
 }
-// The common divisor of visible transitions is the largest lossless pixel grid.
-// A uniform image gives no evidence for an upscale. Ignore invisible RGB.
+// Ignore transparent padding. Visible runs within a frame must be divisible by
+// the same width, on both axes. A solid full frame has no scale evidence.
 function dotSize(im){
  if(im.grid)return im.grid;
  const {p,w,h}=im,fw=im.fw||w,fh=im.fh||h;
  const gcd=(a,b)=>b?gcd(b,a%b):a;
- let unit=gcd(fw,fh),edges=0;
- function differs(i,j){
-  return p[i*4+3]!==p[j*4+3]||p[i*4+3]&&rgb(p,i)!==rgb(p,j)
+ let unit=0,evidence=false;
+ function scan(first,step,length){
+  for(let a=0;a<length;){
+   let i=first+a*step,alpha=p[i*4+3];
+   if(!alpha){a++;continue}
+   let c=rgb(p,i),b=a+1;
+   for(;b<length;b++){
+    let j=first+b*step;
+    if(p[j*4+3]!==alpha||rgb(p,j)!==c)break
+   }
+   unit=gcd(unit,b-a);
+   if(unit===1)return;
+   if(b-a<length)evidence=true;
+   a=b
+  }
  }
- for(let y=0;y<h&&unit>1;y++)for(let x=0;x<w&&unit>1;x++){
-  let i=y*w+x;
-  if(x%fw&&differs(i,i-1)){unit=gcd(unit,x);edges++}
-  if(y%fh&&differs(i,i-w)){unit=gcd(unit,y);edges++}
- }
- return im.grid=edges?unit:1
+ for(let y=0;y<h&&unit!==1;y++)for(let x=0;x<w&&unit!==1;x+=fw)scan(y*w+x,1,fw);
+ for(let x=0;x<w&&unit!==1;x++)for(let y=0;y<h&&unit!==1;y+=fh)scan(y*w+x,w,fh);
+ return im.grid=evidence?unit:1
 }
 const integer=(v,min,max,fallback)=>v===''||!Number.isFinite(+v)?fallback:Math.min(max,Math.max(min,Math.round(+v)));
-const dotUnit=(im,r=cur)=>integer(r?opt(r,'dot'):$('dot').value,0,64,0)||dotSize(im);
+const dotUnit=(im,r=cur)=>integer(opt(r,'dot'),0,64,0)||dotSize(im);
+// Controls edit the shared defaults or just the selected image. Rendering and
+// export always read these values independently of which tab is visible.
 const tonesKeys=['saturation','brightness','contrast'];
-function toneValues(){
- return Object.fromEntries(tonesKeys.map(k=>[k,+$(k).value]))
+const factory=()=>({mode:'shade',resumeMode:'shade',gradient:false,limit:12,strength:40,axis:'auto',reverse:false,minimum:2,dot:0,toneOn:false,saturation:0,brightness:0,contrast:0});
+let defaults=factory(),individual=false;
+const near=m=>m==='nearShade'||m==='safe';
+const shading=m=>m==='nearShade'||m==='shade';
+const mapping=m=>m!=='adjust'&&m!=='keep';
+const method=(shade,limit)=>shade?(limit?'nearShade':'shade'):(limit?'safe':'exact');
+const modeOf=r=>r?.mode||defaults.mode;
+const toneValues=r=>Object.fromEntries(tonesKeys.map(k=>[k,+opt(r,k)]));
+const hasOverride=r=>!!(r?.mode||r?.grad||Object.keys(r?.tune||{}).length);
+function setOption(k,value){
+ if(!individual)defaults[k]=value;
+ else if(cur){
+  if(k==='mode')cur.mode=value;
+  else if(k==='gradient')cur.grad=value?'on':'off';
+  else cur.tune={...cur.tune,[k]:value}
+ }
+}
+function refreshControls(){
+ const row=individual?cur:null,m=modeOf(row);
+ const enable=mapping(m)&&!B?.empty;
+ $('forAll').classList.toggle('on',!individual);$('forOne').classList.toggle('on',individual);
+ $('forAll').setAttribute('aria-pressed',!individual);$('forOne').setAttribute('aria-pressed',individual);
+ $('forOne').disabled=!cur;
+ $('targetName').textContent=individual&&cur?base(cur.n):tr('個別に変更した項目が優先されます。');
+ $('usePalette').checked=enable;$('usePalette').disabled=!!B?.empty||m==='keep';
+ const active=enable?m:opt(row,'resumeMode');
+ $('preserve').checked=shading(active);$('near').checked=near(active);
+ $('paletteOptions').hidden=!enable;
+ $('range').hidden=!enable||!near(m);
+ $('gradient').checked=gradientOn(row);
+ $('gradControls').hidden=!$('gradient').checked;
+ $('toneOn').checked=!!opt(row,'toneOn')&&m!=='keep';
+ $('toneOn').disabled=m==='keep';$('tonesBox').hidden=!$('toneOn').checked;
+ $('reverse').checked=!!opt(row,'reverse');
+ for(let k of ['limit','strength','axis','minimum','dot',...tonesKeys]){
+  $(k).value=opt(row,k);if($(k+'Value'))$(k+'Value').value=$(k).value
+ }
+ $('protectImage').hidden=!individual;$('protectImage').classList.toggle('on',m==='keep');
+ $('protectImage').textContent=m==='keep'?tr('保護を解除'):tr('元の色を保護');
+ $('inheritAll').hidden=!individual;$('inheritAll').disabled=!hasOverride(cur);
+ $('adjustHint').textContent=enable?tr('配色の後に調整します。ブラシで指定した画素は保護します。'):tr('元の画像の色を調整します。ブラシで指定した画素は保護します。');
+ $('methodHint').textContent=m==='keep'?tr('ブラシで指定した画素だけを変更します。'):!enable?tr('見本を使わず、元の色から調整します。'):shading(m)?tr('元の明るさに近づけるため、見本にない色も作ります。'):tr('最も近い見本の色に置き換えます。');
+ $('localActions').hidden=!individual;
+ $('currentBox').hidden=!cur;
+ $('currentStatus').textContent=hasOverride(cur)?tr('個別設定あり'):tr('全体設定を使用');
+ $('effective').textContent=cur?effective(cur):'';
+ $('currentBox').classList.toggle('overridden',hasOverride(cur));
+ $('showOne').hidden=individual;
+}
+function repaintSettings(sync=true){
+ if(sync)refreshControls();
+ list();update()
+}
+function editMode(){
+ const next=$('usePalette').checked?method($('preserve').checked,$('near').checked):'adjust';
+ if(next==='adjust')setOption('resumeMode',method($('preserve').checked,$('near').checked));
+ setOption('mode',next);
+ for(let r of rows)if(!canExport(r))r.on=false;
+ repaintSettings()
+}
+function bindControls(){
+ $('forAll').onclick=()=>{individual=false;refreshControls()};
+ $('forOne').onclick=$('showOne').onclick=()=>{individual=true;refreshControls()};
+ $('inheritAll').onclick=()=>{if(cur){cur.mode=cur.grad='';cur.tune={};repaintSettings()}};
+ $('protectImage').onclick=()=>{
+  if(cur){
+   if(cur.mode==='keep'){cur.mode=cur.tune.beforeKeep||'';let {beforeKeep,...tune}=cur.tune;cur.tune=tune}
+   else{cur.tune={...cur.tune,beforeKeep:cur.mode};cur.mode='keep'}
+   repaintSettings()
+  }
+ };
+ for(let id of ['preserve','near','usePalette'])$(id).onchange=editMode;
+ for(let id of ['gradient','reverse','toneOn'])$(id).onchange=()=>{
+  setOption(id,$(id).checked);repaintSettings()
+ };
+ $('axis').onchange=()=>{setOption('axis',$('axis').value);repaintSettings(false)};
+ for(let id of ['strength','limit','dot','minimum',...tonesKeys]){
+  const slider=$(id),box=$(id+'Value')||slider;
+  if(box!==slider)slider.oninput=()=>{
+   box.value=slider.value;setOption(id,+slider.value);update()
+  };
+  slider.onchange=()=>list();
+  box.oninput=()=>{
+   if(box.value!==''&&box.checkValidity()){
+    slider.value=box.value;setOption(id,+slider.value);update()
+   }
+  };
+  box.onchange=()=>{
+   let v=integer(box.value,+box.min,+box.max,+opt(individual?cur:null,id));
+   box.value=slider.value=v;setOption(id,v);repaintSettings(false)
+  }
+ }
+ $('resetTone').onclick=()=>{for(let k of tonesKeys)setOption(k,0);repaintSettings()};
+ $('zoomValue').onchange=()=>{zoom=integer($('zoomValue').value,50,1600,100)/100;resize()};
+ for(let [i,id] of ['yawValue','pitchValue'].entries())$(id).onchange=()=>{
+  rot[i]=integer($(id).value,-360,360,0)*Math.PI/180;update()
+ };
 }
 function grade(out,r){
- let {saturation,brightness,contrast}=toneValues();
+ let {saturation,brightness,contrast}=toneValues(r);
  if(!(saturation||brightness||contrast))return;
  for(let i=0;i<out.length;i+=4){
   if(!out[i+3]||r.pix[i/4]!==undefined)continue;
@@ -866,16 +1092,7 @@ function grade(out,r){
   }
  }
 }
-function linkNumber(id){
- const slider=$(id),box=$(id+'Value');
- slider.oninput=()=>{box.value=slider.value;update()};
- box.oninput=()=>{if(box.value!==''&&box.checkValidity()){slider.value=box.value;update()}};
- box.onchange=()=>{box.value=slider.value=integer(box.value,+slider.min,+slider.max,+slider.value);update()}
-}
-function restoreTone(values={}){
- for(let k of tonesKeys)$(k+'Value').value=$(k).value=integer(values[k],-100,100,0)
-}
-function canExport(r,mode=$('mode').value){return !!r.ref||!!B?.empty||(r.mode||mode)==='adjust'}
+function canExport(r,mode=defaults.mode){return !!r.ref||!!B?.empty||(r.mode||mode)==='adjust'}
 
 function rampRuns(image,out,colors,r,eligible){
  const {w,h,p}=image,fw=image.fw||w,fh=image.fh||h,dir=opt(r,'axis'),
@@ -931,7 +1148,7 @@ function rampRuns(image,out,colors,r,eligible){
 
 function recolor(image,colors,r){
  let {w,h,p}=image,eligible=gradientOn(r)&&colors.length>1?u8(w*h):null;
- let out=p.slice(),cache=new Map(),diff=0,mode=r.mode||$('mode').value,limit=(+opt(r,'limit')/100)**2;
+ let out=p.slice(),cache=new Map(),diff=0,mode=r.mode||defaults.mode,limit=(+opt(r,'limit')/100)**2;
  for(let i=0;i<w*h;i++){
  if(!p[i*4+3])continue;
  let act=r.pix[i]??mode,c=rgb(p,i),dst=c;
@@ -957,7 +1174,7 @@ function recolor(image,colors,r){
    if(set.size<22&&c!==rgb(flat,i))set.add(c)
   }tones=[...set].sort((a,b)=>lab(a)[0]-lab(b)[0])}
  }
- if(mode!=='keep'&&tonesKeys.some(k=>+$(k).value)){
+ if(mode!=='keep'&&opt(r,'toneOn')&&tonesKeys.some(k=>+opt(r,k))){
   grade(out,r);diff=0;
   for(let i=0;i<w*h;i++)if(rgb(out,i)!==rgb(p,i))diff++
  }
@@ -1259,7 +1476,7 @@ async function mapFiles(){
 }
 // Per-image overrides are shared by the editor, model layers and ZIP export.
 function opt(r,k){
- return r.tune?.[k]??(k==='reverse'?$('reverse').checked:$(k).value)
+ return r?.tune?.[k]??defaults[k]
 }
 function cleanTune(t){
  let o={};if(!t)return o;
@@ -1267,12 +1484,24 @@ function cleanTune(t){
  if(['auto','x','y'].includes(t.axis))o.axis=t.axis;
  if(Number.isInteger(+t.minimum)&&+t.minimum>=2&&+t.minimum<=16384)o.minimum=String(+t.minimum);
  if(Number.isInteger(t.dot)&&t.dot>=0&&t.dot<=64)o.dot=t.dot;
+ if(['safe','shade','exact','nearShade'].includes(t.resumeMode))o.resumeMode=t.resumeMode;
+ if(['safe','shade','exact','nearShade','adjust'].includes(t.beforeKeep))o.beforeKeep=t.beforeKeep;
+ if(typeof t.toneOn==='boolean')o.toneOn=t.toneOn;
+ for(let key of tonesKeys)if(Number.isInteger(t[key]))o[key]=integer(t[key],-100,100,0);
  if(typeof t.reverse==='boolean')o.reverse=t.reverse;
  return o
 }
 function effective(r){
- let m=r.mode||$('mode').value;
- return ({nearShade:tr('陰影維持')+' · '+tr('色差上限 ')+opt(r,'limit'),adjust:tr('色調整のみ'),safe:tr('色差上限 ')+opt(r,'limit'),keep:tr('元の色'),exact:tr('完全置換'),shade:tr('陰影維持')})[m]+(gradientOn(r)&&!['keep','adjust'].includes(m)?'　✦ '+opt(r,'strength')+tr('% ・ ')+({x:tr('横'),y:tr('縦'),auto:tr('縦横')})[opt(r,'axis')]+' '+opt(r,'minimum')+tr(' ドット')+(+opt(r,'dot')?' × '+opt(r,'dot')+'px':'')+(opt(r,'reverse')?tr(' 反転'):''):tr('　グラデーション OFF'))
+ const m=modeOf(r);
+ if(m==='keep')return tr('元の色を保護');
+ const lines=[];
+ if(mapping(m)&&r.ref!==null){
+  lines.push(shading(m)?tr('陰影を残す'):tr('完全置換'));
+  if(near(m))lines.push(tr('色差の上限')+' '+opt(r,'limit'));
+  if(gradientOn(r))lines.push(tr('グラデーション')+' '+opt(r,'strength')+'% · '+opt(r,'minimum')+tr(' ドット')+' · '+({auto:tr('縦・横'),x:tr('横だけ'),y:tr('縦だけ')})[opt(r,'axis')]+(opt(r,'reverse')?tr(' 反転'):''))
+ }
+ if(opt(r,'toneOn'))lines.push(tonesKeys.map((k,i)=>tr(['彩度','明るさ','コントラスト'][i])+' '+opt(r,k)).join(' / '));
+ return lines.join(' · ')||tr('元の色')
 }
 const batchKeys=['bm','bg','bs','bl','ba','bnm','bdot','br'];
 let batchStack=[],lastBatch='';
@@ -1283,6 +1512,7 @@ function refreshUndo(){
 function discardBatches(){batchStack=[];refreshUndo()}
 function resetInput(){
  for(let id of batchKeys)$(id).value='';
+ $('bPreserve').checked=shading(defaults.mode);$('bNear').checked=near(defaults.mode);
  $('bnmn').value=$('minimum').value;$('bdotn').value=$('dot').value;
  $('activate').checked=false;$('bsn').value=$('bslider').value=$('strength').value;$('bln').value=$('limit').value
 }
@@ -1294,7 +1524,8 @@ function batchRows(){
 }
 function plan(r){
  let tune={...r.tune},mode=r.mode,grad=r.grad,on=r.on||$('activate').checked;
- if($('bm').value)mode=$('bm').value==='inherit'?'':$('bm').value;
+ if($('bm').value)delete tune.beforeKeep;
+ if($('bm').value)mode=$('bm').value==='inherit'?'':$('bm').value==='set'?method($('bPreserve').checked,$('bNear').checked):$('bm').value;
  if($('bg').value)grad=$('bg').value==='inherit'?'':$('bg').value;
  for(let [id,k] of [['bs','strength'],['bl','limit'],['ba','axis'],['bnm','minimum'],['bdot','dot'],['br','reverse']]){
   let v=$(id).value;if(!v)continue;
@@ -1310,6 +1541,7 @@ function plan(r){
  return {mode,grad,on,tune}
 }
 function redrawBatch(){
+ $('batchOptions').hidden=$('bm').value!=='set';
  let single=$('matchType').value==='single';if(single)$('which').value='any';
  $('query').disabled=single;$('which').disabled=single;
  let {chosen,skip}=batchRows(),n=chosen.length;
@@ -1331,8 +1563,8 @@ function redrawBatch(){
  let frag=document.createDocumentFragment(),off=0,disabled=0,nonSafe=0;
  for(let r of chosen){
   let next=plan(r),line=document.createElement('div'),label=document.createElement('span'),val=document.createElement('small');
-  if(!next.on)off++;if(!gradientOn(next)||(next.mode||$('mode').value)==='keep')disabled++;
-  if(!['safe','nearShade'].includes(next.mode||$('mode').value))nonSafe++;
+  if(!next.on)off++;if(!gradientOn(next)||(next.mode||defaults.mode)==='keep')disabled++;
+  if(!['safe','nearShade'].includes(next.mode||defaults.mode))nonSafe++;
   label.textContent=stem(r.n);val.textContent=(!next.on?'○ ':'')+(gradientOn(next)&&next.mode!=='keep'?opt(next,'strength')+'%':'OFF · '+opt(next,'strength')+'%');
   line.title=r.n+'\n'+effective(r)+' → '+effective(next);line.append(label,val);frag.append(line)
  }
@@ -1366,12 +1598,12 @@ $('bslider').oninput=()=>{if(!$('bs').value)$('bs').value='set';$('bsn').value=$
 for(let key of ['bnm','bdot'])$(key+'n').oninput=()=>{$(key).value='set'};
 $('batch').oninput=redrawBatch;
 $('openBatch').onclick=()=>openBatch();
-$('own').onclick=()=>openBatch(true);
+
 $('justCurrent').onclick=()=>{if(!cur)return;$('matchType').value='single';$('which').value='any';redrawBatch()};
 $('resetBatch').onclick=()=>{resetInput();redrawBatch()};
 $('cancelBatch').onclick=$('batchClose').onclick=()=>$('batch').close();
 function refreshSettings(){
- if(cur){$('local').value=cur.mode;$('gradLocal').value=cur.grad}
+ refreshControls();
  list();update();refreshUndo()
 }
 $('applyBatch').onclick=()=>{
@@ -1407,15 +1639,15 @@ function list(scroll=false){
 async function select(r,reset=true){
  status();
  if(three)preferredScope=$('scope').value;
- cur=r;$('approxNote').hidden=!estimated(r);history=[];three=false;zoom=1;faces=[];$('variant').hidden=true;$('gradLocal').value=r?.grad||'';src=dst=ref=null;colors=[];list(reset);
- $('custom').open=false;
- $('title').textContent=r?stem(r.n):tr('ファイルを選択');$('path').textContent=r?.n||'';$('local').value=r?.mode||'';
+ cur=r;$('approxNote').hidden=!estimated(r);history=[];three=false;zoom=1;faces=[];$('variant').hidden=true;src=dst=ref=null;colors=[];list(reset);
+ showEgg(r);refreshControls();
+ $('title').textContent=r?stem(r.n):tr('ファイルを選択');$('path').textContent=r?.n||'';
  $('refname').textContent=r?.ref||tr('対応なし ・ 元の色を維持');$('palette').replaceChildren();$('refChips').replaceChildren();$('legend').hidden=true;
  for(let id of ['before','after'])$(id).width=1;
  $('size').textContent=$('diff').textContent='';$('model').disabled=true;$('png').disabled=true;
  $('export').disabled=!A||A.single||demo;$('choose').disabled=!B||!r||B.single||B.empty;$('auto').disabled=!B||!r;
  $('undo').disabled=true;$('hint').textContent='';$('marked').textContent='';$('inspect').textContent=tr('画素にカーソルを合わせて色を確認');
- $('own').disabled=!r?.ref;$('effective').textContent='';
+
  if(!r){$('parts').hidden=true;$('tintStats').hidden=true;return}
  src=await readImg(A,r.n);faces=await geometry(r.n);$('model').disabled=!faces.length;
  if(r.ref){
@@ -1468,26 +1700,26 @@ function editOverlay(){
 }
 
 function update(){
- $('threshold').textContent=$('limit').value;$('range').classList.toggle('hide',!['safe','nearShade'].includes($('mode').value)&&cur?.mode!=='nearShade'&&cur?.mode!=='safe');
- $('modeHelp').textContent=({nearShade:tr('色差の上限内だけ色味を変え、明るさを保ちます。'),adjust:tr('元の画像に色調整だけを適用します。'),exact:tr('最も近い見本の色に置き換えます。'),safe:tr('参照色と離れた色はそのまま残します。'),shade:tr('明るさを保って色味を変更します。参照元にない色も生じます。'),keep:tr('部分編集した場所以外は変換しません。')})[$('mode').value];
- $('own').disabled=!cur||!canExport(cur);$('effective').textContent=cur?effective(cur):'';
+ $('effective').textContent=cur?effective(cur):'';
+ $('currentStatus').textContent=hasOverride(cur)?tr('個別設定あり'):tr('全体設定を使用');
+ $('currentBox').classList.toggle('overridden',hasOverride(cur));$('inheritAll').disabled=!hasOverride(cur);
  $('recipeNote').textContent=({grass:tr('草の色を補正'),foliage:tr('葉の色を補正'),water:tr('水の色だけを抽出'),swamp:tr('水の色だけを抽出')})[recipe(cur)]||(recipe(cur).startsWith('banner:')?tr('旗の染色を反映'):'');
  if(!src)return;
- $('mode').disabled=!!B?.empty;
- $('gradient').disabled=!!B?.empty;
- for(let el of [$('local'),$('bm')])for(let option of el.options)option.disabled=!!B?.empty&&['shade','exact','nearShade','safe'].includes(option.value);
+ $('bm').querySelector('[value=set]').disabled=!!B?.empty;
  $('choose').hidden=$('auto').hidden=!!B?.empty;
- $('gradLocal').disabled=!!B?.empty;
+
  if(B?.empty)$('refname').textContent=tr('色調整のみ');
  dst=recolor(src,colors,cur);
- $('gradControls').hidden=B?.empty||!$('gradient').checked&&!gradientOn(cur);
- $('dotHint').textContent=' · '+dotUnit(src)+' px';
- $('tonesBox').classList.toggle('active',tonesKeys.some(k=>+$(k).value));
-
+ const unit=dotUnit(src),auto=!+opt(cur,'dot');
+ $('dotHint').textContent=' · '+dotUnit(src,individual?cur:null)+' px';
+ $('gridReadout').textContent=tr('1ドット')+' = '+unit+' × '+unit+' px · '+(auto?tr('自動判定'):tr('手動'));
+ $('changedPixels').textContent=tr('色が変わった画素')+' '+dst.diff+' / '+src.w*src.h+' px';
+ $('angles').hidden=!three;
+ if(three)for(let [i,k] of ['yawValue','pitchValue'].entries())$(k).value=Math.round(rot[i]*180/Math.PI)%360;
  $('tintStats').hidden=!gradientOn(cur);$('gradInfo').textContent=!gradientOn(cur)?tr('この画像では無効です。'):dst.changed+tr(' px に中間色を適用。手動指定は維持します。');
  $('tones').replaceChildren();
  for(let c of dst.tones){let el=document.createElement('span');el.style.cssText='width:10px;height:16px;border-radius:2px;background:'+hex(c);el.title=hex(c);$('tones').append(el)}
- $('variant').hidden=!three||$('variant').options.length<2;$('size').textContent=src.w+' × '+src.h;$('diff').textContent=dst.diff+tr(' px 変更');
+ $('variant').hidden=!three||$('variant').options.length<2;$('size').textContent=src.w+' × '+src.h;$('diff').textContent=dst.w+' × '+dst.h;
  $('marked').textContent=Object.keys(cur.pix).length+tr(' px 指定');$('undo').disabled=!history.length;
  $('hint').textContent=three?tr('左ドラッグで連続編集、右ドラッグで回転。')+tr(' UV を共有する面は一緒に変わります。'):tr('左右どちらの画像でも、押したままなぞって塗れます。')+(faces.length?tr(' 3D では面やパーツも選べます。'):tr(' 3D 表示に対応するモデルはありません。'));
  if(three){
@@ -1500,7 +1732,7 @@ function update(){
  if(three)render(show);else{blit($('before'),src);blit($('after'),show)}resize()
 }
 function blit(c,{w,h,p}){c.width=w;c.height=h;c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(p),w,h),0,0)}
-function resize(){for(let id of ['before','after']){let c=$(id),s=c.parentElement,z=Math.min((s.clientWidth-12)/c.width,(s.clientHeight-12)/c.height)*zoom;c.style.width=c.width*z+'px';c.style.height=c.height*z+'px';s.style.justifyContent=c.width*z>s.clientWidth?'start':'center';s.style.alignItems=c.height*z>s.clientHeight?'start':'center'}$('fit').textContent=zoom===1?tr('全体'):Math.round(zoom*100)+'%'}
+function resize(){for(let id of ['before','after']){let c=$(id),s=c.parentElement,z=Math.min((s.clientWidth-12)/c.width,(s.clientHeight-12)/c.height)*zoom;c.style.width=c.width*z+'px';c.style.height=c.height*z+'px';s.style.justifyContent=c.width*z>s.clientWidth?'start':'center';s.style.alignItems=c.height*z>s.clientHeight?'start':'center'}$('zoomValue').value=Math.round(zoom*100)}
 window.onresize=resize;
 
 function turn(p,axis,t,o=[0,0,0]){
@@ -1798,25 +2030,14 @@ $('model').onclick=()=>{if(!faces.length)return;want3D=three=true;zoom=1;$('scop
 $('uv').onclick=()=>{if(three)preferredScope=$('scope').value;want3D=three=false;zoom=1;if(['cube','face'].includes($('scope').value))$('scope').value='pixel';update()};
 $('scope').onchange=()=>{if(['cube','face'].includes($('scope').value)){want3D=three=true;zoom=1;update()}};
  $('variant').onchange=()=>run(async()=>{selectedModels.set(cur.n,$('variant').value);faces=await geometry(cur.n);three=want3D&&!!faces.length;update()});
- for(let id of ['gradient','axis','minimum','reverse','dot'])$(id).oninput=update;
- for(let id of ['minimum','dot'])$(id).onchange=()=>{let el=$(id);el.value=integer(el.value,+el.min,+el.max,+el.min);update()};
- for(let k of ['strength',...tonesKeys])linkNumber(k);
- $('resetTone').onclick=()=>{restoreTone();update()};
- $('gradLocal').onchange=()=>{if(cur){cur.grad=$('gradLocal').value;cur.on=canExport(cur);update();list()}};
+ bindControls();
 for(let el of $('tools').children)el.onclick=()=>setAct(el.dataset.act);
 $('undo').onclick=()=>{if(history.length){Object.assign(cur,history.pop());update();list()}};
 $('reset').onclick=()=>{if(cur){snapshot();cur.pix={};list();update()}};
 $('plus').onclick=()=>{zoom=Math.min(zoom*1.5,16);resize()};$('minus').onclick=()=>{zoom=Math.max(zoom/1.5,.5);resize()};$('fit').onclick=()=>{zoom=1;resize()};
 $('search').oninput=$('filter').onchange=()=>{list();$('list').scrollTop=0};
 for(let id of ['all','none'])$(id).onclick=()=>{for(let r of shown())r.on=canExport(r)&&id==='all';list();if(three)update()};
-$('mode').onchange=()=>{
- if($('mode').value==='adjust')$('tonesBox').open=true;
- for(let r of rows)if(!canExport(r))r.on=false;
- list();update()
-};
-$('limit').oninput=$('mask').onchange=update;
-$('local').onchange=()=>{if(cur){cur.mode=$('local').value;cur.on=canExport(cur);list();update()}};
-
+$('mask').onchange=update;
 // All consumers use the same ordered set of source paths.
 const refsOf=r=>r?.ref?[r.ref,...(r.more||[])]:[];
 const initialOf=r=>autoRefs.get(r?.n)?.paths.slice()||[];
@@ -1906,6 +2127,47 @@ async function review(){
   $('acceptRefs').disabled=false
  }catch(e){if(rev===version)$('pickNote').textContent=e.message}
 }
+// Only offer explicit spawn egg identities. Do not treat arbitrary substrings
+// (seeds, banner patterns, equipment, etc.) as evidence of an entity.
+function eggChoices(r){
+ let m=r?.n.match(/(?:^|\/)assets\/minecraft\/textures\/item\/(?:[^/]+\/)*([a-z0-9_]+)_spawn_egg(?:_3d)?\.png$/);
+ if(!m||!B||B.empty||B.single||B.bundle)return [];
+ const id=m[1],root='assets/minecraft/textures/entity/';
+ const aliases={elder_guardian:'guardian/guardian_elder',polar_bear:'bear/polarbear',magma_cube:'slime/magmacube',
+  skeleton_horse:'horse/horse_skeleton',zombie_horse:'horse/horse_zombie'};
+ let options=[];
+ for(let n of B.names){
+  if(!n.startsWith(root))continue;
+  let path=n.slice(root.length,-4),folder=path.split('/')[0],name=stem(n);
+  if(id==='trader_llama'&&path==='equipment/llama_body/trader_llama'){options.push(n);continue}
+  if(id==='trader_llama'&&folder==='llama'&&/^llama_(brown|creamy|gray|white)$/.test(name)){options.push(n);continue}
+  if(['banner','shield','equipment','signs','chest','projectiles','bed'].includes(folder))continue;
+  let variant=folder===id&&name.startsWith(id+'_')&&['axolotl','cat','chicken','cow','frog','horse','llama','parrot','pig','rabbit','sulfur_cube'].includes(id);
+  if(variant&&/(?:_baby|_collar|_spit|_small|_markings_.*|_skeleton|_zombie)$/.test(name))continue;
+  if(name===id||aliases[id]===path||variant||(folder==='cow'&&/^mooshroom_(brown|red)$/.test(name)&&id==='mooshroom'))options.push(n)
+ }
+ return options
+}
+function showEgg(r){
+ let choices=eggChoices(r);
+ $('eggOptions').hidden=!choices.length;
+ if(!choices.length)return;
+ const menu=$('eggSelect');menu.replaceChildren();
+ for(let n of choices)menu.add(new Option(stem(n),n));
+ const chosen=choices.find(n=>refsOf(r).includes(n));
+ if(chosen)menu.value=chosen;
+ menu.hidden=choices.length===1;
+ $('eggMob').title=menu.value;
+ $('eggOriginal').disabled=!initialOf(r).length;
+ $('eggOriginal').classList.toggle('on',refKey(r)===JSON.stringify(initialOf(r)));
+ $('eggMob').classList.toggle('on',!!chosen&&refsOf(r).length===1);
+ $('eggMix').classList.toggle('on',!!chosen&&refsOf(r).length>1)
+}
+$('eggOriginal').onclick=()=>change(initialOf(cur));
+$('eggSelect').onchange=()=>{$('eggMob').title=$('eggSelect').value};
+$('eggMob').onclick=()=>change([$('eggSelect').value]);
+$('eggMix').onclick=()=>change([...new Set([...initialOf(cur),$('eggSelect').value])]);
+
 function change(names,raw=false){
  cur.raw=raw;
  let [first,...more]=names;
@@ -1983,9 +2245,12 @@ async function openPack(id,f,provided=null){
  if(!f)return;msg(tr('読み込み中…'));check(f.size<300*1024*1024,tr('300 MB 未満のファイルを使用してください'));
  let pack=provided||archive(new Uint8Array(await f.arrayBuffer()),f.name,id==='b');
  if(!demo&&((id==='a'&&A)||(id==='b'&&B))&&(rows.some(edited)||rows.some(r=>r.on!==!!r.ref))&&!confirm(tr('ファイルを変更すると選択と個別設定が初期化されます。続けますか？'))){status();return}
- flushRefs();if(demo){A=B=null;demo=false}
+ flushRefs();individual=false;if(demo){A=B=null;demo=false;defaults=factory();$('demoTip').hidden=true;for(let id of ['an','bn'])$(id).textContent=tr(id==='an'?'リソースパック ZIP または PNG':'Minecraft の JAR、ZIP、PNG（複数可）')}
  $('toneStart').hidden=id!=='a'||!!B;
- if(B?.empty||(id==='b'&&pack.empty))$('mode').value=id==='b'&&!pack.empty?'shade':'adjust';
+ if(B?.empty||(id==='b'&&pack.empty)){
+  defaults.mode=id==='b'&&!pack.empty?'shade':'adjust';
+  if(defaults.mode==='adjust')defaults.toneOn=true
+ }
  $('app').classList.toggle('start',!(id==='a'?B:A));$('tryDemo').hidden=true;
  if(id==='a'){A=pack;selectedModels.clear()}else B=pack;
  $('export').hidden=!!A?.single;panel(false);
@@ -1994,7 +2259,7 @@ async function openPack(id,f,provided=null){
 }
 $('toneStart').onclick=()=>run(async()=>{
  if(!A)return;
- $('tonesBox').open=true;
+
  let name=tr('色調整のみ');
  await openPack('b',{size:0,name},{empty:true,name,id:'tone-only',files:new Map(),names:[]})
 });
@@ -2020,10 +2285,14 @@ $('export').onclick=()=>run(async()=>{
  }
  download(writeZip(A.files,changes),A.name.replace(/\.zip$/i,'')+'-recolor.zip');msg(tr('完了　')+targets.length+tr(' 枚を処理し、')+changes.size+tr(' 枚の配色を変更しました。'))
 });
-$('save').onclick=()=>{if(!A||!B||demo)return msg(tr('元画像と見本を読み込んでから保存してください。'));download(JSON.stringify({v:5,tone:toneValues(),dot:$('dot').value,gradient:$('gradient').checked,strength:$('strength').value,axis:$('axis').value,minimum:$('minimum').value,reverse:$('reverse').checked,want3D,a:A.id,b:B.id,mode:$('mode').value,limit:$('limit').value,rows}),'PaletteForge.json')};
+function projectData(){
+ const {saturation,brightness,contrast,...options}=defaults;
+ return {v:6,...options,tone:{saturation,brightness,contrast},want3D,a:A.id,b:B.id,rows}
+}
+$('save').onclick=()=>{if(!A||!B||demo)return msg(tr('元画像と見本を読み込んでから保存してください。'));download(JSON.stringify(projectData()),'PaletteForge.json')};
 $('load').onchange=()=>{let f=$('load').files[0];$('load').value='';run(async()=>{
  if(!f)return;let x=JSON.parse(await f.text()),modes=['safe','shade','exact','nearShade','adjust'];
- check(A&&B&&!demo&&[1,2,3,4,5].includes(x.v)&&x.a===A.id&&x.b===B.id&&x.rows.length===rows.length&&modes.includes(x.mode),tr('保存時と同じ元画像と見本を読み込んでください'));
+ check(A&&B&&!demo&&[1,2,3,4,5,6].includes(x.v)&&x.a===A.id&&x.b===B.id&&x.rows.length===rows.length&&modes.includes(x.mode),tr('保存時と同じ元画像と見本を読み込んでください'));
  let idx=rows.indexOf(cur);
  let next=rows.map((r,i)=>{let t=x.rows[i],more=x.v>=4?t.more??[]:[];
  check(Array.isArray(more)&&more.every(n=>n!==t.ref&&B.names.includes(n))&&(!more.length||t.ref)&&new Set(more).size===more.length,tr('無効な参照画像'));
@@ -2032,21 +2301,62 @@ $('load').onchange=()=>{let f=$('load').files[0];$('load').value='';run(async()=
  let newlyMatched=!t.ref&&!t.match&&r.match;
  if(newlyMatched){t.ref=r.match;more=initialOf(r).slice(1);t.on=false}
  return {...r,more,raw:x.v>=5?!!t.raw:!newlyMatched&&!!recipeFor(r.n,[t.ref,...more]),tune:cleanTune(t.tune),grad:['on','off'].includes(t.grad)?t.grad:'',mode:t.mode,pix:t.pix,ref:t.ref,on:!!(t.on&&(t.ref||B.empty||(t.mode||x.mode)==='adjust'))}});
- discardBatches();rows=next;$('mode').value=x.mode;
- restoreTone(x.v>=5&&x.tone||{});$('dot').value=x.v>=5?integer(x.dot,0,64,0):1;
- $('tonesBox').open=x.mode==='adjust'||tonesKeys.some(k=>+$(k).value);
- $('gradient').checked=x.v>=2&&!!x.gradient;$('strengthValue').value=$('strength').value=integer(x.strength,0,100,40);$('reverse').checked=!!x.reverse;
- $('axis').value=['x','y'].includes(x.axis)?x.axis:'auto';$('minimum').value=integer(x.minimum,2,16384,2);
- if(x.v>=2)want3D=!!x.want3D;$('limit').value=x.limit;await select(rows[idx]);status()
+ discardBatches();rows=next;individual=false;
+ defaults={...factory(),mode:x.mode,resumeMode:modes.includes(x.resumeMode)&&mapping(x.resumeMode)?x.resumeMode:'shade',gradient:x.v>=2&&!!x.gradient,reverse:!!x.reverse,
+  axis:['x','y'].includes(x.axis)?x.axis:'auto',minimum:integer(x.minimum,2,16384,2),
+  dot:x.v>=5?integer(x.dot,0,64,0):1,strength:integer(x.strength,0,100,40),limit:integer(x.limit,1,50,12)};
+ for(let k of tonesKeys)defaults[k]=x.v>=5?integer(x.tone?.[k],-100,100,0):0;
+ defaults.toneOn=x.v>=6?!!x.toneOn:x.mode==='adjust'||tonesKeys.some(k=>defaults[k]);
+ if(x.v>=2)want3D=!!x.want3D;
+ await select(rows[idx]);status()
 })};
-const demoPattern=['       aa   ','      abca  ','     abbcda ','    abbcda  ','   abbcda   ','  abbcda    ',' aabbda     ',' aefaa      ','  afefa     ',' afe aa     ','afea        ',' aa         '];
-async function sample(){
- let pattern=demoPattern;
- async function make(name,sw){
- let p=u8(12*12*4);pattern.forEach((row,y)=>[...row].forEach((c,x)=>{if(c!==' '){put(p,12*y+x,sw[c.charCodeAt(0)-97]);p[(12*y+x)*4+3]=255}}));
- return archive(await encode({w:12,h:12,p}),name,true)
+// Original, deliberately stepped pixel art. The landing page and the editor
+// share the exact same input, palette and conversion.
+const gem=[
+'....................',
+'................h...',
+'......aaaaaaaa.hhh..',
+'.....agggfffgga.h...',
+'....ahhgefgeffga....',
+'...aghheedggeefga...',
+'..afgeeddcccdeefga..',
+'..afggggggggggggfa..',
+'...aeefcddddbccea...',
+'....aefcdeedbcda....',
+'.....adfcddbcda.....',
+'......adcddcda......',
+'...h...adccda.......',
+'..hhh...abba........',
+'...h.....aa.........',
+'....................'
+];
+const gemSource=[0x281940,0x54218a,0x8a37c8,0x6b2ab1,0xbb61ee,0xe196ff,0xf2cbff,0xfff6ff];
+const gemTarget=[0x082936,0x074658,0x087b82,0x105c6b,0x28af9e,0x58dfb2,0xacf6cd,0xf0fff1];
+function sprite(pattern,sw,scale=1){
+ let w=pattern[0].length*scale,h=pattern.length*scale,p=u8(w*h*4);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  let c=pattern[Math.floor(y/scale)][Math.floor(x/scale)];
+  if(!c||c==='.')continue;
+  put(p,y*w+x,sw[c.charCodeAt(0)-97]);p[(y*w+x)*4+3]=255
  }
- A=await make('sample_blade.png',[0x273249,0xc2e0ff,0x65a4fe,0x466aca,0xd79363,0x795248]);B=await make('mint.png',[0x123239,0xd0fff3,0x46e6c1,0x278680,0xf8bf7b,0x805532]);await mapFiles();status();await select(cur);resize()
+ return {w,h,p}
+}
+function drawSample(){
+ let original=sprite(gem,gemSource),reference=sprite(['abcdefgh'],gemTarget);
+ blit($('exA'),original);
+ blit($('exB'),recolor(original,palette(reference),{pix:{}}));
+ for(let c of gemTarget){
+  let el=document.createElement('i');el.style.background=hex(c);$('exampleColors').append(el)
+ }
+}
+async function sample(){
+ demo=true;defaults=factory();individual=false;want3D=false;selectedModels.clear();flushRefs();
+ const name='crystal.png',ref='mint.png';
+ A=archive(await encode(sprite(gem,gemSource)),name,true);
+ B=archive(await encode(sprite(['abcdefgh'],gemTarget)),ref,true);
+ $('an').textContent=name;$('bn').textContent=ref;
+ $('demoTip').hidden=false;
+ await mapFiles();status();await select(cur);resize()
 }
 
 // Keep the document offline. Switching languages updates labels without
@@ -2078,7 +2388,7 @@ function setupUI(){
    $('refname').textContent=cur.ref?amount(refsOf(cur).length,' 枚　·　')+amount(colors.length,' 色（重複を除く）'):tr('対応なし ・ 元の色を維持');
    if(colors.length)pick(paint,false);
    if(batchStack.length)$('groupMessage').textContent=batchStack.at(-1).length+tr(' 枚に設定を適用しました。');
-   list();update()
+   refreshControls();list();update()
   }
   if(!demo||src)status()
  }
@@ -2088,11 +2398,5 @@ function setupUI(){
  document.addEventListener('click',e=>{if(!e.target.closest('.settings summary'))document.querySelector('.settings').open=false});
  applyLanguage();drawSample()
 }
-function drawSample(){
- for(let [id,sw] of [['exA',[0x37516d,0xdcf5ff,0x8ad5fc,0x5687d1,0xe6a863,0x955535]],['exB',[0x285e57,0xd5fff9,0x71efd0,0x34ae93,0xffc971,0xb56b36]]]){
-  let p=u8(576);demoPattern.forEach((row,y)=>[...row].forEach((c,x)=>{if(c!==' '){put(p,y*12+x,sw[c.charCodeAt(0)-97]);p[(12*y+x)*4+3]=255}}));blit($(id),{w:12,h:12,p})
- }
-}
-
 setupUI();
 </script></html>
