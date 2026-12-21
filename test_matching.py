@@ -107,6 +107,7 @@ def test_matching():
 
         # Previously unmatched textures gain suggestions, never an export check.
         bed = next(r for r in project["rows"] if r["n"].endswith("/red_bed_3d.png"))
+        project["v"] = 4
         bed.update(ref=None, match=None, more=[], on=False, pix={"0": "keep"})
         (root / "old.json").write_text(json.dumps(project), encoding="utf-8")
         page.evaluate("change([cur.ref])")
