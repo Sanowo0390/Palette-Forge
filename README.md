@@ -34,13 +34,20 @@ The 3D preview supports cuboid models and the first animation frame. In-game eff
 
 3D 预览支持长方体模型和动画首帧，不模拟游戏内特效、染色、父模型继承及资源包特有的条件设置。
 
-## Regression test
+## 開発を再開する / Development
+
+[開発ガイド](DEVELOPMENT.md) に実装の構成、検証済みの範囲、未解決事項をまとめています。[作業方針](AGENTS.md) も参照してください。
+
+Start with the [development guide](DEVELOPMENT.md) and [working agreements](AGENTS.md). The HTML file is the complete application source. No build is required.
+
+## Regression tests
 
 With Python, Playwright and Chrome installed, run the following commands from the repository root.
 
 ```sh
 python -m pip install playwright
-python test_preview.py
+python -B test_preview.py
+python -B test_workflow.py
 ```
 
-The test generates a small pack locally, verifies that inverted outlines leave the center visible from five angles, switches between all three languages and checks ZIP export.
+The tests create their own images and packs locally. They check inverted outlines from five angles, all three languages, palette merging, brush undo, settings and exported pixels.

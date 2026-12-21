@@ -1,0 +1,25 @@
+# Local Python environments and test output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+test-results/
+playwright-report/
+
+# Keep private input files and exported packs outside the source tree.
+local-inputs/
+local-output/
+*.jar
+*.zip
+*.rar
+*.7z
+*.har
+*.png
+PaletteForge*.json
+settings*.json
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
