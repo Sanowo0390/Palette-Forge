@@ -63,7 +63,12 @@ def test_preview():
             for yaw in [0, 0.53, 1.57, 3.14, 4.71]:
                 assert page.evaluate("""yaw => {
                     rot = [yaw, 0.2];
+                    const original=dst;
+                    rotatePreview();
+                    if(original!==dst)return false;
+                    const projected=hits.slice();
                     update();
+                    if(!projected.every((value,i)=>value===hits[i]))return false;
                     const center = ((R / 2) * R + R / 2) * 2 + 1;
                     const hitsByPixel = hits.filter((x,i) => i % 2 && x >= 0);
                     return hits[center] === 0 && hitsByPixel.includes(1);

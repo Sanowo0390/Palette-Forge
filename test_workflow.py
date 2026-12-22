@@ -72,6 +72,33 @@ def test_workflow():
         assert page.is_checked("#preserve") and not page.is_checked("#near")
         assert page.evaluate("cur.n") == target
         assert page.evaluate("rows.filter(row => row.on).length") == 1
+        # Reusing a visible row must still refresh its selection and filter.
+        assert page.evaluate("""() => {
+            const file=document.querySelector('.file.on'),box=file.querySelector('input');
+            box.click();
+            if(cur.on||file!==document.querySelector('.file.on'))return false;
+            box.click();
+            $('filter').value='yes';list();
+            const ok=$('list').childElementCount===1&&file.isConnected&&box.checked;
+            $('filter').value='';list();return ok
+        }""")
+        # Concurrent decodes should share work, but two packs with the same
+        # path must retain independent image bytes. Failed reads are retried.
+        assert page.evaluate("""async() => {
+            const name=cur.n;
+            const source=await A.files.get(name).read();
+            const sample=await B.files.get(cur.ref).read();
+            let reads=0;
+            const pack={files:new Map([[name,{read:async()=>{reads++;return source}}]])};
+            const other={files:new Map([[name,{read:async()=>sample}]])};
+            const [one,two]=await Promise.all([readImg(pack,name),readImg(pack,name)]);
+            const three=await readImg(other,name);
+            if(reads!==1||one!==two||one.w!==3||three.w!==1)return false;
+            let tries=0;
+            pack.files.set('retry',{read:async()=>++tries===1?u8(4):source});
+            try{await readImg(pack,'retry');return false}catch{}
+            return (await readImg(pack,'retry')).w===3&&tries===2
+        }""")
         page.uncheck("#preserve")
         page.locator("#choose").click()
         page.locator("#find").fill("extra")
@@ -82,6 +109,24 @@ def test_workflow():
         expected = [*green, *red[:3], 127, *pixels[2]]
         assert page.evaluate("Array.from(dst.p)") == expected
 
+        # Cached previews must track all settings affecting the intermediate
+        # colors. Compare with the fresh pipeline used by file exports.
+        assert page.evaluate("""() => {
+            const tune=cur.tune,skip=cur.skip,grad=cur.grad;
+            try{
+                for(const channel of ['light','both','palette','chroma']){
+                    cur.grad='on';cur.skip=channel==='light'?[]:[colors[1][0]];
+                    for(const brightness of [0,25,-15]){
+                        cur.tune={channel,toneOn:true,brightness,strength:65,axis:'x'};
+                        update();
+                        const fresh=recolor(src,colors,cur);
+                        if(dst.diff!==fresh.diff||dst.changed!==fresh.changed||
+                           !fresh.p.every((b,i)=>dst.p[i]===b))return false
+                    }
+                }
+                return true
+            }finally{cur.tune=tune;cur.skip=skip;cur.grad=grad;update()}
+        }""")
         page.locator("#penTab").click()
         page.locator('[data-act="keep"]').click()
         box = page.locator("#after").bounding_box()
@@ -95,6 +140,18 @@ def test_workflow():
         page.locator("#mask").check()
         page.locator("#after").click(position={"x": 2, "y": 2})
         expected[:4] = pixels[0]
+        assert page.evaluate("""() => {
+            const before=JSON.stringify(cur.pix),oldAct=act;
+            setAct('clear');edit(0,-1);
+            if(cur.pix[0]!==undefined)return false;
+            $('undo').click();
+            setAct(oldAct);
+            if(JSON.stringify(cur.pix)!==before)return false;
+            $('reset').click();
+            if(Object.keys(cur.pix).length)return false;
+            $('undo').click();
+            return JSON.stringify(cur.pix)===before
+        }""")
 
         page.locator(".settings summary").click()
         download("#save", "settings.json")

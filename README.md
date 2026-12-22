@@ -1,4 +1,4 @@
-# Palette Forge v0.7
+# Palette Forge v0.7.1
 
 日本語 · [English](#english) · [简体中文](#简体中文)
 
@@ -59,6 +59,13 @@ Minecraft Java 版のリソースパックや PNG の色を、別の画像から
 
 見本なしでも明度・彩度を選べます。対称にしたい場合は「左右・上下の対称を保つ」をオンにしてください。たとえば横に5ドット並ぶ部分では両端が同じ強さになり、中央に向かって変化します。「変化の向きを反転」で中央と両端の強弱を入れ替えます。2ドットだけの左右対称な並びでは両端が同じ強さになるため差が出ません。
 
+## v0.7.1
+
+- 読み込んだ画像と一覧の行を再利用し、テクスチャの切り替えや一括設定のプレビューを高速化しました。
+- 明るさ、彩度、コントラストの調整では配色とグラデーションの計算結果を再利用します。3D 回転中は角度に合わせて描画を更新します。
+- 一筆ごとの取り消しには変更した画素の元の値だけを記録します。ZIP と PNG の処理で一時データのコピーを削減しました。
+- 設定形式は v8 のままです。既存の入力ファイルと設定をそのまま使えます。
+
 ## v0.7
 
 - すべてのテクスチャで色移り抑制の判定を見直しました。パーツの推定が外れたときに、元の色から大きく離れた候補を選びにくくしました。
@@ -112,6 +119,8 @@ The texture list previews originals. Use × to remove a reference or exclude a s
 
 Under **Gradient type**, choose palette blending, lightness, saturation or both. The last three work without a reference. Grays stay gray in saturation mode. Mirroring checks silhouettes in each animation frame and disconnected parts, and mirrors intensity while retaining the original details. Two mirrored dots have equal intensity. The status shows how many pixels were affected. Color bleed reduction keeps exact matches and uses material names only as hints.
 
+Version 0.7.1 speeds up pack loading, texture switching, tone adjustments, rotation and ZIP export. Existing v8 settings still work.
+
 The 3D preview supports cuboid models and the first animation frame. In-game effects, tints, parent inheritance and pack-specific conditions are not simulated.
 
 ## 简体中文
@@ -127,6 +136,8 @@ The 3D preview supports cuboid models and the first animation frame. In-game eff
 贴图列表显示原图缩略图。按 × 移除参考图或排除某种颜色，按 ↶ 恢复颜色。「撤销色板更改」可回退一步。可批量添加工具，按需切换图标和手持贴图。「减少部件之间的串色」参考相邻颜色和共用色。「保持左右或上下对称」只在原图对称的方向上镜像渐变。床的图标支持基岩版参考路径，不祥旗帜和旗帜图案模板采用估算配色。
 
 在「渐变类型」中可选参考色插值、明度、饱和度或两者。后三种无需参考图。饱和度渐变不会改变灰色。镜像功能按动画帧和独立部件的轮廓判断对称方向，保留原图细节，只镜像渐变的强度。两个对称像素的强度相同。状态栏显示受影响的像素数。防串色功能保留完全匹配的颜色，材质名称只作为参考。
+
+0.7.1 版优化了资源包加载、贴图切换、调色、旋转和 ZIP 导出。可继续使用 v8 设置。
 
 3D 预览支持长方体模型和动画首帧，不模拟游戏内特效、染色、父模型继承及资源包特有的条件设置。
 

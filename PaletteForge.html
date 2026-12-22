@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:">
-<title>Palette Forge 0.7</title>
+<title>Palette Forge 0.7.1</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101317;color:#edf1f5;font:14px/1.55 "Yu Gothic UI",Meiryo,sans-serif;--mint:#7ae1bf;--line:#30373f;--muted:#9caab7}main{max-width:1760px;margin:auto;padding:17px 2.2vw}header,.row,.bar,.tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{margin-bottom:18px}strong{font:700 22px Arial;letter-spacing:-.7px}strong span,b,.accent{color:var(--mint)}small,.sub{font-size:12px;color:var(--muted);overflow-wrap:anywhere}button,input,select,.btn{font:inherit;color:inherit;background:#232931;border:1px solid #39434e;border-radius:7px;padding:8px 11px;min-width:0}button,select,.btn,input[type=checkbox]{cursor:pointer}button:hover,.btn:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}.primary{background:var(--mint);color:#092b23;font-weight:bold;border:1px solid var(--mint)}.sources{display:grid;grid-template-columns:1fr 1fr;gap:14px}.source{padding:12px 16px;background:#191e24;display:flex;align-items:center;gap:12px;border:1px dashed #485561;border-radius:10px;cursor:pointer;min-width:0}.source:hover,.drag{border-color:var(--mint);background:#1d2d2d}.source div{overflow:hidden;flex:1}.source small{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.tag{background:#253c39;color:var(--mint);border-radius:7px;font:bold 17px Arial;padding:10px 13px}.layout{display:grid;grid-template-columns:clamp(225px,20vw,315px) minmax(0,1fr) 284px;gap:14px}section{background:#191e24;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}h2{font-size:15px;margin:0 0 12px}h3{font-size:13px;margin:15px 0 7px;color:#c9d3db}#info{padding:12px 2px;color:var(--mint);font-size:13px;overflow-wrap:anywhere}.wide{width:100%}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.split>*{min-width:0}.file{display:flex;align-items:center;gap:5px;margin:2px 0;padding:6px;border-radius:6px;cursor:pointer}.file:hover{background:#222831}.file div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px/1.5 Consolas,monospace;flex:1}.file small{display:block;font:11px/1.4 Arial}.on{background:#203632!important;color:var(--mint);border-color:#458f7d}input{accent-color:var(--mint)}#list{height:clamp(305px,54vh,780px);overflow:auto;margin:10px -8px 0;scrollbar-width:thin;scrollbar-color:#434c55 transparent}.tabs button{flex:1;padding:6px;white-space:nowrap;font-size:13px}.stage{height:clamp(245px,28vw,495px);background-color:#252b32;background-image:conic-gradient(#2c333b 25%,transparent 0 50%,#2c333b 0 75%,transparent 0);background-size:22px 22px;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:auto;position:relative}.stage canvas{image-rendering:pixelated;touch-action:none;cursor:crosshair;flex:none}#title{font:600 18px Consolas,monospace;overflow-wrap:anywhere}.note{background:#11161b;border-radius:7px;padding:10px;font-size:12px;color:#aabac5;margin-top:12px}.sep{border-top:1px solid var(--line);margin:15px 0}.swatches{display:flex;flex-wrap:wrap;gap:4px;max-height:118px;overflow:auto;padding:3px}.swatches button{width:24px;height:24px;padding:0;border-radius:4px;border-color:#ffffff32}.swatches button:hover,.swatches .pick{outline:2px solid white}.compact{font-size:12px;padding:6px 9px}.logo{image-rendering:pixelated}#ref{image-rendering:pixelated;max-width:90px;max-height:90px;width:80px;object-fit:contain}.hide{display:none!important}summary{cursor:pointer}footer{padding:14px 0;color:var(--muted);font-size:12px}body.busy main{pointer-events:none;opacity:.7}body.busy #info{color:white}#hint{min-height:39px}#tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}#tools button{font-size:13px;padding:7px 2px}#tools button:last-child{grid-column:span 2}#popup{width:min(580px,95vw);color:inherit;background:#1b2026;border:1px solid #46525c;border-radius:12px}dialog::backdrop{background:#000a}#matches{height:48vh;overflow:auto}#matches button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;margin-top:4px;font-size:12px}
 @media(max-width:1080px){.layout{grid-template-columns:220px minmax(0,1fr)}#panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}}@media(max-width:720px){.layout,.sources,#panel{display:block}section,.source{margin-bottom:10px}#list{height:140px}.stage{height:180px}.source{padding:8px}.source .btn{font-size:12px}}
@@ -163,7 +163,7 @@ footer{padding-top:12px;max-width:960px}
 #channel{max-width:100%;padding:6px 4px}
 </style>
 <main class="start" id="app">
-<header><div class="row"><svg width="34" height="34" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#83eac7" d="M0 0h8v3H3v2H0z"/><path fill="#3da189" d="M0 5h3v3H0z"/><path fill="#ffbe78" d="M4 4h3v2H4z"/></svg><strong>Palette <span>Forge</span></strong><small class="version">v0.7</small></div>
+<header><div class="row"><svg width="34" height="34" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#83eac7" d="M0 0h8v3H3v2H0z"/><path fill="#3da189" d="M0 5h3v3H0z"/><path fill="#ffbe78" d="M4 4h3v2H4z"/></svg><strong>Palette <span>Forge</span></strong><small class="version">v0.7.1</small></div>
 <div class="row"><select id="lang" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="zh-Hans">简体中文</option></select><details class="settings editorOnly"><summary>設定ファイル</summary><div><button id="save">設定を保存</button><label class="btn">設定を開く<input type="file" id="load" accept=".json" hidden></label></div></details>
 <button class="editorOnly" id="png">PNG 保存</button><button class="primary editorOnly" id="export">ZIP 書き出し ↓</button></div></header>
 <div id="intro">
@@ -959,11 +959,30 @@ function tr(key){return locale==='ja'?key:(locale==='en'?strings:zh)[key]??key}
 const $=id=>document.getElementById(id), enc=new TextEncoder(),dec=new TextDecoder(), u8=n=>new Uint8Array(n),view=a=>new DataView(a.buffer,a.byteOffset,a.byteLength),sleep=()=>new Promise(r=>setTimeout(r,0)),base=n=>n.split('/').pop(),stem=n=>base(n).replace(/\.png$/i,''),msg=t=>$('info').textContent=t;
 function check(ok,t){if(!ok)throw Error(t)}
 const crcTable=Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++)i=i&1?(i>>>1)^0xedb88320:i>>>1;return i});
-function crc(a){let c=-1;for(let n of a)c=(c>>>8)^crcTable[(c^n)&255];return (~c)>>>0}
+function crc(a){let c=-1;for(let i=0;i<a.length;i++)c=(c>>>8)^crcTable[(c^a[i])&255];return (~c)>>>0}
+// Avoid a Blob round trip for each small ZIP member and PNG stream.
+function joinBytes(parts){
+ if(parts.length===1)return parts[0];
+ let data=u8(parts.reduce((n,b)=>n+b.length,0)),offset=0;
+ for(let part of parts){data.set(part,offset);offset+=part.length}
+ return data
+}
 async function stream(bytes,kind,inflate,max=67108864){
- let reader=new Blob([bytes]).stream().pipeThrough(inflate?new DecompressionStream(kind):new CompressionStream(kind)).getReader(),out=[],size=0;
- while(true){let {done,value}=await reader.read();if(done)break;size+=value.length;if(size>max){reader.cancel();throw Error(tr('展開サイズ超過'))}out.push(value)}
- return new Uint8Array(await new Blob(out).arrayBuffer())
+ const codec=inflate?new DecompressionStream(kind):new CompressionStream(kind);
+ const reader=codec.readable.getReader(),writer=codec.writable.getWriter();
+ async function collect(){
+  let out=[],size=0;
+  while(true){
+   const {done,value}=await reader.read();
+   if(done)return joinBytes(out);
+   size+=value.length;
+   if(size>max){reader.cancel().catch(()=>{});throw Error(tr('展開サイズ超過'))}
+   out.push(value)
+  }
+ }
+ // Drain concurrently so writes cannot stall on stream backpressure.
+ const [data]=await Promise.all([collect(),writer.write(bytes),writer.close()]);
+ return data
 }
 function archive(data,name,ref){
  const files=new Map(),d=view(data),U=i=>d.getUint32(i,true),S=i=>d.getUint16(i,true);
@@ -1002,7 +1021,7 @@ async function decode(a){
  for(let i=8;i+12<=a.length;){let l=d.getUint32(i),key=dec.decode(a.subarray(i+4,i+8)),b=a.subarray(i+8,i+8+l);if(key==='IDAT')parts.push(b);if(key==='PLTE')pal=b;if(key==='tRNS')alpha=b;if(key==='acTL')throw Error(tr('APNG は非対応です'));i+=12+l}
  const channels=[1,0,3,1,2,0,4][type],stride=Math.ceil(w*depth*channels/8),step=Math.ceil(channels*depth/8);
  check(channels&&!a[28]&&(depth===8||[0,3].includes(type)&&[1,2,4].includes(depth)),tr('非対応 PNG（8bit RGBA に変換してください）'));
- let data=await stream(new Blob(parts),'deflate',true,(stride+1)*h),p=u8(w*h*4),t=0;
+ let data=await stream(joinBytes(parts),'deflate',true,(stride+1)*h),p=u8(w*h*4),t=0;
  check(data.length===(stride+1)*h,tr('PNG 破損'));
  for(let y=0;y<h;y++){
  let start=y*(stride+1)+1,f=data[start-1];check(f<=4,tr('PNG フィルタ異常'));
@@ -1024,7 +1043,7 @@ async function decode(a){
 function chunk(name,a){let c=u8(a.length+12);view(c).setUint32(0,a.length);c.set(enc.encode(name),4);c.set(a,8);view(c).setUint32(c.length-4,crc(c.subarray(4,-4)));return c}
 async function encode({w,h,p}){
  let head=u8(13);view(head).setUint32(0,w);view(head).setUint32(4,h);head.set([8,6],8);let data=u8(h*(w*4+1));for(let y=0;y<h;y++)data.set(p.subarray(y*w*4,(y+1)*w*4),y*(w*4+1)+1);
- return new Uint8Array(await new Blob([new Uint8Array([137,80,78,71,13,10,26,10]),chunk('IHDR',head),chunk('IDAT',await stream(data,'deflate',false)),chunk('IEND',u8(0))]).arrayBuffer())
+ return joinBytes([new Uint8Array([137,80,78,71,13,10,26,10]),chunk('IHDR',head),chunk('IDAT',await stream(data,'deflate',false)),chunk('IEND',u8(0))])
 }
 const rgb=(p,i)=>(p[4*i]<<16)+(p[4*i+1]<<8)+p[4*i+2],hex=c=>'#'+c.toString(16).padStart(6,'0'),put=(p,i,c)=>{p[i*4]=c>>16;p[i*4+1]=c>>8;p[i*4+2]=c};
 const lin=Array.from({length:256},(_,i)=>i<=10?i/3294.6:((i/255+.055)/1.055)**2.4);
@@ -1179,7 +1198,7 @@ function bindControls(){
  $('resetTone').onclick=()=>{for(let k of tonesKeys)setOption(k,0);repaintSettings()};
  $('zoomValue').onchange=()=>{zoom=integer($('zoomValue').value,50,1600,100)/100;resize()};
  for(let [i,id] of ['yawValue','pitchValue'].entries())$(id).onchange=()=>{
-  rot[i]=integer($(id).value,-360,360,0)*Math.PI/180;update()
+  rot[i]=integer($(id).value,-360,360,0)*Math.PI/180;rotatePreview()
  };
 }
 function grade(out,r){
@@ -1396,7 +1415,7 @@ function channelShade([L,a,b],delta,channel){
  }
  return shade(L,a*lo,b*lo)
 }
-function rampRuns(image,out,colors,r,eligible,parts,pools,axes){
+function rampRuns(image,out,colors,r,eligible,parts,pools,axes,summary){
  const {w,h,p}=image,fw=image.fw||w,fh=image.fh||h,dir=opt(r,'axis'),
  strength=+opt(r,'strength')/100,unit=dotUnit(image,r),min=integer(opt(r,'minimum'),2,16384,2),stops=new Map(),lut=new Map();
  const channel=gradientKind(r);
@@ -1459,6 +1478,10 @@ function rampRuns(image,out,colors,r,eligible,parts,pools,axes){
    if(lut.size<65536)lut.set(key,value)
   }
   if(c!==value){
+   if(summary.colors.size<22)summary.colors.add(value);
+   const original=rgb(p,i);
+   if(original===c)summary.diff++;
+   else if(original===value)summary.diff--;
    put(out,i,value);changed++;
    if(mirrored?.[i])axes[mirrored[i]===1?'x':'y']++
   }
@@ -1466,7 +1489,43 @@ function rampRuns(image,out,colors,r,eligible,parts,pools,axes){
  return changed
 }
 
-function recolor(image,colors,r){
+// Only the current editor preview retains intermediate results. Exports and
+// other model textures use the same pipeline without keeping full image copies.
+let previewCache=null;
+function recolor(image,colors,r,preview=false){
+ const {w,h,p}=image,mode=modeOf(r),ramp=gradientOn(r),channel=gradientKind(r);
+ const hasGrade=mode!=='keep'&&opt(r,'toneOn')&&tonesKeys.some(k=>+opt(r,k));
+ const reuse=preview&&!Object.keys(r.pix).length;
+ const key=reuse?JSON.stringify([mode,opt(r,'separate'),opt(r,'limit'),r.skip,ramp,channel]):null;
+ let cache=reuse&&previewCache;
+ if(!cache||cache.image!==image||cache.palette!==colors||cache.key!==key){
+  cache={image,palette:colors,key,base:mapPixels(image,colors,r)};
+  if(reuse)previewCache=cache
+ }
+ const base=cache.base;
+ let {diff,adjusted,eligible,parts,pools}=base;
+ let out=base.out,changed=0,tones=[],axes={x:0,y:0};
+ if(eligible){
+  const options=reuse?JSON.stringify(['strength','axis','minimum','dot','reverse','symmetric'].map(k=>opt(r,k))):null;
+  if(cache.ramp&&cache.ramp.options===options){
+   ({out,diff,changed,tones,axes}=cache.ramp)
+  }else{
+   if(reuse)out=out.slice();
+   const summary={diff,colors:new Set()};
+   changed=rampRuns(image,out,pools[0],r,eligible,parts,pools,axes,summary);
+   diff=summary.diff;
+   tones=[...summary.colors].sort((a,b)=>lab(a)[0]-lab(b)[0]);
+   if(reuse)cache.ramp={options,out,diff,changed,tones,axes}
+  }
+ }
+ if(hasGrade){
+  if(reuse)out=out.slice();
+  grade(out,r);diff=0;
+  for(let i=0;i<w*h;i++)if(rgb(out,i)!==rgb(p,i))diff++
+ }
+ return {w,h,p:out,diff,changed,tones,axes,adjusted}
+}
+function mapPixels(image,colors,r){
  const {w,h,p}=image,mode=modeOf(r),separate=opt(r,'separate'),info=separate&&colors.material;
  if(r.skip?.length){let omit=new Set(r.skip);colors=colors.filter(q=>!omit.has(q[0]))}
  const channel=gradientKind(r),ramp=gradientOn(r);
@@ -1504,7 +1563,12 @@ function recolor(image,colors,r){
     }
     if(chosen!==match.q)adjusted++
    }
-   dst=shading(act)&&match.d?shade(match.l,chosen[2],chosen[3]):chosen[0];
+   if(shading(act)&&match.d){
+    if(match.last!==chosen){
+     match.last=chosen;match.shaded=shade(match.l,chosen[2],chosen[3])
+    }
+    dst=match.shaded
+   }else dst=chosen[0];
    if(eligible&&r.pix[i]===undefined){
     eligible[i]=1;
     if(parts)parts[i]=info.target(chosen[0])+1
@@ -1512,19 +1576,7 @@ function recolor(image,colors,r){
   }
   if(dst!==c){diff++;put(out,i,dst)}
  }
- let changed=0,tones=[],axes={x:0,y:0};
- if(eligible){
-  let flat=out.slice();changed=rampRuns(image,out,colors,r,eligible,parts,pools,axes);
-  if(changed){diff=0;let set=new Set();for(let i=0;i<w*h;i++){
-   let c=rgb(out,i);if(c!==rgb(p,i))diff++;
-   if(set.size<22&&c!==rgb(flat,i))set.add(c)
-  }tones=[...set].sort((a,b)=>lab(a)[0]-lab(b)[0])}
- }
- if(mode!=='keep'&&opt(r,'toneOn')&&tonesKeys.some(k=>+opt(r,k))){
-  grade(out,r);diff=0;
-  for(let i=0;i<w*h;i++)if(rgb(out,i)!==rgb(p,i))diff++
- }
- return {w,h,p:out,diff,changed,tones,axes,adjusted}
+ return {out,diff,adjusted,eligible,parts,pools}
 }
 let A,B,rows=[],cur,src,dst,ref,colors=[],history=[],act='keep',paint=0,zoom=1,want3D=false,preferredScope='cube',three=false,faces=[],hits,rot=[-.63,.32],busy=false,demo=true;
 const fresh=(n,match)=>({n,match,ref:match,more:B?.bundle?B.names.slice(1):[],on:!!match,pix:{},mode:'',grad:'',tune:{}});
@@ -1587,8 +1639,8 @@ function modelResolver(pack){
   }
   return [...result]
  }
- return async(ns,id,context)=>{
-  let item=await json(resource(ns+':'+id,'items','.json'));
+ const resolve=async(ns,id,context)=>{
+  let item=await resolve.item(ns,id);
   if(context){
    let node=item?.model;
    if(!/^(minecraft:)?select$/.test(node?.type)||!/^(minecraft:)?display_context$/.test(node.property)||!Array.isArray(node.cases))return [];
@@ -1596,7 +1648,9 @@ function modelResolver(pack){
    return walk(pick(context)||(context==='gui'?null:pick('thirdperson_righthand'))||node.fallback)
   }
   return item?walk(item.model):model(ns+':item/'+id)
- }
+ };
+ resolve.item=(ns,id)=>json(resource(ns+':'+id,'items','.json'));
+ return resolve
 }
 
 // Explicit aliases for split textures. Do not search arbitrary directories by
@@ -1713,6 +1767,7 @@ function recipe(r,paths=refsOf(r)){
  return !r?.raw&&info?.recipe&&info.paths.every(p=>paths.includes(p))?info.recipe:''
 }
 async function prepareSample(im,name,kind){
+ if(kind&&!['patterns','water','swamp'].includes(kind))im={...im,p:im.p.slice()};
  const {p,w,h}=im;
  const is=k=>name==='assets/minecraft/textures/'+k+'.png';
  if(!kind||kind==='patterns')return im;
@@ -1727,8 +1782,9 @@ async function prepareSample(im,name,kind){
   // Never pick metal or the animal when a replacement pack has no water samples.
   if(!count){
    let fallback=kind==='water'?0x3f76e4:0x3d7e72;
-   for(let i=0;i<p.length;i+=4)put(p,i/4,fallback);
-   return im
+   let pixels=p.slice();
+    for(let i=0;i<p.length;i+=4)put(pixels,i/4,fallback);
+    return {...im,p:pixels}
   }
   return {...im,p:copy}
  }
@@ -1781,12 +1837,12 @@ async function prepareSample(im,name,kind){
 async function displayLinks(pack,resolve){
  const links=new Map();
  if(!pack||!resolve||pack.single)return links;
- const source=modelResolver(pack);
+ const source=modelResolver(pack),pause=yieldForUI();
  for(let [name,file] of pack.files){
   let m=name.match(/^assets\/([^/]+)\/items\/(.+)\.json$/);
   if(!m||file.size>1048576)continue;
-  let node;
-  try{node=JSON.parse(dec.decode(await file.read())).model}catch{continue}
+  let pending=pause();if(pending)await pending;
+  const node=(await source.item(m[1],m[2]))?.model;
   if(!/^(minecraft:)?display_context$/.test(node?.property))continue;
   let [,ns,id]=m;
   let gui=await source(ns,id,'gui'),hand=await source(ns,id,'firstperson_righthand');
@@ -1938,8 +1994,10 @@ async function mapFiles(){
   if(parts.length&&parts.every(has))return {parts:parts.map(path)};
   return []
  }
+ const pause=yieldForUI();
  let next=[];autoRefs.clear();
  for(let n of A?.names||[]){
+  let pending=pause();if(pending)await pending;
   let match=await matchImage(n),paths=match.parts||match;
   let r=fresh(n,paths[0]||null);if(B?.empty)r.on=true;
   r.more=paths.slice(1);
@@ -2003,24 +2061,34 @@ function batchRows(){
  let chosen=match.filter(r=>(canExport(r)||$('bm').value==='adjust')&&(scope==='any'||(scope==='checked'?r.on:scope==='unchecked'?!r.on:scope==='edited'?edited(r):scope==='approx'?estimated(r):false)));
  return {chosen,skip:match.filter(r=>!canExport(r)&&$('bm').value!=='adjust').length}
 }
-function plan(r){
- let tune={...r.tune},mode=r.mode,grad=r.grad,on=r.on||$('activate').checked;
- if($('bm').value)delete tune.beforeKeep;
- if($('bm').value)mode=$('bm').value==='inherit'?'':$('bm').value==='set'?method($('bPreserve').checked,$('bNear').checked):$('bm').value;
- if($('bg').value)grad=$('bg').value==='inherit'?'':$('bg').value;
- for(let [id,k] of [['bs','strength'],['bl','limit'],['ba','axis'],['bChannel','channel'],['bnm','minimum'],['bdot','dot'],['br','reverse'],['bSymmetric','symmetric'],['bSeparate','separate']]){
-  let v=$(id).value;if(!v)continue;
-  if(v==='inherit')delete tune[k];
-  else if(id==='bnm')tune.minimum=$('bnmn').value;
-  else if(id==='bdot')tune.dot=+$('bdotn').value;
-  else if(id==='bs'||id==='bl'){
-   let num=+$(id+'n').value;
-   if(v!=='set')num=Number(opt(r,k))+(v==='add'?num:-num);
-   tune[k]=Math.max(id==='bs'?0:1,Math.min(id==='bs'?100:50,num))
-  }else tune[k]=['reverse','separate','symmetric'].includes(k)?v==='yes':v
+function batchPlan(){
+ const mode=$('bm').value,gradient=$('bg').value,activate=$('activate').checked;
+ const mapped=method($('bPreserve').checked,$('bNear').checked);
+ const edits=[];
+ for(const [id,key] of [['bs','strength'],['bl','limit'],['ba','axis'],['bChannel','channel'],['bnm','minimum'],['bdot','dot'],['br','reverse'],['bSymmetric','symmetric'],['bSeparate','separate']]){
+  const op=$(id).value;if(!op)continue;
+  if(op==='inherit'){edits.push((t)=>{delete t[key]});continue}
+  if(id==='bs'||id==='bl'){
+   const value=+$(id+'n').value,min=id==='bs'?0:1,max=id==='bs'?100:50;
+   edits.push((t,r)=>{
+    const n=op==='set'?value:Number(opt(r,key))+(op==='add'?value:-value);
+    t[key]=Math.max(min,Math.min(max,n))
+   })
+  }else{
+   const value=id==='bnm'?$('bnmn').value:id==='bdot'?+$('bdotn').value:
+    ['reverse','separate','symmetric'].includes(key)?op==='yes':op;
+   edits.push(t=>{t[key]=value})
+  }
  }
- return {mode,grad,on,tune}
+ return r=>{
+  const tune={...r.tune};
+  if(mode)delete tune.beforeKeep;
+  for(const edit of edits)edit(tune,r);
+  return {mode:mode==='inherit'?'':mode==='set'?mapped:mode||r.mode,
+   grad:gradient==='inherit'?'':gradient||r.grad,on:r.on||activate,tune}
+ }
 }
+const batchViews=new WeakMap();
 function redrawBatch(){
  $('batchOptions').hidden=$('bm').value!=='set';
  let single=$('matchType').value==='single';if(single)$('which').value='any';
@@ -2041,15 +2109,30 @@ function redrawBatch(){
  let pending=batchKeys.some(id=>$(id).value)||$('activate').checked;
  $('matchCount').textContent=tr('対象 ')+n+tr(' 枚');
  $('skipCount').textContent=skip?tr('参照なし ')+skip+tr(' 枚を除外'):'';
- let frag=document.createDocumentFragment(),off=0,disabled=0,nonSafe=0;
+ const plan=batchPlan(),container=$('batchList'),lines=[];
+ let off=0,disabled=0,nonSafe=0,replace=container.childElementCount!==n;
  for(let r of chosen){
-  let next=plan(r),line=document.createElement('div'),label=document.createElement('span'),val=document.createElement('small');
-  if(!next.on)off++;if(!gradientOn(next)||(next.mode||defaults.mode)==='keep')disabled++;
-  if(!['safe','nearShade'].includes(next.mode||defaults.mode))nonSafe++;
-  label.textContent=stem(r.n);val.textContent=(!next.on?'○ ':'')+(gradientOn(next)&&next.mode!=='keep'?opt(next,'strength')+'%':'OFF · '+opt(next,'strength')+'%');
-  line.title=r.n+'\n'+effective(r)+' → '+effective(next);line.append(label,val);frag.append(line)
+  const next=plan(r),enabled=gradientOn(next);
+  if(!next.on)off++;if(!enabled)disabled++;
+  if(!near(modeOf(next)))nonSafe++;
+  let view=batchViews.get(r);
+  if(!view){
+   const line=document.createElement('div'),label=document.createElement('span'),val=document.createElement('small');
+   label.textContent=stem(r.n);line.append(label,val);
+   view={line,val};batchViews.set(r,view)
+  }
+  const value=(!next.on?'○ ':'')+(enabled?'':'OFF · ')+opt(next,'strength')+'%';
+  if(view.value!==value)view.val.textContent=view.value=value;
+  const title=r.n+'\n'+effective(r)+' → '+effective(next);
+  if(view.title!==title)view.line.title=view.title=title;
+  if(!replace&&container.children[lines.length]!==view.line)replace=true;
+  lines.push(view.line)
  }
- $('batchList').replaceChildren(frag);
+ if(replace){
+  const frag=document.createDocumentFragment();
+  for(let line of lines)frag.append(line);
+  container.replaceChildren(frag)
+ }
  $('listLegend').textContent=tr('適用後の強さを表示。○ は書き出し対象外。');
  let help=[];
  if(disabled&&['bs','ba','bnm','bdot','br','bSymmetric','bChannel'].some(id=>$(id).value))help.push(disabled+tr(' 枚ではグラデーションが無効です。必要に応じて ON を指定してください。'));
@@ -2089,7 +2172,7 @@ function refreshSettings(){
 }
 $('applyBatch').onclick=()=>{
  if($('applyBatch').disabled)return;
- let {chosen}=batchRows(),undo=[];
+ let {chosen}=batchRows(),undo=[],plan=batchPlan();
  for(let r of chosen){
   let old={mode:r.mode,grad:r.grad,on:r.on,tune:r.tune},next=plan(r);
   undo.push({r,old,next});Object.assign(r,next)
@@ -2106,26 +2189,67 @@ $('undoBatch').onclick=()=>{
 };
 
 function shown(){let f=$('filter').value,q=$('search').value.toLowerCase();return rows.filter(r=>r.n.toLowerCase().includes(q)&&(!f||(f==='yes'?r.on:f==='no'?!r.ref:f==='auto'?!!r.ref:f==='approx'?estimated(r):edited(r))))}
-function edited(r){return r.skip?.length||r.raw||Object.keys(r.tune||{}).length||r.grad||r.mode||r.match!==r.ref||refKey(r)!==JSON.stringify(initialOf(r))||Object.keys(r.pix).length}
-function list(scroll=false){
- previews.disconnect();
- let items=shown(),frag=document.createDocumentFragment(),selected;
- $('count').textContent=rows.filter(r=>r.on).length+' / '+rows.length+tr(' 選択');$('shown').textContent=amount(items.length,' 件');
- for(let r of items){
- let el=document.createElement('div'),box=document.createElement('input'),label=document.createElement('div'),note=document.createElement('small');el.className='file'+(r===cur?' on':'');el.title=r.n+'\n'+effective(r);box.type='checkbox';box.checked=r.on;box.disabled=!canExport(r);box.onclick=e=>{e.stopPropagation();r.on=box.checked;list();if(three)update()};el.onclick=()=>run(()=>select(r));
- label.textContent=stem(r.n);note.textContent=(r.n.split('/').at(-2)||'PNG')+(edited(r)?tr('　● 編集'):'')+(!canExport(r)?tr('　未対応'):'');if(estimated(r)){note.textContent+=' · '+tr('推定');note.style.color='#e6bc82'}label.append(note);let mini=document.createElement('canvas');mini.width=mini.height=1;mini.dataset.n=r.n;
- el.append(box,mini,label);frag.append(el);previews.observe(mini);if(r===cur)selected=el
+function edited(r){return r.skip?.length||r.raw||Object.keys(r.tune||{}).length||r.grad||r.mode||r.match!==r.ref||!isInitial(r)||Object.keys(r.pix).length}
+const rowViews=new WeakMap();
+let listed=[];
+function fileView(r){
+ let v=rowViews.get(r);
+ if(!v){
+  const el=document.createElement('div'),box=document.createElement('input'),label=document.createElement('div');
+  const note=document.createElement('small'),mini=document.createElement('canvas');
+  box.type='checkbox';
+  box.onclick=e=>{e.stopPropagation();r.on=box.checked;list();if(three)update()};
+  el.onclick=()=>run(()=>select(r));
+  label.textContent=stem(r.n);label.append(note);
+  mini.width=mini.height=1;mini.dataset.n=r.n;
+  el.append(box,mini,label);
+  v={el,box,note,mini,folder:r.n.split('/').at(-2)||'PNG'};
+  rowViews.set(r,v)
  }
- $('list').replaceChildren(frag);if(selected&&scroll)$('list').scrollTop=selected.offsetTop-$('list').offsetTop-50
+ const {el,box,note}=v,disabled=!canExport(r),approx=estimated(r);
+ let title=r.n+'\n'+effective(r);
+ if(v.title!==title)el.title=v.title=title;
+ let name='file'+(r===cur?' on':'');
+ if(v.name!==name)el.className=v.name=name;
+ if(box.checked!==r.on)box.checked=r.on;
+ if(box.disabled!==disabled)box.disabled=disabled;
+ let text=v.folder+(edited(r)?tr('　● 編集'):'')+(disabled?tr('　未対応'):'')+(approx?' · '+tr('推定'):'');
+ if(text!==v.text){
+  note.textContent=v.text=text;
+  note.style.color=approx?'#e6bc82':''
+ }
+ return v
 }
-
+function list(scroll=false){
+ const items=shown(),container=$('list');
+ const rebuild=items.length!==listed.length||items.some((r,i)=>r!==listed[i]);
+ const frag=rebuild?document.createDocumentFragment():null;
+ if(rebuild)previews.disconnect();
+ const count=rows.filter(r=>r.on).length+' / '+rows.length+tr(' 選択');
+ if($('count').textContent!==count)$('count').textContent=count;
+ const summary=amount(items.length,' 件');
+ if($('shown').textContent!==summary)$('shown').textContent=summary;
+ let selected;
+ for(let r of items){
+  let {el,mini}=fileView(r);
+  if(rebuild){
+   frag.append(el);
+   if(!mini.dataset.loaded)previews.observe(mini)
+  }
+  if(r===cur)selected=el
+ }
+ if(rebuild){container.replaceChildren(frag);listed=items}
+ if(selected&&scroll)container.scrollTop=selected.offsetTop-container.offsetTop-50
+}
 async function select(r,reset=true){
  status();
  if(three)preferredScope=$('scope').value;
+ previewCache=null;lastOverlay=null;
  cur=r;$('approxNote').hidden=!estimated(r);history=[];three=false;zoom=1;faces=[];$('variant').hidden=true;src=dst=ref=null;colors=[];list(reset);
  showEgg(r);showVariants(r);$('undoRef').disabled=!previousPalette.has(r);refreshControls();
  $('title').textContent=r?stem(r.n):tr('ファイルを選択');$('path').textContent=r?.n||'';
- $('refname').textContent=r?.ref||tr('対応なし ・ 元の色を維持');$('palette').replaceChildren();$('refChips').replaceChildren();$('legend').hidden=true;
+ $('refname').textContent=r?.ref||tr('対応なし ・ 元の色を維持');swatchButtons.clear();$('palette').replaceChildren();$('refChips').replaceChildren();$('legend').hidden=true;
+ $('before').original=null;
  for(let id of ['before','after'])$(id).width=1;
  $('size').textContent=$('diff').textContent='';$('model').disabled=true;$('png').disabled=true;
  $('export').disabled=!A||A.single||demo;$('choose').disabled=!B||!r||B.single||B.empty;$('auto').disabled=!B||!r;
@@ -2144,7 +2268,13 @@ async function select(r,reset=true){
  if(three)$('scope').value=preferredScope;
  else if(['face','cube'].includes($('scope').value))$('scope').value='pixel';update()
 }
-function pick(c,toggle=true){paint=c;$('tools').lastElementChild.textContent=tr('指定色で塗る　')+hex(c);for(let el of $('palette').querySelectorAll('button'))el.classList.toggle('pick',el.title===hex(c));if(toggle){panel(true);setAct('paint');if($('mask').checked)update()}}
+const swatchButtons=new Map();
+function pick(c,toggle=true){
+ swatchButtons.get(paint)?.classList.remove('pick');
+ paint=c;swatchButtons.get(c)?.classList.add('pick');
+ $('tools').lastElementChild.textContent=tr('指定色で塗る　')+hex(c);
+ if(toggle){panel(true);setAct('paint');if($('mask').checked)update()}
+}
 function setAct(x){act=x;for(let el of $('tools').children)el.classList.toggle('on',el.dataset.act===act)}
 
 const categoryNames={keep:'元の色を保護',exact:'完全置換',shade:'陰影維持',paint:'指定色'};
@@ -2192,7 +2322,7 @@ function update(){
  $('choose').hidden=$('auto').hidden=!!B?.empty;
 
  if(B?.empty)$('refname').textContent=tr('色調整のみ');
- dst=recolor(src,colors,cur);
+ dst=recolor(src,colors,cur,true);
  const unit=dotUnit(src),auto=!+opt(cur,'dot');
  $('dotHint').textContent=' · '+dotUnit(src,individual?cur:null)+' px';
  $('gridReadout').textContent=tr('1ドット')+' = '+unit+' × '+unit+' px · '+(auto?tr('自動判定'):tr('手動'));
@@ -2221,9 +2351,20 @@ function update(){
  }else if(want3D&&!faces.length)$('hint').textContent=tr('この画像は 2D で表示します。対応モデルに切り替えると 3D に戻ります。');
  $('model').classList.toggle('on',three);$('uv').classList.toggle('on',!three);
  showParts();let show=editOverlay();
- if(three)render(show);else{blit($('before'),src);blit($('after'),show)}resize()
+ if(three)render(show);
+ else{
+  const before=$('before');
+  if(before.original!==src){blit(before,src);before.original=src}
+  blit($('after'),show)
+ }
+ resize()
 }
-function blit(c,{w,h,p}){c.width=w;c.height=h;c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(p),w,h),0,0)}
+function blit(c,{w,h,p}){
+ if(c.width!==w)c.width=w;
+ if(c.height!==h)c.height=h;
+ const view=new Uint8ClampedArray(p.buffer,p.byteOffset,p.byteLength);
+ c.getContext('2d').putImageData(new ImageData(view,w,h),0,0)
+}
 function resize(){for(let id of ['before','after']){let c=$(id),s=c.parentElement,z=Math.min((s.clientWidth-12)/c.width,(s.clientHeight-12)/c.height)*zoom;c.style.width=c.width*z+'px';c.style.height=c.height*z+'px';s.style.justifyContent=c.width*z>s.clientWidth?'start':'center';s.style.alignItems=c.height*z>s.clientHeight?'start':'center'}$('zoomValue').value=Math.round(zoom*100)}
 window.onresize=resize;
 
@@ -2241,12 +2382,21 @@ function texturePath(model,key){
  let [ns,path]=key.includes(':')?key.split(':'):['minecraft',key];
  return prefix+'assets/'+ns+'/textures/'+path+'.png'
 }
+function yieldForUI(){
+ let last=performance.now();
+ return ()=>{
+  if(performance.now()-last<24)return null;
+  last=performance.now();return sleep()
+ }
+}
 async function indexModels(){
  if(A.index)return;
  A.index=new Map();
+ const pause=yieldForUI();
  for(let [model,entry] of A.files){
   if(!model.includes('/models/')||!model.endsWith('.json')||entry.size>2000000)continue;
   try{
+   let pending=pause();if(pending)await pending;
    let m=JSON.parse(dec.decode(await entry.read()));if(!m.elements?.length)continue;
    let keys=new Set();
    for(let e of m.elements)for(let f of Object.values(e.faces||{})){
@@ -2256,7 +2406,36 @@ async function indexModels(){
   }catch{}
  }
 }
+// The pack owns its cache. Shared pixel arrays are read-only, including
+// when a material recipe uses one reference in multiple different tints.
+const imageCaches=new WeakMap();
 async function readImg(pack,n){
+ let cache=imageCaches.get(pack);
+ if(!cache){
+  cache={ready:new Map(),pending:new Map(),bytes:0};
+  imageCaches.set(pack,cache)
+ }
+ const {ready,pending}=cache;
+ if(ready.has(n)){
+  const im=ready.get(n);ready.delete(n);ready.set(n,im);return im
+ }
+ if(pending.has(n))return pending.get(n);
+ const request=loadImage(pack,n);
+ pending.set(n,request);
+ try{
+  const im=await request;
+  const budget=16*1024*1024;
+  if(im.p.byteLength<=budget){
+   ready.set(n,im);cache.bytes+=im.p.byteLength;
+   while(cache.bytes>budget||ready.size>512){
+    const key=ready.keys().next().value;
+    cache.bytes-=ready.get(key).p.byteLength;ready.delete(key)
+   }
+  }
+  return im
+ }finally{pending.delete(n)}
+}
+async function loadImage(pack,n){
  let im=await decode(await pack.files.get(n).read());
  im.fw=im.w;im.fh=im.h;im.x0=im.y0=0;
  let entry=pack.files.get(n+'.mcmeta');
@@ -2344,15 +2523,26 @@ function showParts(){
 const R=420;
 // Store the nearest layers per covered pixel. The pick buffer always points
 // to the frontmost face even if a different texture shows through it.
-function layers(left,right){
+function layers(left,right,scratch={}){
  const count=R*R,limit=12;
- const size=u8(count),zbuf=[],front=[],back=[],opacity=[];
+ const {size,zbuf,front,back,opacity}=scratch.buffers??={
+  size:u8(count),zbuf:[],front:[],back:[],opacity:[]
+ };
+ // Only layers below size[i] are live. Reuse the depth and color planes.
+ size.fill(0);
  function allocate(){
   zbuf.push(new Float32Array(count));front.push(new Uint32Array(count));
   back.push(new Uint32Array(count));opacity.push(u8(count))
  }
+ if(!zbuf.length)allocate();
+ const z0=zbuf[0],l0=front[0],r0=back[0],alpha0=opacity[0];
  function insert(i,z,source,target,alpha){
   let n=size[i],at=0;
+  if(!n||alpha===255&&alpha0[i]===255){
+   if(n&&z0[i]>z+1e-6)return false;
+   size[i]=1;z0[i]=z;l0[i]=source;r0[i]=target;alpha0[i]=alpha;
+   return true
+  }
   while(at<n&&zbuf[at][i]>z+1e-6){
    if(opacity[at][i]===255)return false;
    at++
@@ -2375,6 +2565,11 @@ function layers(left,right){
  function finish(){
   for(let i=0;i<count;i++){
    if(!size[i])continue;
+   if(alpha0[i]===255){
+    put(left,i,l0[i]);put(right,i,r0[i]);
+    left[i*4+3]=right[i*4+3]=255;
+    continue
+   }
    let a=0,x=0,y=0,z=0,u=0,v=0,w=0;
    for(let k=0;k<size[i]&&a<1;k++){
     let weight=opacity[k][i]/255*(1-a),l=front[k][i],r=back[k][i];
@@ -2390,9 +2585,21 @@ function layers(left,right){
  return {insert,finish}
 }
 
-function render(show){
- let left=u8(R*R*4),right=left.slice(),stack=layers(left,right);hits=new Int32Array(R*R*2).fill(-1);
- for(let tex of extras)tex.result=tex.r?.on&&canExport(tex.r)?recolor(tex.image,tex.colors,tex.r):tex.image;
+let frameBuffers=null,lastOverlay=null;
+function rotatePreview(){
+ if(!three||!lastOverlay)return;
+ for(let [i,k] of ['yawValue','pitchValue'].entries())$(k).value=Math.round(rot[i]*180/Math.PI)%360;
+ render(lastOverlay,true)
+}
+function render(show,rotationOnly=false){
+ const frame=frameBuffers??={left:u8(R*R*4),right:u8(R*R*4),hits:new Int32Array(R*R*2)};
+ const {left,right}=frame;
+ left.fill(0);right.fill(0);hits=frame.hits.fill(-1);
+ const stack=layers(left,right,frame);
+ if(!rotationOnly){
+  lastOverlay=show;
+  for(let tex of extras)tex.result=tex.r?.on&&canExport(tex.r)?recolor(tex.image,tex.colors,tex.r):tex.image
+ }
  // The sulfur cube's eyes are on its north face. Keep that orientation
  // when moving between the creature and the shared bucket material.
  let yaw=rot[0]+($('variant').value.endsWith('/sulfur_cube_bucket_3d.json')?Math.PI:0);
@@ -2404,20 +2611,36 @@ function render(show){
  if(det<.001)continue;
  let xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),[u,v,,t]=f.coords;
  let minx=Math.max(0,Math.floor(Math.min(...xs))),maxx=Math.min(R,Math.ceil(Math.max(...xs))),maxy=Math.min(R,Math.ceil(Math.max(...ys)));
- for(let y=Math.max(0,Math.floor(Math.min(...ys)));y<maxy;y++)for(let x=minx;x<maxx;x++){
- let X=x+.5-a[0],Y=y+.5-a[1],s=(X*ey-Y*ex)/det,k=(Y*dx-X*dy)/det;
+ const dz=b[2]-a[2],fz=d[2]-a[2],du=v[0]-u[0],dv=v[1]-u[1],fu=t[0]-u[0],fv=t[1]-u[1];
+ for(let y=Math.max(0,Math.floor(Math.min(...ys)));y<maxy;y++){
+ const Y=y+.5-a[1],yex=Y*ex,ydx=Y*dx;
+ for(let x=minx;x<maxx;x++){
+ let X=x+.5-a[0],s=(X*ey-yex)/det,k=(ydx-X*dy)/det;
  if(s<0||s>=1||k<0||k>=1)continue;
- let z=a[2]+s*(b[2]-a[2])+k*(d[2]-a[2]),i=y*R+x;
- let l=Math.floor(u[0]+s*(v[0]-u[0])+k*(t[0]-u[0])),h=Math.floor(u[1]+s*(v[1]-u[1])+k*(t[1]-u[1]));
+ let z=a[2]+s*dz+k*fz,i=y*R+x;
+ let l=Math.floor(u[0]+s*du+k*fu),h=Math.floor(u[1]+s*dv+k*fv);
  let j=h*im.w+l;if(l<0||l>=im.w||h<0||h>=im.h||!im.p[j*4+3])continue;
  if(stack.insert(i,z,rgb(im.p,j),rgb(preview.p,j),im.p[4*j+3])){
   hits[i*2]=fi;hits[i*2+1]=f.tex.active?j:-1
  }
- }}
+ }}}
  stack.finish();
+ $('before').original=null;
  blit($('before'),{w:R,h:R,p:left});blit($('after'),{w:R,h:R,p:right})
 }
-function snapshot(){history.push({pix:{...cur.pix},on:cur.on});if(history.length>25)history.shift()}
+function remember(entry){
+ history.push(entry);if(history.length>25)history.shift();
+ return entry
+}
+function undoStroke(){
+ const entry=history.pop();if(!entry)return;
+ cur.on=entry.on;
+ if(entry.pix)cur.pix=entry.pix;
+ else for(let [i,value] of entry.previous){
+  if(value===undefined)delete cur.pix[i];else cur.pix[i]=value
+ }
+ update();list()
+}
 function edit(i,fi,g=null){
  let {w,h,p}=src;if(i<0||!p[4*i+3])return;if(!cur.ref){msg(tr('参照を変更してから部分編集してください。'));return}
  let c=rgb(p,i),scope=g?.scope||$('scope').value,indices=new Set([i]);
@@ -2430,9 +2653,17 @@ function edit(i,fi,g=null){
  }
  if(g){for(let j of indices)g.seen.add(j)}
  let target=act==='clear'?undefined:act==='paint'?paint:act;
- if(cur.on&&[...indices].every(j=>cur.pix[j]===target))return;
- if(!g||!g.dirty)snapshot();
- for(let j of indices)if(act==='clear')delete cur.pix[j];else cur.pix[j]=act==='paint'?paint:act;
+ let entry=g?.entry;
+ for(let j of indices){
+  const before=cur.pix[j];
+  if(before===target)continue;
+  if(!entry)entry=remember({on:cur.on,previous:new Map()});
+  if(!entry.previous.has(j))entry.previous.set(j,before);
+  if(target===undefined)delete cur.pix[j];else cur.pix[j]=target
+ }
+ if(!entry&&!cur.on)entry=remember({on:false,previous:new Map()});
+ if(!entry)return;
+ if(g)g.entry=entry;
  cur.on=true;if(g){g.dirty=true;deferPaint()}else{list();update()}
 }
 
@@ -2448,7 +2679,7 @@ function at(c,x,y){
  let i=y*c.width+x;return three?[hits[2*i+1],hits[2*i]]:[i,-1]
 }
 function deferPaint(){
- if(!paintFrame)paintFrame=requestAnimationFrame(()=>{paintFrame=0;update()})
+ if(!paintFrame)paintFrame=requestAnimationFrame(()=>{paintFrame=0;if(gesture?.state==='rotate')rotatePreview();else update()})
 }
 function strokePath(g,point){
  let [x0,y0]=g.last,[x1,y1]=point;g.last=point;
@@ -2483,7 +2714,7 @@ function endGesture(e,cancel=false){
  if(g.c.hasPointerCapture(g.id))g.c.releasePointerCapture(g.id);
  if(paintFrame){cancelAnimationFrame(paintFrame);paintFrame=0}
  if(g.dirty)list();
- if(g.dirty||g.state==='rotate')update()
+ if(g.state==='rotate')rotatePreview();else if(g.dirty)update()
 }
 for(let id of ['before','after']){
  let c=$(id);
@@ -2524,23 +2755,30 @@ $('scope').onchange=()=>{if(['cube','face'].includes($('scope').value)){want3D=t
  $('variant').onchange=()=>run(async()=>{selectedModels.set(cur.n,$('variant').value);faces=await geometry(cur.n);three=want3D&&!!faces.length;update()});
  bindControls();
 for(let el of $('tools').children)el.onclick=()=>setAct(el.dataset.act);
-$('undo').onclick=()=>{if(history.length){Object.assign(cur,history.pop());update();list()}};
-$('reset').onclick=()=>{if(cur){snapshot();cur.pix={};list();update()}};
+$('undo').onclick=undoStroke;
+$('reset').onclick=()=>{if(cur&&Object.keys(cur.pix).length){remember({pix:cur.pix,on:cur.on});cur.pix={};list();update()}};
 $('plus').onclick=()=>{zoom=Math.min(zoom*1.5,16);resize()};$('minus').onclick=()=>{zoom=Math.max(zoom/1.5,.5);resize()};$('fit').onclick=()=>{zoom=1;resize()};
 $('search').oninput=$('filter').onchange=()=>{list();$('list').scrollTop=0};
 for(let id of ['all','none'])$(id).onclick=()=>{for(let r of shown())r.on=canExport(r)&&id==='all';list();if(three)update()};
 $('mask').onchange=update;
 // All consumers use the same ordered set of source paths.
 const refsOf=r=>r?.ref?[r.ref,...(r.more||[])]:[];
+function isInitial(r){
+ const paths=autoRefs.get(r.n)?.paths;
+ return !!paths&&(r.ref||null)===(paths[0]||null)&&(r.more?.length||0)===Math.max(0,paths.length-1)&&(!r.more||r.more.every((n,i)=>paths[i+1]===n))
+}
 const initialOf=r=>autoRefs.get(r?.n)?.paths.slice()||[];
-const estimated=r=>!r?.raw&&!!autoRefs.get(r?.n)?.approx&&refKey(r)===JSON.stringify(initialOf(r));
+const estimated=r=>!r?.raw&&!!autoRefs.get(r?.n)?.approx&&isInitial(r);
 const refKey=r=>JSON.stringify(refsOf(r));
 let priorRefs=[],selection=new Set(),rev=0,thumbQueue=Promise.resolve();
 function flushRefs(){priorRefs=[];selection.clear();rev++;observer.disconnect()}
-async function combined(paths,withThumbs=false,r=null){
+async function combined(paths,withThumbs=false,r=null,version=null){
  let kind=recipe(r,paths);
  let map=new Map(),thumbs=[],sets=new Map();
+ const pause=paths.length>32?yieldForUI():null;
  for(let name of paths){
+  const pending=pause?.();if(pending)await pending;
+  if(version!==null&&version!==rev)return null;
   let img=await prepareSample(await readImg(B,name),name,kind);
   if(withThumbs){let original=img.preview||img,t=thumb(original);t.title=original.w+' × '+original.h;thumbs.push(t)}
   if(kind.startsWith('banner:')&&!img.p.some((v,i)=>i%4===3&&v))continue;
@@ -2566,7 +2804,7 @@ function thumb(img){
  blit(c,{w,h,p});return c
 }
 function showRefs(paths,images){
- $('refname').textContent=amount(paths.length,' 枚　·　')+amount(colors.filter(q=>!cur.skip?.includes(q[0])).length,' 色（重複を除く）');
+ $('refname').textContent=amount(paths.length,' 枚　·　')+amount(activeColors(),' 色（重複を除く）');
  $('refChips').replaceChildren();
  paths.forEach((n,i)=>{
   let tag=document.createElement('div'),title=document.createElement('span');
@@ -2575,7 +2813,7 @@ function showRefs(paths,images){
   tag.append(images[i],title,remove);$('refChips').append(tag)
  })
 }
-const miniatures=new WeakMap(),previousPalette=new WeakMap();
+const previousPalette=new WeakMap();
 let previewQueue=Promise.resolve();
 const previews=new IntersectionObserver(entries=>{
  for(let {target,isIntersecting} of entries)if(isIntersecting){
@@ -2584,12 +2822,10 @@ const previews=new IntersectionObserver(entries=>{
   previewQueue=previewQueue.then(async()=>{
    if(!target.isConnected||pack!==A)return;
    try{
-    const file=pack.files.get(name);
-    let canvas=miniatures.get(file);
-    if(!canvas){canvas=thumb(await readImg(pack,name));miniatures.set(file,canvas)}
+    const canvas=thumb(await readImg(pack,name));
     if(target.isConnected){
      target.width=canvas.width;target.height=canvas.height;
-     target.getContext('2d').drawImage(canvas,0,0)
+     target.getContext('2d').drawImage(canvas,0,0);target.dataset.loaded='1'
     }
    }catch{}
   })
@@ -2603,6 +2839,12 @@ $('undoRef').onclick=()=>{
  let before=previousPalette.get(cur);if(!before)return;
  previousPalette.delete(cur);Object.assign(cur,before);run(()=>select(cur,false))
 };
+function activeColors(){
+ if(!cur.skip?.length)return colors.length;
+ const excluded=new Set(cur.skip);
+ let total=0;for(let [c] of colors)if(!excluded.has(c))total++;
+ return total
+}
 function toggleSwatch(c,el){
  snapshotRefs();
  let omit=new Set(cur.skip||[]);
@@ -2611,15 +2853,16 @@ function toggleSwatch(c,el){
  el.classList.toggle('omit',omit.has(c));
  let action=el.querySelector('input');
  action.value=omit.has(c)?'↶':'×';action.title=tr(omit.has(c)?'色を戻す':'この色を外す')+' '+hex(c);
- $('refname').textContent=amount(refsOf(cur).length,' 枚　·　')+amount(colors.filter(q=>!omit.has(q[0])).length,' 色（重複を除く）');
+ $('refname').textContent=amount(refsOf(cur).length,' 枚　·　')+amount(activeColors(),' 色（重複を除く）');
  list();update()
 }
 function paintSwatches(){
+ swatchButtons.clear();
  let omit=new Set(cur.skip||[]);
  for(let [c] of colors){
   let wrap=document.createElement('span'),b=document.createElement('button'),x=document.createElement('input');
   wrap.className='colorTile'+(omit.has(c)?' omit':'');
-  b.style.background=hex(c);b.title=hex(c);b.onclick=()=>pick(c);
+  swatchButtons.set(c,b);b.style.background=hex(c);b.title=hex(c);b.onclick=()=>pick(c);
   x.type='button';x.value=omit.has(c)?'↶':'×';x.title=tr(omit.has(c)?'色を戻す':'この色を外す')+' '+hex(c);
   x.onclick=()=>toggleSwatch(c,wrap);
   wrap.append(b,x);$('palette').append(wrap)
@@ -2646,11 +2889,20 @@ function nameElement(n){
  label.textContent=stem(n);path.textContent=(B.origins?.get(n)?B.origins.get(n)+' · ':'')+(n.includes('/')?n.slice(0,n.lastIndexOf('/')).split('/textures/').pop():'PNG');label.append(path);return label
 }
 function matches(){
- observer.disconnect();let q=$('find').value.trim().toLowerCase(),a=B.names.filter(n=>(!$('itemOnly').checked||n.includes('/textures/item/'))&&n.toLowerCase().includes(q));
- a.sort((x,y)=>Number(stem(y).toLowerCase().startsWith(q))-Number(stem(x).toLowerCase().startsWith(q)));
+ observer.disconnect();
+ const q=$('find').value.trim().toLowerCase(),items=$('itemOnly').checked,first=[],rest=[];
+ let count=0;
+ for(let n of B.names){
+  if((items&&!n.includes('/textures/item/'))||!n.toLowerCase().includes(q))continue;
+  count++;
+  if(first.length===300)continue;
+  if(!q||stem(n).toLowerCase().startsWith(q))first.push(n);
+  else if(rest.length<300)rest.push(n)
+ }
+ const a=first.concat(rest).slice(0,300);
  $('matches').replaceChildren();$('matches').scrollTop=0;
- $('found').textContent=amount(a.length,' 件')+(a.length>300?tr(' ・ 先頭 300 件を表示'):'');
- for(let n of a.slice(0,300)){
+ $('found').textContent=amount(count,' 件')+(count>300?tr(' ・ 先頭 300 件を表示'):'');
+ for(let n of a){
   let line=document.createElement('label'),cb=document.createElement('input'),c=document.createElement('canvas');
   line.title=n;cb.type='checkbox';cb.checked=selection.has(n);cb.dataset.n=c.dataset.n=n;
   cb.onchange=()=>{if(cb.checked)selection.add(n);else selection.delete(n);review()};
@@ -2675,7 +2927,7 @@ async function review(){
   b.onclick=()=>{selection.delete(n);review()};$('chosen').append(b)
  }
  try{
-  let result=await combined(names,true,{n:cur.n,raw:$('raw').checked});if(rev!==version)return;
+  let result=await combined(names,true,{n:cur.n,raw:$('raw').checked},version);if(rev!==version)return;
   slots.forEach((s,i)=>s.replaceWith(result.thumbs[i]));
   $('totalColors').textContent=amount(result.colors.length,' 色');
   for(let [c] of result.colors.slice(0,220)){
@@ -2717,7 +2969,7 @@ function showEgg(r){
  menu.hidden=choices.length===1;
  $('eggMob').title=menu.value;
  $('eggOriginal').disabled=!initialOf(r).length;
- $('eggOriginal').classList.toggle('on',refKey(r)===JSON.stringify(initialOf(r)));
+ $('eggOriginal').classList.toggle('on',isInitial(r));
  $('eggMob').classList.toggle('on',!!chosen&&refsOf(r).length===1);
  $('eggMix').classList.toggle('on',!!chosen&&refsOf(r).length>1)
 }
@@ -2813,7 +3065,7 @@ async function openPack(id,f,provided=null){
   if(defaults.mode==='adjust')defaults.toneOn=true
  }
  $('app').classList.toggle('start',!(id==='a'?B:A));$('tryDemo').hidden=true;
- if(id==='a'){A=pack;selectedModels.clear()}else B=pack;
+ if(id==='a'){A=pack;selectedModels.clear();frameBuffers=null;hits=null}else B=pack;
  $('export').hidden=!!A?.single;panel(false);
  $(id+'n').textContent=f.name+'　·　'+amount(pack.names.length,' 枚');$('search').value=$('filter').value='';
  await mapFiles();status();await select(cur);resize()
@@ -2836,10 +3088,14 @@ function download(data,name){
 $('png').onclick=()=>run(async()=>download(await encode(dst),stem(cur.n)+'-recolor.png'));
 $('export').onclick=()=>run(async()=>{
  let targets=rows.filter(r=>r.on&&canExport(r));check(targets.length,tr('書き出す画像にチェックを入れてください。'));
- let changes=new Map(),last,cols,k=0;
+ let changes=new Map(),last,cols,k=0,lastYield=performance.now();
  for(let r of targets){
- if(!(k++%10)){msg(tr('変換中　')+k+' / '+targets.length+'　'+base(r.n));await sleep()}
- try{let key=(opt(r,'separate')?r.n:'')+'|'+recipe(r)+'|'+refKey(r);if(last!==key){cols=(await combined(refsOf(r),false,r)).colors;last=key}
+ k++;
+ if(k===1||performance.now()-lastYield>24){msg(tr('変換中　')+k+' / '+targets.length+'　'+base(r.n));await sleep();lastYield=performance.now()}
+ try{
+  const material=opt(r,'separate')&&(toolId(r.n)||/_(bed|banner)(?:_3d)?$/.test(stem(r.n)));
+  const paths=refsOf(r),key=JSON.stringify([material?r.n:null,recipe(r,paths),paths]);
+  if(last!==key){cols=(await combined(paths,false,r)).colors;last=key}
  let image=recolor(await readImg(A,r.n),cols,r);
  if(image.diff)changes.set(r.n,await encode(image))
  }catch(e){throw Error(r.n+' ／ '+e.message+tr('。該当画像のチェックを外して再試行してください。'))}
@@ -2854,10 +3110,10 @@ $('save').onclick=()=>{if(!A||!B||demo)return msg(tr('元画像と見本を読�
 $('load').onchange=()=>{let f=$('load').files[0];$('load').value='';run(async()=>{
  if(!f)return;let x=JSON.parse(await f.text()),modes=['safe','shade','exact','nearShade','adjust'];
  check(A&&B&&!demo&&[1,2,3,4,5,6,7,8].includes(x.v)&&x.a===A.id&&x.b===B.id&&x.rows.length===rows.length&&modes.includes(x.mode),tr('保存時と同じ元画像と見本を読み込んでください'));
- let idx=rows.indexOf(cur);
+ let idx=rows.indexOf(cur),known=new Set(B.names);
  let next=rows.map((r,i)=>{let t=x.rows[i],more=x.v>=4?t.more??[]:[];
- check(Array.isArray(more)&&more.every(n=>n!==t.ref&&B.names.includes(n))&&(!more.length||t.ref)&&new Set(more).size===more.length,tr('無効な参照画像'));
- check(t.n===r.n&&(!t.ref||B.names.includes(t.ref))&&[...modes,'','keep'].includes(t.mode)&&Object.entries(t.pix).every(([i,v])=>/^\d+$/.test(i)&&(['keep','shade','exact'].includes(v)||Number.isInteger(v)&&v>=0&&v<=16777215)),tr('無効な設定'));
+ check(Array.isArray(more)&&more.every(n=>n!==t.ref&&known.has(n))&&(!more.length||t.ref)&&new Set(more).size===more.length,tr('無効な参照画像'));
+ check(t.n===r.n&&(!t.ref||known.has(t.ref))&&[...modes,'','keep'].includes(t.mode)&&Object.entries(t.pix).every(([i,v])=>/^\d+$/.test(i)&&(['keep','shade','exact'].includes(v)||Number.isInteger(v)&&v>=0&&v<=16777215)),tr('無効な設定'));
  // Add newly available defaults to old projects without opting them into export.
  let newlyMatched=!t.ref&&!t.match&&r.match;
  if(newlyMatched){t.ref=r.match;more=initialOf(r).slice(1);t.on=false}
@@ -2950,7 +3206,7 @@ function setupUI(){
   if(!demo)for(let [key,pack] of [['an',A],['bn',B]])if(pack)$(key).textContent=(pack.empty?tr('色調整のみ'):pack.bundle?tr('複数 PNG'):pack.name)+'　·　'+amount(pack.names.length,' 枚');
   if(cur&&src){
    $('inspect').textContent=tr('画素にカーソルを合わせて色を確認');
-   $('refname').textContent=cur.ref?amount(refsOf(cur).length,' 枚　·　')+amount(colors.filter(q=>!cur.skip?.includes(q[0])).length,' 色（重複を除く）'):tr('対応なし ・ 元の色を維持');
+   $('refname').textContent=cur.ref?amount(refsOf(cur).length,' 枚　·　')+amount(activeColors(),' 色（重複を除く）'):tr('対応なし ・ 元の色を維持');
    for(let b of $('refChips').querySelectorAll('button'))b.title=tr('見本を外す');
    if(colors.length){$('palette').replaceChildren();paintSwatches();pick(paint,false)}
    if(batchStack.length)$('groupMessage').textContent=batchStack.at(-1).length+tr(' 枚に設定を適用しました。');
