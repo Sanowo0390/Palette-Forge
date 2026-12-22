@@ -1,18 +1,27 @@
-# Palette Forge v0.7.1
+# Palette Forge v0.8
 
 日本語 · [English](#english) · [简体中文](#简体中文)
 
-Minecraft Java 版のリソースパックや PNG の色を、別の画像から作ったパレットに合わせます。インストール不要で、画像の処理はブラウザ内で完結します。
+Minecraft Java 版・統合版のリソースパックや PNG・TGA の色を、別の画像から作ったパレットに合わせます。インストール不要で、画像の処理はブラウザ内で完結します。
 
 ## 使い方
 
 1. [PaletteForge.html](./PaletteForge.html) を開き、GitHub の **Download raw file** で保存します。ダウンロードした HTML を Chrome で開きます。
-2. 「色を変える画像」に ZIP または PNG を、「色の見本」に自作の PNG、別のリソースパック ZIP、または PNG を含む JAR を指定します。ファイルが手元にないときは「サンプルで試す」から始められます。
+2. 「色を変える画像」に ZIP・MCPACK・PNG・TGA のいずれかを、「色の見本」に画像、別のリソースパック、または画像を含む JAR を指定します。ファイルが手元にないときは「サンプルで試す」から始められます。
 3. 「配色」で「全体設定」か「この画像だけ」を選び、使いたい項目をチェックします。初期状態では「見本の色に合わせる」「陰影を残す」「パーツの色移りを抑える」が有効です。
 4. 「ブラシ」で保護したい部分を左ドラッグします。3D の回転は右ドラッグです。Ctrl + Z で一筆戻ります。複数の面が同じ画素を使っている場合、まとめて変わります。
-5. 「PNG 保存」で現在の画像を、「ZIP 書き出し」でパック全体を保存します。ZIP では左の一覧でチェックした画像だけを変換します。
+5. 「PNG 保存」で現在の画像を、「ZIP 書き出し」または「MCPACK 書き出し」でパック全体を保存します。パックでは左の一覧でチェックした画像だけを変換します。
 
 「まとめて変更」で名前やフォルダを指定して一括編集できます。作業を再開するには「設定ファイル」から設定を保存し、次回も同じ元ファイルと見本を選んでから設定を開きます。
+
+### 統合版のパックを使う
+
+- 暗号化されていない `.mcpack` をそのまま選べます。`manifest.json` と `textures/` を含む ZIP も認識します。Java 版の ZIP を元にして統合版の色を使うこともできます。出力のパック形式は元画像側で決まります。
+- 共通画像とサブパックを一覧で切り替えられます。**書き出し対象は全グループのチェック済み画像**です。1グループだけ変換するには、検索と絞り込みを解除して「解除」を押し、グループを選んで「表示分を選択」を押してください。
+- ファイル名が短い場合は `salmon` などの識別子でも検索できます。複数のアイテムで別々の部分を使う共有画像は、見本を手動で選んでください。1枚の画像に行った編集は、その画像を使う全モデルに反映されます。
+- 法線・高さ・材質用の画像は、テクスチャセットの指定とファイル名から判別して元のまま残します。TGA は非圧縮・RLE の24/32ビットに対応します。変更した TGA は非圧縮で保存します。中身が PNG の場合は拡張子を維持して PNG で保存します。
+- ルートにマニフェストがあるパックは MCPACK で保存します。外側にフォルダがある ZIP は ZIP のままです。マニフェストの UUID とバージョンを保持するので、元のパックが導入済みだと重複扱いになる場合があります。元のファイルを保管してください。
+- 3D は画像と対応付けられた直方体の静止プレビューです。アニメーション制御、特殊メッシュ、材質効果は再現しません。対応するモデルが見つからない画像は 2D で編集できます。
 
 ### 自動で選ばれた見本を確認する
 
@@ -31,7 +40,7 @@ Minecraft Java 版のリソースパックや PNG の色を、別の画像から
 
 ### 素材とパーツを選ぶ
 
-- 2番のファイル選択で JAR・ZIP・PNG をまとめて開けます（合計 300 MB 未満）。同じパスは先に読み込んだファイルが優先です。重複した候補もファイル名を確認しながら追加できます。複数 PNG だけを開くと全色をまとめて使います。
+- 2番のファイル選択で JAR・ZIP・MCPACK・PNG・TGA をまとめて開けます（合計 300 MB 未満）。同じパスは先に読み込んだファイルが優先です。重複した候補もファイル名を確認しながら追加できます。複数 PNG だけを開くと全色をまとめて使います。
 - 「見本を選ぶ（複数可）」で候補をチェックします。検索を変えても選択は残ります。「表示中を追加」は表示した最大 300 件を追加します。見本の合計は重複を除いて 8,192 色までです。
 - 生き物入りバケツは生き物・水・容器で別々の見本を使います。3D の下に並ぶパーツ名を押すと、同じモデルの別画像に移れます。チェック印はその画像が ZIP の変換対象であることを示します。
 - 旗は布に染料の色を掛け、支柱の色を別に抽出します。水はバケツの金属色を除外します。草やツタの色はバイオームによって変わるため目安です。補正を外すには見本選択の「元の見本を使う」をチェックします。
@@ -58,6 +67,11 @@ Minecraft Java 版のリソースパックや PNG の色を、別の画像から
 | 明度と彩度 | 明るさと鮮やかさを一緒に変える |
 
 見本なしでも明度・彩度を選べます。対称にしたい場合は「左右・上下の対称を保つ」をオンにしてください。たとえば横に5ドット並ぶ部分では両端が同じ強さになり、中央に向かって変化します。「変化の向きを反転」で中央と両端の強弱を入れ替えます。2ドットだけの左右対称な並びでは両端が同じ強さになるため差が出ません。
+
+## v0.8
+
+- 統合版の MCPACK を変換元と見本に指定できるようにしました。共通画像とサブパックの絞り込み、PNG・TGA の読み書き、材質用画像の保護に対応します。
+- ベッド、槍、花、染料などの版ごとの別名や、エンティティの定義を使って見本を探します。共有画像の自動配色を抑え、統合版の直方体モデルをプレビューできます。設定形式は v8 のままです。
 
 ## v0.7.1
 
@@ -107,11 +121,11 @@ Minecraft Java 版のリソースパックや PNG の色を、別の画像から
 
 ## English
 
-Download [PaletteForge.html](./PaletteForge.html) using **Download raw file** and open it in Chrome. Pick an original ZIP or PNG and a palette source (client JAR, ZIP or PNG files). Use **Colors** to choose the mapping and **Brush** to edit regions. Drag to paint, right-drag to orbit, and press Ctrl + Z to undo a stroke. Save the current PNG or export the pack with only checked textures recolored. Use **Project** to save settings and reload them with the same input files.
+Download [PaletteForge.html](./PaletteForge.html) using **Download raw file** and open it in Chrome. Pick a ZIP, MCPACK, PNG or TGA as the original. Pick one or more palette sources in those formats or a client JAR. Use **Colors** to choose the mapping and **Brush** to edit regions. Drag to paint, right-drag to orbit, and press Ctrl + Z to undo a stroke. Save the current PNG or export the pack with only checked textures recolored. Use **Project** to save settings and reload them with the same input files.
 
 With a client JAR, automatic matching can follow static item models and combine multiple textures, such as both halves of a bed. **Estimated** entries use related colors, such as dyed wool for a banner. They start checked. To exclude them, clear the search, filter by **Estimated only** and uncheck the visible rows. Restoring an older project leaves newly matched rows unchecked.
 
-Select several JAR, ZIP or PNG files at once. The first matching path wins, and duplicate sources remain selectable. Use the part buttons under a 3D model to inspect separate palettes. Water, foliage and banners can use processed samples. Choose **Use raw samples** to opt out. Related textures can include berries, emissive flowers and fishing hooks.
+Select several JAR, ZIP, MCPACK, TGA or PNG files at once. The first matching path wins, and duplicate sources remain selectable. Use the part buttons under a 3D model to inspect separate palettes. Water, foliage and banners can use processed samples. Choose **Use raw samples** to opt out. Related textures can include berries, emissive flowers and fishing hooks.
 
 Choose **Global** or **Current only**. Check preservation, close matches, gradients and color adjustments independently. Spawn eggs default to the egg palette. Where available, pick a mob or combine both per image. Both previews show pixel dimensions. The count below shows how many pixels changed color. Set gradient strength, minimum run and pixels per dot (0 detects upscaling). Projects through v4 default to 1 pixel per dot. Use **Adjust without a palette** after choosing the original to change saturation, brightness and contrast directly. The preview blends translucent layers. Export preserves original alpha.
 
@@ -119,23 +133,27 @@ The texture list previews originals. Use × to remove a reference or exclude a s
 
 Under **Gradient type**, choose palette blending, lightness, saturation or both. The last three work without a reference. Grays stay gray in saturation mode. Mirroring checks silhouettes in each animation frame and disconnected parts, and mirrors intensity while retaining the original details. Two mirrored dots have equal intensity. The status shows how many pixels were affected. Color bleed reduction keeps exact matches and uses material names only as hints.
 
+Version 0.8 supports unencrypted Bedrock resource packs on either side. Search by entity ID or filter the original by subpack. Export includes checked images across **all** subpacks. Select palettes manually for shared atlases. Detected material maps and the manifest are preserved. The same UUID may conflict with an installed copy. Static cube previews do not run animation controllers. True-color 24/32-bit TGA files can be raw or RLE and are written uncompressed after edits.
+
 Version 0.7.1 speeds up pack loading, texture switching, tone adjustments, rotation and ZIP export. Existing v8 settings still work.
 
 The 3D preview supports cuboid models and the first animation frame. In-game effects, tints, parent inheritance and pack-specific conditions are not simulated.
 
 ## 简体中文
 
-使用 GitHub 的 **Download raw file** 下载 [PaletteForge.html](./PaletteForge.html)，用 Chrome 打开。选择原始 ZIP 或 PNG，再选择配色来源（客户端 JAR、ZIP 或多张 PNG）。在「配色」中选择转换方式，在「画笔」中局部编辑。左键拖动绘制，右键拖动旋转，Ctrl + Z 撤销一笔。可保存当前图片或导出整个资源包，只有勾选的图片会重新配色。通过「项目」保存设置，下次打开相同的原图和参考图后即可恢复。
+使用 GitHub 的 **Download raw file** 下载 [PaletteForge.html](./PaletteForge.html)，用 Chrome 打开。选择原始 ZIP、MCPACK、PNG 或 TGA，再选择配色来源（以上格式或客户端 JAR）。在「配色」中选择转换方式，在「画笔」中局部编辑。左键拖动绘制，右键拖动旋转，Ctrl + Z 撤销一笔。可保存当前图片或导出整个资源包，只有勾选的图片会重新配色。通过「项目」保存设置，下次打开相同的原图和参考图后即可恢复。
 
 使用客户端 JAR 时，工具会参考静态物品模型，也能合并床头和床尾等多张参考图。标有「估算」的条目会借用相关素材的颜色，例如用同色羊毛为旗帜配色。此类条目默认勾选。要排除它们，请清空搜索框，选择「仅估算匹配」，再取消勾选当前列表。打开旧项目时，新增匹配项保持未勾选。
 
-可同时选择多个 JAR、ZIP 和 PNG。相同路径优先使用第一个文件，仍可手动选择其他来源。点击 3D 模型下方的部件可查看各自的参考图。水、草木和旗帜可使用经处理的颜色，勾选「使用原始参考图」可取消处理。关联图包括洞穴藤蔓的果实、发光花朵和钓鱼浮标。
+可同时选择多个 JAR、ZIP、MCPACK、TGA 和 PNG。相同路径优先使用第一个文件，仍可手动选择其他来源。点击 3D 模型下方的部件可查看各自的参考图。水、草木和旗帜可使用经处理的颜色，勾选「使用原始参考图」可取消处理。关联图包括洞穴藤蔓的果实、发光花朵和钓鱼浮标。
 
 选择「全局设置」或「仅此图」，可同时勾选保留明暗、仅替换相近色、渐变和颜色调整。刷怪蛋默认使用蛋的颜色，有对应素材时可单独选择生物或两者的颜色。两张预览图都显示尺寸，下方另列变色像素数。渐变可输入强度、最短长度和每点像素数，0 为自动识别，v4 及更早的项目默认 1。打开原图后可选择「无需参考图直接调色」，调整饱和度、亮度和对比度。3D 预览混合半透明层，导出保留原图透明度。
 
 贴图列表显示原图缩略图。按 × 移除参考图或排除某种颜色，按 ↶ 恢复颜色。「撤销色板更改」可回退一步。可批量添加工具，按需切换图标和手持贴图。「减少部件之间的串色」参考相邻颜色和共用色。「保持左右或上下对称」只在原图对称的方向上镜像渐变。床的图标支持基岩版参考路径，不祥旗帜和旗帜图案模板采用估算配色。
 
 在「渐变类型」中可选参考色插值、明度、饱和度或两者。后三种无需参考图。饱和度渐变不会改变灰色。镜像功能按动画帧和独立部件的轮廓判断对称方向，保留原图细节，只镜像渐变的强度。两个对称像素的强度相同。状态栏显示受影响的像素数。防串色功能保留完全匹配的颜色，材质名称只作为参考。
+
+0.8 版支持将未加密的基岩版资源包用作原图或参考图。可按实体标识符搜索或按子包筛选原图。导出包含所有分组中已勾选的纹理。共享图集请手动指定参考图。识别到的材质贴图和清单将保留原样，相同的 UUID 可能与已安装的资源包冲突。静态方块模型预览不执行动画控制器。支持未压缩及 RLE 压缩的 24/32 位真彩色 TGA，修改后以未压缩格式保存。
 
 0.7.1 版优化了资源包加载、贴图切换、调色、旋转和 ZIP 导出。可继续使用 v8 设置。
 
