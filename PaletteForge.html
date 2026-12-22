@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:">
-<title>Palette Forge 0.5.1</title>
+<title>Palette Forge 0.6</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101317;color:#edf1f5;font:14px/1.55 "Yu Gothic UI",Meiryo,sans-serif;--mint:#7ae1bf;--line:#30373f;--muted:#9caab7}main{max-width:1760px;margin:auto;padding:17px 2.2vw}header,.row,.bar,.tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{margin-bottom:18px}strong{font:700 22px Arial;letter-spacing:-.7px}strong span,b,.accent{color:var(--mint)}small,.sub{font-size:12px;color:var(--muted);overflow-wrap:anywhere}button,input,select,.btn{font:inherit;color:inherit;background:#232931;border:1px solid #39434e;border-radius:7px;padding:8px 11px;min-width:0}button,select,.btn,input[type=checkbox]{cursor:pointer}button:hover,.btn:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}.primary{background:var(--mint);color:#092b23;font-weight:bold;border:1px solid var(--mint)}.sources{display:grid;grid-template-columns:1fr 1fr;gap:14px}.source{padding:12px 16px;background:#191e24;display:flex;align-items:center;gap:12px;border:1px dashed #485561;border-radius:10px;cursor:pointer;min-width:0}.source:hover,.drag{border-color:var(--mint);background:#1d2d2d}.source div{overflow:hidden;flex:1}.source small{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.tag{background:#253c39;color:var(--mint);border-radius:7px;font:bold 17px Arial;padding:10px 13px}.layout{display:grid;grid-template-columns:clamp(225px,20vw,315px) minmax(0,1fr) 284px;gap:14px}section{background:#191e24;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}h2{font-size:15px;margin:0 0 12px}h3{font-size:13px;margin:15px 0 7px;color:#c9d3db}#info{padding:12px 2px;color:var(--mint);font-size:13px;overflow-wrap:anywhere}.wide{width:100%}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.split>*{min-width:0}.file{display:flex;align-items:center;gap:5px;margin:2px 0;padding:6px;border-radius:6px;cursor:pointer}.file:hover{background:#222831}.file div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px/1.5 Consolas,monospace;flex:1}.file small{display:block;font:11px/1.4 Arial}.on{background:#203632!important;color:var(--mint);border-color:#458f7d}input{accent-color:var(--mint)}#list{height:clamp(305px,54vh,780px);overflow:auto;margin:10px -8px 0;scrollbar-width:thin;scrollbar-color:#434c55 transparent}.tabs button{flex:1;padding:6px;white-space:nowrap;font-size:13px}.stage{height:clamp(245px,28vw,495px);background-color:#252b32;background-image:conic-gradient(#2c333b 25%,transparent 0 50%,#2c333b 0 75%,transparent 0);background-size:22px 22px;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:auto;position:relative}.stage canvas{image-rendering:pixelated;touch-action:none;cursor:crosshair;flex:none}#title{font:600 18px Consolas,monospace;overflow-wrap:anywhere}.note{background:#11161b;border-radius:7px;padding:10px;font-size:12px;color:#aabac5;margin-top:12px}.sep{border-top:1px solid var(--line);margin:15px 0}.swatches{display:flex;flex-wrap:wrap;gap:4px;max-height:118px;overflow:auto;padding:3px}.swatches button{width:24px;height:24px;padding:0;border-radius:4px;border-color:#ffffff32}.swatches button:hover,.swatches .pick{outline:2px solid white}.compact{font-size:12px;padding:6px 9px}.logo{image-rendering:pixelated}#ref{image-rendering:pixelated;max-width:90px;max-height:90px;width:80px;object-fit:contain}.hide{display:none!important}summary{cursor:pointer}footer{padding:14px 0;color:var(--muted);font-size:12px}body.busy main{pointer-events:none;opacity:.7}body.busy #info{color:white}#hint{min-height:39px}#tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}#tools button{font-size:13px;padding:7px 2px}#tools button:last-child{grid-column:span 2}#popup{width:min(580px,95vw);color:inherit;background:#1b2026;border:1px solid #46525c;border-radius:12px}dialog::backdrop{background:#000a}#matches{height:48vh;overflow:auto}#matches button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;margin-top:4px;font-size:12px}
 @media(max-width:1080px){.layout{grid-template-columns:220px minmax(0,1fr)}#panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}}@media(max-width:720px){.layout,.sources,#panel{display:block}section,.source{margin-bottom:10px}#list{height:140px}.stage{height:180px}.source{padding:8px}.source .btn{font-size:12px}}
@@ -143,9 +143,24 @@ footer{padding-top:12px;max-width:960px}
 
 @media(min-width:946px) and (min-height:620px){.layout>section:nth-child(2){position:sticky;top:6px;align-self:start}}
 
+
+.file canvas{width:34px;height:34px;object-fit:contain;image-rendering:pixelated;flex:none;background:#11171d;border-radius:5px;padding:2px}
+#palette{gap:7px;overflow-y:auto;padding:5px}
+.colorTile{position:relative;display:inline-flex;flex:none}
+#palette .colorTile button{width:30px;height:30px}
+.colorTile input{position:absolute;right:-3px;top:-3px;background:#0c1015dd;color:#fff;border:1px solid #78838c;border-radius:50%;width:15px;height:15px;font:bold 12px/12px Arial;cursor:pointer;padding:0}
+.colorTile input:hover,.refChip button:hover{background:#a84148}
+.colorTile.omit button{opacity:.28;background-image:linear-gradient(135deg,transparent 45%,#fff 46% 54%,transparent 55%)}
+.colorTile.omit input{color:var(--mint)}
+.refChip button{padding:0 4px;font-size:15px}
+#views,#paletteActions,#toolSources{margin:7px 0;flex-wrap:wrap}
+#views .on{color:var(--mint);border-color:var(--mint)}
+#toolSources button{font-size:11px}
+#referenceTip{display:block;margin-top:6px}
+
 </style>
 <main class="start" id="app">
-<header><div class="row"><svg width="34" height="34" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#83eac7" d="M0 0h8v3H3v2H0z"/><path fill="#3da189" d="M0 5h3v3H0z"/><path fill="#ffbe78" d="M4 4h3v2H4z"/></svg><strong>Palette <span>Forge</span></strong><small class="version">v0.5.1</small></div>
+<header><div class="row"><svg width="34" height="34" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#83eac7" d="M0 0h8v3H3v2H0z"/><path fill="#3da189" d="M0 5h3v3H0z"/><path fill="#ffbe78" d="M4 4h3v2H4z"/></svg><strong>Palette <span>Forge</span></strong><small class="version">v0.6</small></div>
 <div class="row"><select id="lang" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="zh-Hans">简体中文</option></select><details class="settings editorOnly"><summary>設定ファイル</summary><div><button id="save">設定を保存</button><label class="btn">設定を開く<input type="file" id="load" accept=".json" hidden></label></div></details>
 <button class="editorOnly" id="png">PNG 保存</button><button class="primary editorOnly" id="export">ZIP 書き出し ↓</button></div></header>
 <div id="intro">
@@ -171,8 +186,9 @@ footer{padding-top:12px;max-width:960px}
 <div id="eggOptions" class="group" hidden><b>この卵の見本</b>
 <div class="row"><button class="compact" id="eggOriginal">卵</button><button class="compact" id="eggMob">モブ</button><button class="compact" id="eggMix">卵とモブ</button><select id="eggSelect" aria-label="モブの種類"></select></div>
 <small>モブの模様や体色も使えます。変更はこの画像だけに適用します。</small></div>
-<div class="sub" id="refname"></div><small id="approxNote" style="color:#e6bc82" hidden>推定パレット · 関連する素材の色を使用しています。</small><small id="recipeNote"></small><div id="refChips"></div><div class="row" style="margin:10px 0"><div style="flex:1" class="swatches" id="palette"></div></div>
-<small>色を選んで画像をなぞると、その色で塗れます。</small>
+<div class="row" id="views" hidden><b>表示別の見本</b><button class="compact" id="view_gui">アイコン</button><button class="compact" id="view_hand">手持ち</button><button class="compact" id="view_both">両方</button></div>
+<div id="paletteActions" class="bar"><div class="sub" id="refname"></div><button class="compact" id="undoRef">見本の変更を戻す</button></div><small id="approxNote" style="color:#e6bc82" hidden>推定パレット · 関連する素材の色を使用しています。</small><small id="recipeNote"></small><div id="refChips"></div><div class="row" style="margin:10px 0"><div style="flex:1" class="swatches" id="palette"></div></div>
+<small>色を押すとブラシに設定。× で自動配色から外し、↶ で戻せます。</small>
 </section>
 <section id="panel">
 <div class="switch"><button id="colorTab" class="on">配色</button><button id="penTab">ブラシ</button></div>
@@ -190,6 +206,7 @@ footer{padding-top:12px;max-width:960px}
 <div id="range" hidden><div class="bar"><label for="limitValue">色差の上限</label><input class="num" type="number" id="limitValue" min="1" max="50" value="12"></div>
 <input class="wide" id="limit" type="range" aria-label="色差の上限" min="1" max="50" value="12">
 <small>小さくすると、見本から遠い色は置換しません。</small></div>
+<label class="row"><input type="checkbox" id="separate">パーツの色移りを抑える</label><small>周囲の色や色違いの画像から、柄・布などを推定します。</small>
 <label class="row"><input type="checkbox" id="gradient">グラデーション</label>
 <div id="gradControls" hidden>
 <small>置換後に同じ色が続く場所に中間色を足します。</small>
@@ -199,6 +216,7 @@ footer{padding-top:12px;max-width:960px}
 <div class="bar"><label for="minimum">最短の長さ（ドット）</label><input class="num" id="minimum" type="number" min="2" max="16384" value="2"></div>
 <div class="bar"><label for="dot">1ドットの幅（px）</label><input class="num" id="dot" type="number" min="0" max="64" value="0"></div>
 <small>0 で自動判定</small> <small id="dotHint"></small>
+<label class="row"><input type="checkbox" id="symmetric">左右・上下の対称を保つ</label><small>元画像が対称な方向だけ、明暗を鏡写しにします。</small>
 <label class="row"><input id="reverse" type="checkbox">明暗を反転</label>
 </div></div></div>
 <div class="group">
@@ -225,7 +243,7 @@ footer{padding-top:12px;max-width:960px}
 <div class="pickGrid">
 <div><input class="wide" id="find" type="search" placeholder="アイテム名・パスで検索　例　diamond" aria-label="参照元を検索">
 <div class="bar pickRow"><small id="found"></small><label><input type="checkbox" id="itemOnly"> item のみ</label></div>
-<div class="row"><button class="compact" id="addVisible">表示中を追加</button><label><input type="checkbox" id="raw">元の見本を使う</label></div><div id="matches"></div></div>
+<div class="row"><button class="compact" id="addVisible">表示中を追加</button><label><input type="checkbox" id="raw">元の見本を使う</label></div><div id="toolSources" class="row" hidden><button class="compact" id="addMaterial">同じ素材の道具を追加</button><button class="compact" id="addTools">全素材の道具を追加</button></div><div id="matches"></div></div>
 <div class="combine"><div class="bar"><b id="selCount"></b><button class="compact" id="emptySel">全解除</button></div>
 <div id="chosen"></div>
 <div class="bar pickRow"><b>統合プレビュー</b><small id="totalColors"></small></div>
@@ -249,6 +267,7 @@ footer{padding-top:12px;max-width:960px}
 <div class="changeCol"><div class="bar"><h3>変更する項目</h3><button class="compact" id="resetBatch">入力をクリア</button></div>
 <div class="brow"><span>変換方式</span><select id="bm"><option value="">変更しない</option><option value="set">見本の色に合わせる</option><option value="adjust">色調整のみ</option><option value="keep">元の色を維持</option><option value="inherit">全体設定に戻す</option></select></div>
 <div class="row" id="batchOptions" hidden><label><input id="bPreserve" type="checkbox">陰影を残す</label><label><input id="bNear" type="checkbox">近い色だけ置換</label></div>
+<div class="brow"><span>パーツの色移りを抑える</span><select id="bSeparate"><option value="">変更しない</option><option value="yes">ON</option><option value="no">OFF</option><option value="inherit">全体設定に戻す</option></select></div>
 <div class="brow"><span>色差上限</span><div class="numeric"><select id="bl" aria-label="色差の操作"></select><input aria-label="色差" id="bln" type="number" min="1" max="50" value="12"></div></div>
 <div class="brow"><span>グラデーション</span><select id="bg"><option value="">変更しない</option><option value="on">ON</option><option value="off">OFF</option><option value="inherit">全体設定に戻す</option></select></div>
 <div class="brow"><span>強さ (%)</span><div class="numeric"><select id="bs" aria-label="強さの操作"></select><input aria-label="強さ" id="bsn" type="number" min="0" max="100" value="40"></div></div>
@@ -256,6 +275,7 @@ footer{padding-top:12px;max-width:960px}
 <div class="brow"><span>方向</span><select id="ba"><option value="">変更しない</option><option value="auto">縦・横</option><option value="x">横だけ</option><option value="y">縦だけ</option><option value="inherit">全体設定に戻す</option></select></div>
 <div class="brow"><span>最短の長さ（ドット）</span><div class="numeric"><select id="bnm" aria-label="最短の長さ（ドット）"><option value="">変更しない</option><option value="set">指定値にする</option><option value="inherit">全体設定に戻す</option></select><input aria-label="最短の長さ（ドット）" type="number" id="bnmn" min="2" max="16384" value="2"></div></div>
 <div class="brow"><span>1ドットの幅（px）</span><div class="numeric"><select id="bdot" aria-label="1ドットの幅（px）"><option value="">変更しない</option><option value="set">指定値にする</option><option value="inherit">全体設定に戻す</option></select><input aria-label="1ドットの幅（px）" type="number" id="bdotn" min="0" max="64" value="0"></div></div>
+<div class="brow"><span>左右・上下の対称を保つ</span><select id="bSymmetric"><option value="">変更しない</option><option value="yes">ON</option><option value="no">OFF</option><option value="inherit">全体設定に戻す</option></select></div>
 <div class="brow"><span>明暗の反転</span><select id="br"><option value="">変更しない</option><option value="yes">反転する</option><option value="no">反転しない</option><option value="inherit">全体設定に戻す</option></select></div>
 <div class="note" id="batchHelp"></div>
 <label class="row" style="margin-top:12px"><input type="checkbox" id="activate">対象に書き出し用のチェックを入れる</label>
@@ -265,6 +285,21 @@ footer{padding-top:12px;max-width:960px}
 <script>
 'use strict';
 const zh={
+ "表示別の見本": "显示方式色板",
+ "アイコン": "图标",
+ "手持ち": "手持",
+ "両方": "两者",
+ "見本の変更を戻す": "撤销色板更改",
+ "色を押すとブラシに設定。× で自動配色から外し、↶ で戻せます。": "点击颜色设置画笔。按 × 排除自动配色中的颜色，按 ↶ 恢复。",
+ "同じ素材の道具を追加": "添加同材质工具",
+ "全素材の道具を追加": "添加全部材质工具",
+ "パーツの色移りを抑える": "减少部件之间的串色",
+ "周囲の色や色違いの画像から、柄・布などを推定します。": "根据周围颜色及不同配色的相关贴图推断手柄、布料等部件。",
+ "左右・上下の対称を保つ": "保持左右或上下对称",
+ "元画像が対称な方向だけ、明暗を鏡写しにします。": "只在原图对称的方向上镜像明暗。",
+ "見本を外す": "移除参考图",
+ "色を戻す": "恢复颜色",
+ "この色を外す": "排除此颜色",
  "設定の適用先": "设置范围",
  "個別に変更した項目が優先されます。": "单独设置的选项优先。",
  "見本の色に合わせる": "使用参考图配色",
@@ -561,6 +596,21 @@ const zh={
  "無効な設定": "无效的设置"
 };
 const strings={
+ "表示別の見本": "Display palettes",
+ "アイコン": "Icon",
+ "手持ち": "In hand",
+ "両方": "Both",
+ "見本の変更を戻す": "Undo palette change",
+ "色を押すとブラシに設定。× で自動配色から外し、↶ で戻せます。": "Click to paint. Use × to exclude a color from matching and ↶ to restore it.",
+ "同じ素材の道具を追加": "Add tools of this material",
+ "全素材の道具を追加": "Add tools of all materials",
+ "パーツの色移りを抑える": "Reduce color bleed between parts",
+ "周囲の色や色違いの画像から、柄・布などを推定します。": "Identify handles, cloth and other parts using nearby colors and related textures.",
+ "左右・上下の対称を保つ": "Preserve mirror symmetry",
+ "元画像が対称な方向だけ、明暗を鏡写しにします。": "Mirror shading only along symmetric axes of the original.",
+ "見本を外す": "Remove reference",
+ "色を戻す": "Restore color",
+ "この色を外す": "Exclude color",
  "設定の適用先": "Apply settings to",
  "個別に変更した項目が優先されます。": "Per-image changes take priority.",
  "見本の色に合わせる": "Use palette colors",
@@ -892,7 +942,7 @@ function archive(data,name,ref){
  i+=46+S(i+28)+S(i+30)+S(i+32)
  }
  let names=[...files.keys()].filter(n=>/\.png$/i.test(n)&&!n.includes('__MACOSX/'));
- if(names.some(n=>n.includes('/textures/')))names=names.filter(n=>n.includes('/textures/'));
+ if(names.some(n=>n.includes('/textures/')))names=names.filter(n=>n.includes('/textures/')||n.startsWith('textures/items/'));
  check(names.length,tr('PNG がありません'));return {files,name,names:names.sort(),id:crc(data)}
 }
 function writeZip(files,changes){
@@ -982,7 +1032,7 @@ const dotUnit=(im,r=cur)=>integer(opt(r,'dot'),0,64,0)||dotSize(im);
 // Controls edit the shared defaults or just the selected image. Rendering and
 // export always read these values independently of which tab is visible.
 const tonesKeys=['saturation','brightness','contrast'];
-const factory=()=>({mode:'shade',resumeMode:'shade',gradient:false,limit:12,strength:40,axis:'auto',reverse:false,minimum:2,dot:0,toneOn:false,saturation:0,brightness:0,contrast:0});
+const factory=()=>({mode:'shade',resumeMode:'shade',gradient:false,separate:true,symmetric:false,limit:12,strength:40,axis:'auto',reverse:false,minimum:2,dot:0,toneOn:false,saturation:0,brightness:0,contrast:0});
 let defaults=factory(),individual=false;
 const near=m=>m==='nearShade'||m==='safe';
 const shading=m=>m==='nearShade'||m==='shade';
@@ -1015,7 +1065,7 @@ function refreshControls(){
  $('gradControls').hidden=!$('gradient').checked;
  $('toneOn').checked=!!opt(row,'toneOn')&&m!=='keep';
  $('toneOn').disabled=m==='keep';$('tonesBox').hidden=!$('toneOn').checked;
- $('reverse').checked=!!opt(row,'reverse');
+ for(let k of ['reverse','separate','symmetric'])$(k).checked=!!opt(row,k);
  for(let k of ['limit','strength','axis','minimum','dot',...tonesKeys]){
   $(k).value=opt(row,k);if($(k+'Value'))$(k+'Value').value=$(k).value
  }
@@ -1054,7 +1104,7 @@ function bindControls(){
   }
  };
  for(let id of ['preserve','near','usePalette'])$(id).onchange=editMode;
- for(let id of ['gradient','reverse','toneOn'])$(id).onchange=()=>{
+ for(let id of ['gradient','reverse','toneOn','separate','symmetric'])$(id).onchange=()=>{
   setOption(id,$(id).checked);repaintSettings()
  };
  $('axis').onchange=()=>{setOption('axis',$('axis').value);repaintSettings(false)};
@@ -1094,21 +1144,150 @@ function grade(out,r){
 }
 function canExport(r,mode=defaults.mode){return !!r.ref||!!B?.empty||(r.mode||mode)==='adjust'}
 
-function rampRuns(image,out,colors,r,eligible){
+// Swatches shared by differently colored versions often identify a handle,
+// bed frame, pillow or pole. Learn them from the loaded packs, not fixed RGBs.
+let sharedSwatches=new Map();
+async function sampleCodes(pack,path){
+ if(!pack?.files.has(path))return null;
+ let key=(pack===A?'a':'b')+path;
+ if(!sharedSwatches.has(key)){
+  try{sharedSwatches.set(key,new Set(palette(await readImg(pack,path)).map(q=>q[0])))}catch{return null}
+ }
+ return sharedSwatches.get(key)
+}
+async function sharedAcross(pack,n,from,others){
+ const counts=new Map();let total=0;
+ for(let name of others){
+  if(name===from)continue;
+  let key=n.slice(0,n.lastIndexOf('/')+1)+base(n).replace(from+'_',name+'_');
+  let codes=await sampleCodes(pack,key);
+  if(!codes)continue;
+  total++;
+  for(let c of codes)counts.set(c,(counts.get(c)||0)+1);
+  if(total>=3)break
+ }
+ return new Set([...counts].filter(([,count])=>count>=Math.min(2,total)).map(([c])=>c))
+}
+const warmWood=c=>(c>>16)>(c&255)+14&&((c>>8)&255)>(c&255)+5;
+async function materialInfo(r,paths,sets){
+ if(!r||B?.single||B?.bundle||r.raw||!paths.length||!A?.files.has(r.n))return;
+ let name=stem(r.n).replace(/_3d$/,''),tool=toolId(r.n);
+ let dyes=['red','blue','yellow','lime'];
+ if(tool){
+  let materials=['iron','diamond','copper','golden','stone'];
+  let same=await sharedAcross(A,r.n,tool[1],materials);
+  let stick=await sampleCodes(B,'assets/minecraft/textures/item/stick.png');
+  if(!stick||!paths.some(n=>toolId(n)&&[...sets.get(n)||[]].some(c=>stick.has(c)))){
+   let first=paths.find(n=>toolId(n));
+   if(!first)return;
+   stick=await sharedAcross(B,first,toolId(first)[1],materials)
+  }
+  if(!stick.size||!paths.some(n=>[...sets.get(n)||[]].some(c=>stick.has(c))))return;
+  return {source:c=>same.size?+same.has(c):+handleHue(c),target:c=>+stick.has(c)}
+ }
+ if(name.endsWith('_banner')&&recipe(r,paths).startsWith('banner:')){
+  let cloth=sets.get('assets/minecraft/textures/entity/banner/base.png');
+  if(!cloth&&!paths.some(n=>n.endsWith('/banner_base.png')))return;
+  let same=await sharedAcross(A,r.n,name.slice(0,-7),dyes);
+  return {source:c=>name==='ominous_banner'||!same.size?+warmWood(c):+same.has(c),target:c=>+!cloth?.has(c)}
+ }
+ if(name.endsWith('_bed')&&paths.some(n=>n.includes('/bed/')||n.includes('_bed_')||n.includes('/items/bed_')||n.endsWith('_bed.png'))){
+  let dye=name.slice(0,-4),same=await sharedAcross(A,r.n,dye,dyes);
+  let other=new Set();
+  for(let path of paths){
+   if(!base(path).startsWith(dye+'_'))continue;
+   for(let c of await sharedAcross(B,path,dye,dyes))other.add(c)
+  }
+  const classify=(c,common)=>{
+   const rr=c>>16,g=c>>8&255,b=c&255;
+   if(common.size&&!common.has(c))return 0;
+   if(warmWood(c)&&rr-g<g-b+10)return 1;
+   if(Math.max(rr,g,b)-Math.min(rr,g,b)<25&&Math.min(rr,g,b)>90)return 2;
+   return 0
+  };
+  return {source:c=>classify(c,same),target:c=>classify(c,other)}
+ }
+}
+function handleHue(c){
+ let red=c>>16,g=c>>8&255,b=c&255;
+ return red>b+15&&g>b&&(g-b)/(red-b)>.33
+}
+// Connected neighborhoods use mean chroma to avoid borrowing a shadow from
+// a different material. Keep each pixel's lightness and threshold comparison.
+function neighborhoods(image,info){
+ const {w,h,p}=image,fw=image.fw||w,fh=image.fh||h;
+ let ids=new Uint32Array(w*h),queue=new Uint32Array(w*h),groups=[null],lookup=new Map();
+ function color(i){
+  let c=rgb(p,i);
+  if(!lookup.has(c)){
+   let [l,a,b]=lab(c);
+   lookup.set(c,{a,b,l,part:info?.source(c)??0})
+  }
+  return lookup.get(c)
+ }
+ for(let i=0;i<w*h;i++){
+  if(ids[i]||!p[i*4+3])continue;
+  let id=groups.length,head=0,end=1,a=0,b=0;queue[0]=i;ids[i]=id;
+  function visit(j,first){
+   if(ids[j]||!p[j*4+3])return;
+   let t=color(j);
+   if(first.part!==t.part||Math.hypot(first.a-t.a,first.b-t.b)>.085||Math.abs(t.l-first.l)>.38)return;
+   ids[j]=id;queue[end++]=j
+  }
+  while(head<end){
+   let j=queue[head++],t=color(j),x=j%w%fw,y=Math.floor(j/w)%fh;
+   a+=t.a;b+=t.b;
+   if(x)visit(j-1,t);if(x+1<fw)visit(j+1,t);
+   if(y)visit(j-w,t);if(y+1<fh)visit(j+w,t)
+  }
+  groups.push({a:a/end,b:b/end,count:end})
+ }
+ return {ids,groups}
+}
+function mirrorPositions(image,position,runs,eligible,horizontal,reverse){
+ let {w,h,p}=image,fw=image.fw||w,fh=image.fh||h;
+ for(let by=0;by<h;by+=fh)for(let bx=0;bx<w;bx+=fw){
+  let x0=bx+fw,x1=-1,y0=by+fh,y1=-1;
+  for(let y=by;y<by+fh;y++)for(let x=bx;x<bx+fw;x++)if(p[4*(y*w+x)+3]){
+   x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)
+  }
+  function same(i,j){return p[i*4+3]===p[j*4+3]&&(!p[i*4+3]||rgb(p,i)===rgb(p,j))}
+  let sx=true,sy=true;
+  for(let y=y0;y<=y1&&(sx||sy);y++)for(let x=x0;x<=x1;x++){
+   let i=y*w+x;sx=sx&&same(i,y*w+x0+x1-x);sy=sy&&same(i,(y0+y1-y)*w+x)
+  }
+  if(!sx&&!sy)continue;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+   let i=y*w+x,j=(sy?Math.min(y,y0+y1-y):y)*w+(sx?Math.min(x,x0+x1-x):x);
+   if(!eligible[i]||!runs[i])continue;
+   if(i!==j){
+    if(eligible[j]&&runs[j])position[i]=position[j];
+    continue
+   }
+   // A run crossing the mirror axis needs both ends of the tonal range.
+   let across=horizontal[i]?sx&&runs[i]>x1+x0-2*x:sy&&runs[i]>y1+y0-2*y;
+   if(across&&runs[i]>2)position[i]=(reverse?-1:1)*(Math.abs(position[i])*2-1)
+  }
+ }
+}
+
+function rampRuns(image,out,colors,r,eligible,parts,pools){
  const {w,h,p}=image,fw=image.fw||w,fh=image.fh||h,dir=opt(r,'axis'),
  strength=+opt(r,'strength')/100,unit=dotUnit(image,r),min=integer(opt(r,'minimum'),2,16384,2),stops=new Map(),lut=new Map();
  if(!strength||colors.length<2)return 0;
  const runs=new Uint16Array(w*h),position=new Float32Array(w*h);
- function scan(first,step,length){
+ const horizontal=opt(r,'symmetric')?u8(w*h):null;
+ function scan(first,step,length,isX=false){
   for(let a=0;a<length;){
    let i=first+a*step;if(!eligible[i]){a++;continue}
    let c=rgb(out,i),b=a+1;
-   for(;b<length;b++){let j=first+b*step;if(!eligible[j]||rgb(out,j)!==c)break}
+   for(;b<length;b++){let j=first+b*step;if(!eligible[j]||parts&&parts[i]!==parts[j]||rgb(out,j)!==c)break}
    let size=b-a,dots=Math.floor(size/unit);
    if(dots>=min){
     let reversed=opt(r,'reverse'),lo=rgb(p,i),hi=rgb(p,first+(b-1)*step);
     if(lo!==hi&&lab(lo)[0]<lab(hi)[0])reversed=!reversed;
     for(let k=0;k<size;k++){let q=i+k*step;if(size>runs[q]){
+     if(horizontal)horizontal[q]=isX;
      runs[q]=size;position[q]=(reversed?-1:1)*(1-2*Math.min(dots-1,Math.floor(k/unit))/(dots-1))
     }}
    }
@@ -1116,26 +1295,28 @@ function rampRuns(image,out,colors,r,eligible){
   }
  }
  if(dir!=='x')for(let x=0;x<w;x++)for(let y=0;y<h;y+=fh)scan(y*w+x,w,Math.min(h-y,fh));
- if(dir!=='y')for(let y=0;y<h;y++)for(let x=0;x<w;x+=fw)scan(y*w+x,1,Math.min(w-x,fw));
- function getStops(c){
-  if(stops.has(c))return stops.get(c);
+ if(dir!=='y')for(let y=0;y<h;y++)for(let x=0;x<w;x+=fw)scan(y*w+x,1,Math.min(w-x,fw),true);
+ if(horizontal)mirrorPositions(image,position,runs,eligible,horizontal,opt(r,'reverse'));
+ function getStops(c,part){
+  let token=c+part*16777216;
+  if(stops.has(token))return stops.get(token);
   let base=lab(c),pair=[null,null],score=[Infinity,Infinity],near=[null,null],best=[Infinity,Infinity];
-  for(let q of colors){
+  for(let q of pools[part]){
    let dl=q[1]-base[0],side=dl>0?1:0;if(Math.abs(dl)<.004)continue;
    let dc=(base[1]-q[2])**2+(base[2]-q[3])**2,d=dl*dl+dc*3;
    if(d<best[side]){near[side]=q;best[side]=d}
    if(dc<.012&&d<score[side]){pair[side]=q;score[side]=d}
   }
   if(!pair[0]&&!pair[1])pair=near;
-  let entry=[base,...pair];stops.set(c,entry);return entry
+  let entry=[base,...pair];stops.set(token,entry);return entry
  }
  let changed=0;
  for(let i=0;i<w*h;i++){
   if(!runs[i]||!position[i])continue;
-  let c=rgb(out,i),pos=position[i],key=c*1024+Math.round(pos*255)+256;
+  let c=rgb(out,i),pos=position[i],part=parts?.[i]||0,key=(c+part*16777216)*1024+Math.round(pos*255)+256;
   let value=lut.get(key);
   if(value===undefined){
-   let [base,dark,light]=getStops(c),q=pos>0?light:dark;
+   let [base,dark,light]=getStops(c,part),q=pos>0?light:dark;
    if(!q)continue;
    let t=Math.abs(pos)*strength*Math.min(1,.125/Math.max(.001,Math.abs(q[1]-base[0])));
    value=shade(...base.map((v,j)=>v+(q[j+1]-v)*t));
@@ -1147,6 +1328,11 @@ function rampRuns(image,out,colors,r,eligible){
 }
 
 function recolor(image,colors,r){
+ const separate=opt(r,'separate'),info=separate&&colors.material;
+ if(r.skip?.length){let omit=new Set(r.skip);colors=colors.filter(q=>!omit.has(q[0]))}
+ const pools=[colors],parts=info&&gradientOn(r)?u8(image.w*image.h):null;
+ if(info)for(let k=0;k<3;k++)pools[k]=colors.filter(q=>info.target(q[0])===k);
+ const clusters=separate&&colors.length>1&&image.w*image.h<=65536&&colors.length<=512&&mapping(modeOf(r))?neighborhoods(image,info):null;
  let {w,h,p}=image,eligible=gradientOn(r)&&colors.length>1?u8(w*h):null;
  let out=p.slice(),cache=new Map(),diff=0,mode=r.mode||defaults.mode,limit=(+opt(r,'limit')/100)**2;
  for(let i=0;i<w*h;i++){
@@ -1154,12 +1340,22 @@ function recolor(image,colors,r){
  let act=r.pix[i]??mode,c=rgb(p,i),dst=c;
  if(typeof act==='number')dst=act;
  else if(act!=='keep'&&act!=='adjust'&&colors.length){
- let pair=cache.get(c);
+ let region=clusters?.groups[clusters.ids[i]],part=info?info.source(c):0;
+ if(parts)parts[i]=part;
+ let pool=pools[part];
+ if(!pool?.length){if(info)continue;pool=colors}
+ let key=c+16777216*(region?.count>1?clusters.ids[i]:0),pair=cache.get(key);
  if(!pair){
  check((cache.size+1)*colors.length<50000000,tr('画像の色数が多すぎます'));
  let [l,a,b]=lab(c),best=Infinity,q;
- for(let entry of colors){let d=(entry[1]-l)**2+(entry[2]-a)**2+(entry[3]-b)**2;if(d<best){best=d;q=entry;if(!d)break}}
- pair={allowed:best<=limit,exact:q[0],safe:best<=limit?q[0]:c,shade:best?shade(l,q[2],q[3]):c};cache.set(c,pair)
+ let score=Infinity;
+ for(let entry of pool){
+  let d=(entry[1]-l)**2+(entry[2]-a)**2+(entry[3]-b)**2;
+  let cost=d;
+  if(region&&region.count>1&&d>0)cost+=.32*((entry[2]-region.a)**2+(entry[3]-region.b)**2);
+  if(cost<score){score=cost;best=d;q=entry;if(!d)break}
+ }
+ pair={allowed:best<=limit,exact:q[0],safe:best<=limit?q[0]:c,shade:best?shade(l,q[2],q[3]):c};cache.set(key,pair)
  }
  dst=act==='nearShade'?(pair.allowed?pair.shade:c):pair[act];
  if(eligible&&r.pix[i]===undefined&&(!['safe','nearShade'].includes(act)||pair.allowed))eligible[i]=1
@@ -1168,7 +1364,7 @@ function recolor(image,colors,r){
  }
  let changed=0,tones=[];
  if(eligible){
-  let flat=out.slice();changed=rampRuns(image,out,colors,r,eligible);
+  let flat=out.slice();changed=rampRuns(image,out,colors,r,eligible,parts,pools);
   if(changed){diff=0;let set=new Set();for(let i=0;i<w*h;i++){
    let c=rgb(out,i);if(c!==rgb(p,i))diff++;
    if(set.size<22&&c!==rgb(flat,i))set.add(c)
@@ -1241,8 +1437,14 @@ function modelResolver(pack){
   }
   return [...result]
  }
- return async(ns,id)=>{
+ return async(ns,id,context)=>{
   let item=await json(resource(ns+':'+id,'items','.json'));
+  if(context){
+   let node=item?.model;
+   if(!/^(minecraft:)?select$/.test(node?.type)||!/^(minecraft:)?display_context$/.test(node.property)||!Array.isArray(node.cases))return [];
+   let pick=value=>node.cases.find(c=>[c?.when].flat().includes(value))?.model;
+   return walk(pick(context)||(context==='gui'?null:pick('thirdperson_righthand'))||node.fallback)
+  }
   return item?walk(item.model):model(ns+':item/'+id)
  }
 }
@@ -1343,6 +1545,8 @@ function related(folder,id,has,path){
 function recipeFor(n,paths){
  const file=stem(n).replace(/_3d$/,''),folder=n.split('/').at(-2);
  const contains=k=>paths.includes('assets/minecraft/textures/'+k+'.png');
+ if(file==='ominous_banner'&&contains('entity/banner/base'))return 'banner:ominous';
+ if(file==='banner_pattern_template'&&paths.length>1&&paths.every(n=>n.endsWith('_banner_pattern.png')))return 'patterns';
  if(contains('entity/banner/base')&&file.endsWith('_banner')&&Object.hasOwn(bannerDyes,file.slice(0,-7)))return 'banner:'+file.slice(0,-7);
  if(folder==='bucket'&&file==='swamp_water'&&contains('item/tadpole_bucket'))return 'swamp';
  if(['bucket','sea_flower'].includes(folder)&&['water','glass_water'].includes(file)&&contains('item/water_bucket'))return 'water';
@@ -1354,12 +1558,14 @@ function recipeFor(n,paths){
 }
 function recipe(r,paths=refsOf(r)){
  let info=autoRefs.get(r?.n);
+ if(!r?.raw&&info?.recipe?.startsWith('banner:')&&info.paths.some(p=>paths.includes(p)))return info.recipe;
+ if(!r?.raw&&info?.recipe==='patterns'&&paths.length&&paths.every(p=>info.paths.includes(p)))return info.recipe;
  return !r?.raw&&info?.recipe&&info.paths.every(p=>paths.includes(p))?info.recipe:''
 }
 async function prepareSample(im,name,kind){
  const {p,w,h}=im;
  const is=k=>name==='assets/minecraft/textures/'+k+'.png';
- if(!kind)return im;
+ if(!kind||kind==='patterns')return im;
  if(kind==='swamp'||kind==='water'){
   if(!is(kind==='water'?'item/water_bucket':'item/tadpole_bucket'))return im;
   let copy=p.slice(),count=0;
@@ -1387,6 +1593,24 @@ async function prepareSample(im,name,kind){
    return im
   }
   if(!is('entity/banner/base'))return im;
+  if(kind==='banner:ominous'){
+   // Generate a palette for the design without embedding a game texture.
+   let dyes=['white','light_gray','gray','black','light_blue','cyan'];
+   // Only unique colors are needed for tinting, even on high-resolution packs.
+   let swatches=palette(im);
+   let out=u8(4*swatches.length*dyes.length);
+   for(let [i,key] of dyes.entries()){
+    for(let [j,[c]] of swatches.entries()){
+     let start=(i*swatches.length+j)*4;
+     for(let k=0;k<3;k++){
+      let shift=16-8*k;
+      out[start+k]=Math.round((c>>shift&255)*(bannerDyes[key]>>shift&255)/255)
+     }
+     out[start+3]=255
+    }
+   }
+   return {...im,p:out,w:swatches.length,h:dyes.length,preview:im}
+  }
   tint=bannerDyes[kind.slice(7)]
  }else{
   if(!name.includes('/textures/block/'))return im;
@@ -1402,12 +1626,99 @@ async function prepareSample(im,name,kind){
  return im
 }
 
+// Resolve display variants by item identity, even when the model and texture
+// names differ. A shared texture used by different items is ambiguous.
+async function displayLinks(pack,resolve){
+ const links=new Map();
+ if(!pack||!resolve||pack.single)return links;
+ const source=modelResolver(pack);
+ for(let [name,file] of pack.files){
+  let m=name.match(/^assets\/([^/]+)\/items\/(.+)\.json$/);
+  if(!m||file.size>1048576)continue;
+  let node;
+  try{node=JSON.parse(dec.decode(await file.read())).model}catch{continue}
+  if(!/^(minecraft:)?display_context$/.test(node?.property))continue;
+  let [,ns,id]=m;
+  let gui=await source(ns,id,'gui'),hand=await source(ns,id,'firstperson_righthand');
+  for(let key of new Set([...gui,...hand])){
+   if(links.has(key)){links.set(key,null);continue}
+   links.set(key,{ns,id,context:gui.includes(key)===hand.includes(key)?'':gui.includes(key)?'gui':'hand'})
+  }
+ }
+ return links
+}
+const toolName=/^(.+)_(sword|axe|pickaxe|hoe|shovel|spear)(?:_in_hand|_handheld|_gui|_3d)?$/;
+const toolId=n=>stem(n).match(toolName);
+async function variantMatch(n,ns,raw,link,resolve,path,has){
+ const id=link?.id||raw.replace(/_(?:in_hand|handheld|gui|3d|inventory|held)$/,'');
+ const handNames=['_in_hand','_handheld','_held'];
+ const options={};
+ for(let key of ['gui','hand']){
+  let found=await resolve(ns,id,key==='gui'?'gui':'firstperson_righthand');
+  if(!found.length){
+   let suffix=(key==='gui'?['','_gui','_inventory']:handNames).find(s=>has('item/'+id+s));
+   if(suffix!==undefined)found=[path('item/'+id+suffix)]
+  }
+  if(!found.length||found.length>32)return;
+  options[key]=found
+ }
+ if(JSON.stringify(options.gui)===JSON.stringify(options.hand))return;
+ let ctx=link?.context;
+ if(!ctx){
+  if(/_(gui|inventory)$/.test(raw))ctx='gui';
+  else if(/_(in_hand|handheld|held)$/.test(raw))ctx='hand';
+  else if(raw.endsWith('_3d')){
+   ctx='hand';
+   // If there is no context in A, compare source and candidate resolutions.
+   try{
+    const size=async(pack,key)=>{
+     let d=view(await pack.files.get(key).read());return [d.getUint32(16),d.getUint32(20)]
+    };
+    let [w,h]=await size(A,n);
+    let score=async k=>{let [x,y]=await size(B,options[k][0]);return Math.abs(Math.log(w/x))+Math.abs(Math.log(h/y))};
+    if(await score('gui')<await score('hand'))ctx='gui'
+   }catch{}
+  }else ctx='gui'
+ }
+ return {paths:options[ctx],options}
+}
+function bedIcon(id){
+ let color=id.slice(0,-4);
+ for(let key of ['bed_'+color,id]){
+  let candidates=B.names.filter(n=>n.endsWith('textures/items/'+key+'.png')&&/(^|\/)textures\/items\//.test(n));
+  if(candidates.length===1)return candidates[0]
+ }
+}
+// In the chooser a whole tool family can also be combined with other sources.
+function toolSources(r,materialOnly){
+ let match=toolId(r.n),ns=r.n.match(/assets\/([^/]+)\/textures\//)?.[1]||'minecraft';
+ if(materialOnly&&!match)return [];
+ return B.names.filter(n=>{
+  if(!n.startsWith('assets/'+ns+'/textures/item/')&&!n.startsWith('textures/items/'))return false;
+  let m=toolId(n);
+  return m&&(!materialOnly||m[1]===match[1])
+ })
+}
+function showVariants(r){
+ let variants=autoRefs.get(r?.n)?.variants;
+ $('views').hidden=!variants;
+ if(!variants)return;
+ for(let key of ['gui','hand','both']){
+  let paths=key==='both'?[...new Set([...variants.gui,...variants.hand])]:variants[key];
+  let button=$('view_'+key);
+  button.classList.toggle('on',refKey(r)===JSON.stringify(paths));
+  button.title=paths.join('\n');button.onclick=()=>change(paths)
+ }
+}
+
 async function mapFiles(){
+ sharedSwatches.clear();
+ const variantRefs=new Map();
  discardBatches();
  const exact=new Map(),byName=new Map(),entities=new Map(),resolve=B?modelResolver(B):null;
  function add(m,k,v){m.set(k,m.has(k)?null:v)}
  for(let n of B?.names||[]){add(exact,n,n);add(byName,base(n),n);if(n.startsWith('assets/minecraft/textures/entity/'))add(entities,stem(n),n)}
- const memo=new Map();
+ const memo=new Map(),links=await displayLinks(A,B&&!B.single&&!B.empty&&!B.bundle?resolve:null);
  async function matchImage(n){
   if(!B||B.empty)return [];
   if(B.bundle)return B.names;
@@ -1418,7 +1729,22 @@ async function mapFiles(){
   let raw=stem(n),id=raw.replace(/_3d$/,'');
   let path=k=>root+k+'.png',has=k=>!!k&&exact.has(path(k));
   let simple=k=>['item/'+k,'block/'+k].filter(has).map(path);
+  let link=links.get(n);
+  if(link||(!exact.has(n)||raw===id)&&(!sub||sub[2].startsWith('item/'))&&(has('item/'+id+'_in_hand')||has('item/'+id+'_held')||has('item/'+id+'_handheld')||B.files.has('assets/'+ns+'/items/'+id+'.json')||/_(gui|held|in_hand|inventory|handheld)$/.test(raw))){
+   let result=await variantMatch(n,link?.ns||ns,raw,link,resolve,path,has);
+   if(result){variantRefs.set(n,result.options);return result.paths}
+  }
+  if(ns==='minecraft'&&!exact.has(n)&&raw.endsWith('_bed')&&(folder==='bed'||folder==='item'||!sub)){
+   let icon=bedIcon(raw);
+   if(icon)return [icon]
+  }
   if(ns==='minecraft'&&!exact.has(n)&&sub?.[2].startsWith('item/')){
+   if(id==='ominous_banner'&&has('entity/banner/base')&&has('entity/banner/banner_base'))
+    return {parts:['entity/banner/base','entity/banner/banner_base'].map(path)};
+   if(id==='banner_pattern_template'){
+    let patterns=B.names.filter(k=>k.startsWith(root+'item/')&&k.endsWith('_banner_pattern.png'));
+    if(patterns.length)return {parts:patterns.slice(0,32)}
+   }
    let refs=related(folder,id,has,path);
    if(refs?.length)return refs
   }
@@ -1468,7 +1794,7 @@ async function mapFiles(){
   let r=fresh(n,paths[0]||null);if(B?.empty)r.on=true;
   r.more=paths.slice(1);
   let recipe=B&&!B.single&&!B.bundle?recipeFor(n,paths):'';
-  autoRefs.set(n,{paths,recipe,approx:!!match.parts||['grass','foliage'].includes(recipe)});
+  autoRefs.set(n,{paths,recipe,variants:variantRefs.get(n),approx:!!match.parts||['grass','foliage'].includes(recipe)});
   next.push(r)
  }
  rows=next;
@@ -1488,7 +1814,7 @@ function cleanTune(t){
  if(['safe','shade','exact','nearShade','adjust'].includes(t.beforeKeep))o.beforeKeep=t.beforeKeep;
  if(typeof t.toneOn==='boolean')o.toneOn=t.toneOn;
  for(let key of tonesKeys)if(Number.isInteger(t[key]))o[key]=integer(t[key],-100,100,0);
- if(typeof t.reverse==='boolean')o.reverse=t.reverse;
+ for(let k of ['reverse','separate','symmetric'])if(typeof t[k]==='boolean')o[k]=t[k];
  return o
 }
 function effective(r){
@@ -1498,12 +1824,14 @@ function effective(r){
  if(mapping(m)&&r.ref!==null){
   lines.push(shading(m)?tr('陰影を残す'):tr('完全置換'));
   if(near(m))lines.push(tr('色差の上限')+' '+opt(r,'limit'));
+  if(opt(r,'separate'))lines.push(tr('パーツの色移りを抑える'));
+  if(gradientOn(r)&&opt(r,'symmetric'))lines.push(tr('左右・上下の対称を保つ'));
   if(gradientOn(r))lines.push(tr('グラデーション')+' '+opt(r,'strength')+'% · '+opt(r,'minimum')+tr(' ドット')+' · '+({auto:tr('縦・横'),x:tr('横だけ'),y:tr('縦だけ')})[opt(r,'axis')]+(opt(r,'reverse')?tr(' 反転'):''))
  }
  if(opt(r,'toneOn'))lines.push(tonesKeys.map((k,i)=>tr(['彩度','明るさ','コントラスト'][i])+' '+opt(r,k)).join(' / '));
  return lines.join(' · ')||tr('元の色')
 }
-const batchKeys=['bm','bg','bs','bl','ba','bnm','bdot','br'];
+const batchKeys=['bm','bSeparate','bg','bs','bl','ba','bnm','bdot','br','bSymmetric'];
 let batchStack=[],lastBatch='';
 function refreshUndo(){
  $('groupUndo').hidden=!batchStack.length;
@@ -1527,7 +1855,7 @@ function plan(r){
  if($('bm').value)delete tune.beforeKeep;
  if($('bm').value)mode=$('bm').value==='inherit'?'':$('bm').value==='set'?method($('bPreserve').checked,$('bNear').checked):$('bm').value;
  if($('bg').value)grad=$('bg').value==='inherit'?'':$('bg').value;
- for(let [id,k] of [['bs','strength'],['bl','limit'],['ba','axis'],['bnm','minimum'],['bdot','dot'],['br','reverse']]){
+ for(let [id,k] of [['bs','strength'],['bl','limit'],['ba','axis'],['bnm','minimum'],['bdot','dot'],['br','reverse'],['bSymmetric','symmetric'],['bSeparate','separate']]){
   let v=$(id).value;if(!v)continue;
   if(v==='inherit')delete tune[k];
   else if(id==='bnm')tune.minimum=$('bnmn').value;
@@ -1536,7 +1864,7 @@ function plan(r){
    let num=+$(id+'n').value;
    if(v!=='set')num=Number(opt(r,k))+(v==='add'?num:-num);
    tune[k]=Math.max(id==='bs'?0:1,Math.min(id==='bs'?100:50,num))
-  }else tune[k]=k==='reverse'?v==='yes':v
+  }else tune[k]=['reverse','separate','symmetric'].includes(k)?v==='yes':v
  }
  return {mode,grad,on,tune}
 }
@@ -1571,7 +1899,7 @@ function redrawBatch(){
  $('batchList').replaceChildren(frag);
  $('listLegend').textContent=tr('適用後の強さを表示。○ は書き出し対象外。');
  let help=[];
- if(disabled&&['bs','ba','bnm','bdot','br'].some(id=>$(id).value))help.push(disabled+tr(' 枚ではグラデーションが無効です。必要に応じて ON を指定してください。'));
+ if(disabled&&['bs','ba','bnm','bdot','br','bSymmetric'].some(id=>$(id).value))help.push(disabled+tr(' 枚ではグラデーションが無効です。必要に応じて ON を指定してください。'));
  if(nonSafe&&$('bl').value)help.push(tr('色差上限は近い色だけを変換するときに有効です。'));
  if(off)help.push(off+tr(' 枚は未チェックです。'));
  if(['bs','bl'].some(id=>['add','sub'].includes($(id).value)))help.push(tr('増減は現在の値が基準です。上限と下限で止まります。'));
@@ -1625,13 +1953,15 @@ $('undoBatch').onclick=()=>{
 };
 
 function shown(){let f=$('filter').value,q=$('search').value.toLowerCase();return rows.filter(r=>r.n.toLowerCase().includes(q)&&(!f||(f==='yes'?r.on:f==='no'?!r.ref:f==='auto'?!!r.ref:f==='approx'?estimated(r):edited(r))))}
-function edited(r){return r.raw||Object.keys(r.tune||{}).length||r.grad||r.mode||r.match!==r.ref||refKey(r)!==JSON.stringify(initialOf(r))||Object.keys(r.pix).length}
+function edited(r){return r.skip?.length||r.raw||Object.keys(r.tune||{}).length||r.grad||r.mode||r.match!==r.ref||refKey(r)!==JSON.stringify(initialOf(r))||Object.keys(r.pix).length}
 function list(scroll=false){
+ previews.disconnect();
  let items=shown(),frag=document.createDocumentFragment(),selected;
  $('count').textContent=rows.filter(r=>r.on).length+' / '+rows.length+tr(' 選択');$('shown').textContent=amount(items.length,' 件');
  for(let r of items){
  let el=document.createElement('div'),box=document.createElement('input'),label=document.createElement('div'),note=document.createElement('small');el.className='file'+(r===cur?' on':'');el.title=r.n+'\n'+effective(r);box.type='checkbox';box.checked=r.on;box.disabled=!canExport(r);box.onclick=e=>{e.stopPropagation();r.on=box.checked;list();if(three)update()};el.onclick=()=>run(()=>select(r));
- label.textContent=stem(r.n);note.textContent=(r.n.split('/').at(-2)||'PNG')+(edited(r)?tr('　● 編集'):'')+(!canExport(r)?tr('　未対応'):'');if(estimated(r)){note.textContent+=' · '+tr('推定');note.style.color='#e6bc82'}label.append(note);el.append(box,label);frag.append(el);if(r===cur)selected=el
+ label.textContent=stem(r.n);note.textContent=(r.n.split('/').at(-2)||'PNG')+(edited(r)?tr('　● 編集'):'')+(!canExport(r)?tr('　未対応'):'');if(estimated(r)){note.textContent+=' · '+tr('推定');note.style.color='#e6bc82'}label.append(note);let mini=document.createElement('canvas');mini.width=mini.height=1;mini.dataset.n=r.n;
+ el.append(box,mini,label);frag.append(el);previews.observe(mini);if(r===cur)selected=el
  }
  $('list').replaceChildren(frag);if(selected&&scroll)$('list').scrollTop=selected.offsetTop-$('list').offsetTop-50
 }
@@ -1640,7 +1970,7 @@ async function select(r,reset=true){
  status();
  if(three)preferredScope=$('scope').value;
  cur=r;$('approxNote').hidden=!estimated(r);history=[];three=false;zoom=1;faces=[];$('variant').hidden=true;src=dst=ref=null;colors=[];list(reset);
- showEgg(r);refreshControls();
+ showEgg(r);showVariants(r);$('undoRef').disabled=!previousPalette.has(r);refreshControls();
  $('title').textContent=r?stem(r.n):tr('ファイルを選択');$('path').textContent=r?.n||'';
  $('refname').textContent=r?.ref||tr('対応なし ・ 元の色を維持');$('palette').replaceChildren();$('refChips').replaceChildren();$('legend').hidden=true;
  for(let id of ['before','after'])$(id).width=1;
@@ -1653,7 +1983,7 @@ async function select(r,reset=true){
  if(r.ref){
  let paths=refsOf(r),result=await combined(paths,true,r);
  colors=result.colors;showRefs(paths,result.thumbs);
- for(let [c] of colors){let b=document.createElement('button');b.style.background=hex(c);b.title=hex(c);b.onclick=()=>pick(c);$('palette').append(b)}
+ paintSwatches();
  if(colors.length)pick(colors[0][0],false);if(act==='paint')setAct('keep')
  }
  $('png').disabled=false;$('scope').querySelectorAll('option').forEach(o=>o.disabled=['face','cube'].includes(o.value)&&!faces.length);
@@ -1661,7 +1991,7 @@ async function select(r,reset=true){
  if(three)$('scope').value=preferredScope;
  else if(['face','cube'].includes($('scope').value))$('scope').value='pixel';update()
 }
-function pick(c,toggle=true){paint=c;$('tools').lastElementChild.textContent=tr('指定色で塗る　')+hex(c);for(let el of $('palette').children)el.classList.toggle('pick',el.title===hex(c));if(toggle){panel(true);setAct('paint');if($('mask').checked)update()}}
+function pick(c,toggle=true){paint=c;$('tools').lastElementChild.textContent=tr('指定色で塗る　')+hex(c);for(let el of $('palette').querySelectorAll('button'))el.classList.toggle('pick',el.title===hex(c));if(toggle){panel(true);setAct('paint');if($('mask').checked)update()}}
 function setAct(x){act=x;for(let el of $('tools').children)el.classList.toggle('on',el.dataset.act===act)}
 
 const categoryNames={keep:'元の色を保護',exact:'完全置換',shade:'陰影維持',paint:'指定色'};
@@ -2047,15 +2377,22 @@ let priorRefs=[],selection=new Set(),rev=0,thumbQueue=Promise.resolve();
 function flushRefs(){priorRefs=[];selection.clear();rev++;observer.disconnect()}
 async function combined(paths,withThumbs=false,r=null){
  let kind=recipe(r,paths);
- let map=new Map(),thumbs=[];
+ let map=new Map(),thumbs=[],sets=new Map();
  for(let name of paths){
   let img=await prepareSample(await readImg(B,name),name,kind);
-  if(withThumbs)thumbs.push(thumb(img));
+  if(withThumbs){let original=img.preview||img,t=thumb(original);t.title=original.w+' × '+original.h;thumbs.push(t)}
   if(kind.startsWith('banner:')&&!img.p.some((v,i)=>i%4===3&&v))continue;
-  for(let q of palette(img))map.set(q[0],q);
+  let samples=palette(img);sets.set(name,new Set(samples.map(q=>q[0])));
+  for(let q of samples)map.set(q[0],q);
   check(map.size<=8192,tr('統合後の色数は 8192 色までです。'))
  }
- return {colors:[...map.values()].sort((a,b)=>a[1]-b[1]),thumbs}
+ let colors=[...map.values()].sort((a,b)=>a[1]-b[1]);
+ if(kind==='patterns'){
+  let common=colors.filter(q=>[...sets.values()].every(set=>set.has(q[0])));
+  if(common.length)colors=common
+ }
+ if(r?.pix)colors.material=await materialInfo(r,paths,sets);
+ return {colors,thumbs}
 }
 function thumb(img){
  let c=document.createElement('canvas'),size=Math.min(64,Math.max(img.fw,img.fh)),scale=size/Math.max(img.fw,img.fh);
@@ -2067,13 +2404,72 @@ function thumb(img){
  blit(c,{w,h,p});return c
 }
 function showRefs(paths,images){
- $('refname').textContent=amount(paths.length,' 枚　·　')+amount(colors.length,' 色（重複を除く）');
+ $('refname').textContent=amount(paths.length,' 枚　·　')+amount(colors.filter(q=>!cur.skip?.includes(q[0])).length,' 色（重複を除く）');
  $('refChips').replaceChildren();
  paths.forEach((n,i)=>{
   let tag=document.createElement('div'),title=document.createElement('span');
-  tag.className='refChip';title.textContent=stem(n);tag.title=(B.origins?.get(n)?B.origins.get(n)+' · ':'')+n;tag.append(images[i],title);$('refChips').append(tag)
+  tag.className='refChip';title.textContent=stem(n)+' · '+images[i].title;tag.title=(B.origins?.get(n)?B.origins.get(n)+' · ':'')+n;let remove=document.createElement('button');remove.textContent='×';remove.title=tr('見本を外す');
+  remove.onclick=()=>change(paths.filter(p=>p!==n),cur.raw);
+  tag.append(images[i],title,remove);$('refChips').append(tag)
  })
 }
+const miniatures=new WeakMap(),previousPalette=new WeakMap();
+let previewQueue=Promise.resolve();
+const previews=new IntersectionObserver(entries=>{
+ for(let {target,isIntersecting} of entries)if(isIntersecting){
+  previews.unobserve(target);
+  const pack=A,name=target.dataset.n;
+  previewQueue=previewQueue.then(async()=>{
+   if(!target.isConnected||pack!==A)return;
+   try{
+    const file=pack.files.get(name);
+    let canvas=miniatures.get(file);
+    if(!canvas){canvas=thumb(await readImg(pack,name));miniatures.set(file,canvas)}
+    if(target.isConnected){
+     target.width=canvas.width;target.height=canvas.height;
+     target.getContext('2d').drawImage(canvas,0,0)
+    }
+   }catch{}
+  })
+ }
+},{root:$('list'),rootMargin:'96px'});
+function snapshotRefs(){
+ previousPalette.set(cur,{ref:cur.ref,more:cur.more.slice(),raw:cur.raw,on:cur.on,skip:cur.skip||[]});
+ $('undoRef').disabled=false
+}
+$('undoRef').onclick=()=>{
+ let before=previousPalette.get(cur);if(!before)return;
+ previousPalette.delete(cur);Object.assign(cur,before);run(()=>select(cur,false))
+};
+function toggleSwatch(c,el){
+ snapshotRefs();
+ let omit=new Set(cur.skip||[]);
+ if(omit.has(c))omit.delete(c);else omit.add(c);
+ cur.skip=[...omit];
+ el.classList.toggle('omit',omit.has(c));
+ let action=el.querySelector('input');
+ action.value=omit.has(c)?'↶':'×';action.title=tr(omit.has(c)?'色を戻す':'この色を外す')+' '+hex(c);
+ $('refname').textContent=amount(refsOf(cur).length,' 枚　·　')+amount(colors.filter(q=>!omit.has(q[0])).length,' 色（重複を除く）');
+ list();update()
+}
+function paintSwatches(){
+ let omit=new Set(cur.skip||[]);
+ for(let [c] of colors){
+  let wrap=document.createElement('span'),b=document.createElement('button'),x=document.createElement('input');
+  wrap.className='colorTile'+(omit.has(c)?' omit':'');
+  b.style.background=hex(c);b.title=hex(c);b.onclick=()=>pick(c);
+  x.type='button';x.value=omit.has(c)?'↶':'×';x.title=tr(omit.has(c)?'色を戻す':'この色を外す')+' '+hex(c);
+  x.onclick=()=>toggleSwatch(c,wrap);
+  wrap.append(b,x);$('palette').append(wrap)
+ }
+}
+function addTools(material){
+ for(let name of toolSources(cur,material))selection.add(name);
+ matches();review()
+}
+$('addTools').onclick=()=>addTools(false);
+$('addMaterial').onclick=()=>addTools(true);
+
 const observer=new IntersectionObserver(entries=>{
  for(let {target,isIntersecting} of entries)if(isIntersecting){
   observer.unobserve(target);
@@ -2169,6 +2565,7 @@ $('eggMob').onclick=()=>change([$('eggSelect').value]);
 $('eggMix').onclick=()=>change([...new Set([...initialOf(cur),$('eggSelect').value])]);
 
 function change(names,raw=false){
+ snapshotRefs();cur.skip=[];
  cur.raw=raw;
  let [first,...more]=names;
  cur.ref=first||null;cur.more=more;cur.on=canExport(cur);
@@ -2176,6 +2573,8 @@ function change(names,raw=false){
 }
 $('auto').onclick=()=>change(initialOf(cur));
 $('choose').onclick=()=>{
+ $('addMaterial').hidden=!toolSources(cur,true).length;
+ $('toolSources').hidden=!toolSources(cur,false).length;
  $('popup').showModal();$('find').value='';$('itemOnly').checked=false;
  $('itemOnly').parentElement.hidden=!B.names.some(n=>n.includes('/textures/item/'));
  $('raw').checked=!!cur.raw;$('raw').parentElement.hidden=!autoRefs.get(cur.n)?.recipe;selection=new Set(refsOf(cur));$('reuse').disabled=!priorRefs.length;$('initialRef').disabled=!initialOf(cur).length;
@@ -2278,7 +2677,7 @@ $('export').onclick=()=>run(async()=>{
  let changes=new Map(),last,cols,k=0;
  for(let r of targets){
  if(!(k++%10)){msg(tr('変換中　')+k+' / '+targets.length+'　'+base(r.n));await sleep()}
- try{let key=recipe(r)+'|'+refKey(r);if(last!==key){cols=(await combined(refsOf(r),false,r)).colors;last=key}
+ try{let key=(opt(r,'separate')?r.n:'')+'|'+recipe(r)+'|'+refKey(r);if(last!==key){cols=(await combined(refsOf(r),false,r)).colors;last=key}
  let image=recolor(await readImg(A,r.n),cols,r);
  if(image.diff)changes.set(r.n,await encode(image))
  }catch(e){throw Error(r.n+' ／ '+e.message+tr('。該当画像のチェックを外して再試行してください。'))}
@@ -2287,12 +2686,12 @@ $('export').onclick=()=>run(async()=>{
 });
 function projectData(){
  const {saturation,brightness,contrast,...options}=defaults;
- return {v:6,...options,tone:{saturation,brightness,contrast},want3D,a:A.id,b:B.id,rows}
+ return {v:7,...options,tone:{saturation,brightness,contrast},want3D,a:A.id,b:B.id,rows}
 }
 $('save').onclick=()=>{if(!A||!B||demo)return msg(tr('元画像と見本を読み込んでから保存してください。'));download(JSON.stringify(projectData()),'PaletteForge.json')};
 $('load').onchange=()=>{let f=$('load').files[0];$('load').value='';run(async()=>{
  if(!f)return;let x=JSON.parse(await f.text()),modes=['safe','shade','exact','nearShade','adjust'];
- check(A&&B&&!demo&&[1,2,3,4,5,6].includes(x.v)&&x.a===A.id&&x.b===B.id&&x.rows.length===rows.length&&modes.includes(x.mode),tr('保存時と同じ元画像と見本を読み込んでください'));
+ check(A&&B&&!demo&&[1,2,3,4,5,6,7].includes(x.v)&&x.a===A.id&&x.b===B.id&&x.rows.length===rows.length&&modes.includes(x.mode),tr('保存時と同じ元画像と見本を読み込んでください'));
  let idx=rows.indexOf(cur);
  let next=rows.map((r,i)=>{let t=x.rows[i],more=x.v>=4?t.more??[]:[];
  check(Array.isArray(more)&&more.every(n=>n!==t.ref&&B.names.includes(n))&&(!more.length||t.ref)&&new Set(more).size===more.length,tr('無効な参照画像'));
@@ -2300,9 +2699,10 @@ $('load').onchange=()=>{let f=$('load').files[0];$('load').value='';run(async()=
  // Add newly available defaults to old projects without opting them into export.
  let newlyMatched=!t.ref&&!t.match&&r.match;
  if(newlyMatched){t.ref=r.match;more=initialOf(r).slice(1);t.on=false}
- return {...r,more,raw:x.v>=5?!!t.raw:!newlyMatched&&!!recipeFor(r.n,[t.ref,...more]),tune:cleanTune(t.tune),grad:['on','off'].includes(t.grad)?t.grad:'',mode:t.mode,pix:t.pix,ref:t.ref,on:!!(t.on&&(t.ref||B.empty||(t.mode||x.mode)==='adjust'))}});
+ let skip=x.v>=7&&Array.isArray(t.skip)?[...new Set(t.skip.filter(c=>Number.isInteger(c)&&c>=0&&c<=16777215))].slice(0,8192):[];
+ return {...r,more,skip,raw:x.v>=5?!!t.raw:!newlyMatched&&!!recipeFor(r.n,[t.ref,...more]),tune:cleanTune(t.tune),grad:['on','off'].includes(t.grad)?t.grad:'',mode:t.mode,pix:t.pix,ref:t.ref,on:!!(t.on&&(t.ref||B.empty||(t.mode||x.mode)==='adjust'))}});
  discardBatches();rows=next;individual=false;
- defaults={...factory(),mode:x.mode,resumeMode:modes.includes(x.resumeMode)&&mapping(x.resumeMode)?x.resumeMode:'shade',gradient:x.v>=2&&!!x.gradient,reverse:!!x.reverse,
+ defaults={...factory(),separate:x.v>=7&&!!x.separate,symmetric:x.v>=7&&!!x.symmetric,mode:x.mode,resumeMode:modes.includes(x.resumeMode)&&mapping(x.resumeMode)?x.resumeMode:'shade',gradient:x.v>=2&&!!x.gradient,reverse:!!x.reverse,
   axis:['x','y'].includes(x.axis)?x.axis:'auto',minimum:integer(x.minimum,2,16384,2),
   dot:x.v>=5?integer(x.dot,0,64,0):1,strength:integer(x.strength,0,100,40),limit:integer(x.limit,1,50,12)};
  for(let k of tonesKeys)defaults[k]=x.v>=5?integer(x.tone?.[k],-100,100,0):0;
@@ -2385,8 +2785,9 @@ function setupUI(){
   if(!demo)for(let [key,pack] of [['an',A],['bn',B]])if(pack)$(key).textContent=(pack.empty?tr('色調整のみ'):pack.bundle?tr('複数 PNG'):pack.name)+'　·　'+amount(pack.names.length,' 枚');
   if(cur&&src){
    $('inspect').textContent=tr('画素にカーソルを合わせて色を確認');
-   $('refname').textContent=cur.ref?amount(refsOf(cur).length,' 枚　·　')+amount(colors.length,' 色（重複を除く）'):tr('対応なし ・ 元の色を維持');
-   if(colors.length)pick(paint,false);
+   $('refname').textContent=cur.ref?amount(refsOf(cur).length,' 枚　·　')+amount(colors.filter(q=>!cur.skip?.includes(q[0])).length,' 色（重複を除く）'):tr('対応なし ・ 元の色を維持');
+   for(let b of $('refChips').querySelectorAll('button'))b.title=tr('見本を外す');
+   if(colors.length){$('palette').replaceChildren();paintSwatches();pick(paint,false)}
    if(batchStack.length)$('groupMessage').textContent=batchStack.at(-1).length+tr(' 枚に設定を適用しました。');
    refreshControls();list();update()
   }

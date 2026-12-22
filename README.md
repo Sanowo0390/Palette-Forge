@@ -1,4 +1,4 @@
-# Palette Forge v0.5.1
+# Palette Forge v0.6
 
 日本語 · [English](#english) · [简体中文](#简体中文)
 
@@ -8,7 +8,7 @@ Minecraft Java 版のリソースパックや PNG の色を、別の画像から
 
 1. [PaletteForge.html](./PaletteForge.html) を開き、GitHub の **Download raw file** で保存します。ダウンロードした HTML を Chrome で開きます。
 2. 「色を変える画像」に ZIP または PNG を、「色の見本」に自作の PNG、別のリソースパック ZIP、または PNG を含む JAR を指定します。ファイルが手元にないときは「サンプルで試す」から始められます。
-3. 「配色」で「全体設定」か「この画像だけ」を選び、使いたい項目をチェックします。初期状態では「見本の色に合わせる」と「陰影を残す」が有効です。
+3. 「配色」で「全体設定」か「この画像だけ」を選び、使いたい項目をチェックします。初期状態では「見本の色に合わせる」「陰影を残す」「パーツの色移りを抑える」が有効です。
 4. 「ブラシ」で保護したい部分を左ドラッグします。3D の回転は右ドラッグです。Ctrl + Z で一筆戻ります。複数の面が同じ画素を使っている場合、まとめて変わります。
 5. 「PNG 保存」で現在の画像を、「ZIP 書き出し」でパック全体を保存します。ZIP では左の一覧でチェックした画像だけを変換します。
 
@@ -20,6 +20,14 @@ Minecraft Java 版のリソースパックや PNG の色を、別の画像から
 - **推定** は関連素材で色を補った候補です。草やツタのような無彩色の見本には代表的な草色・葉色を掛けます。推定も初期状態でチェックされます。外すには検索欄を空にして「推定のみ」→「解除」を選び、一覧を「すべて」に戻します。
 - 「見本を選ぶ（複数可）」で見本を変更できます。「自動に戻す」で複数枚の見本もまとめて復元します。判断できない画像は「未対応」に残ります。
 - 旧設定を開くと以前の選択を保ちます。新たに見本が付いた画像を変換するには、一覧でチェックしてください。
+
+### 見本を直す
+
+- 左の一覧には元画像のサムネイルが表示されます。中央の見本画像や色の **×** で、その画像や色を自動配色から外せます。外した色は **↶** で復帰します。「見本の変更を戻す」は画像ごとに直前の1回を戻します。見本の組み合わせを変えると除外色はリセットされます。
+- 「表示別の見本」が出たら、アイコン・手持ち・両方から選べます。槍などは表示先の定義を優先し、手掛かりが少ない場合は名前や解像度を使います。変換元の解像度は変わりません。
+- 「見本を選ぶ（複数可）」で、同じ素材または全素材の道具をまとめて追加できます。剣・斧・ツルハシ・クワ・シャベル・槍の名前に対応します。
+- 「パーツの色移りを抑える」は隣接画素の平均色や、色違いの画像に共通する色を参考にします。柄や支柱の色が布や金属に混じる場合に使います。パーツに使える色がなくなると元の色を残します。誤判定した場合は「この画像だけ」でオフにできます。
+- 「グラデーション」の「左右・上下の対称を保つ」をオンにすると、元画像の色と透明度が対称な方向だけ明暗を鏡写しにします。透明な余白を除き、アニメーションでは各コマを個別に判定します。
 
 ### 素材とパーツを選ぶ
 
@@ -36,7 +44,14 @@ Minecraft Java 版のリソースパックや PNG の色を、別の画像から
 - 見本の色に限定するには「見本の色に合わせる」だけを有効にし、手動指定を確認します。半透明の重なりは画面上で混色します。
 - **色調整** は彩度・明るさ・コントラストをそれぞれ −100〜100 で変更します。配色とグラデーションの後に適用し、ブラシで指定した画素は保護します。元画像だけを開いたら「見本なしで色調整」から直接始められます。
 - **グラデーション** は強さ（0〜100%）、最短の長さ（2〜16,384 ドット）、1ドットの幅（0＝自動、1〜64 px）を数値指定できます。全体設定のほか「この画像だけ」や「まとめて変更」から個別に調整できます。例えば 2 倍拡大した画像で最短 2 ドットなら、4 px 以上連続した色を 2 px 刻みで変換します。
-- v4 以前の設定を読み込むと、従来の 1 px 単位と元の参照を引き継ぎます。新しい自動判定を使うにはドット幅を 0 にし、対象画像で「自動に戻す」を押します。新規保存は v6 です。
+- v4 以前の設定を読み込むと、従来の 1 px 単位と元の参照を引き継ぎます。新しい自動判定を使うにはドット幅を 0 にし、対象画像で「自動に戻す」を押します。新規保存は v7 です。旧設定では色移り抑制と対称処理がオフで始まります。
+
+## v0.6
+
+- 一覧のプレビュー、見本画像・色の除外と復帰、複数の道具の一括追加に対応しました。色移り抑制と対称グラデーションは全体・個別・一括で設定できます。
+- Mod を含む表示先別のテクスチャを関連付けます。2D ベッドは同じパスの見本に続いて、統合版形式の `textures/items/bed_black.png` や `textures/items/black_bed.png` なども探します。該当するアイコンがなければ Java 版のモデルや素材から選びます。統合版パック全体の変換には対応していません。
+- `ominous_banner` は布と染料から配色を推定し、`banner_pattern_template` は各模様の共通色を優先します。ゲーム内の模様の重なりは再現しません。
+- 設定形式 v7 で除外色と新しいチェック状態を保存します。v1〜v6 も読み込めます。
 
 ## v0.5.1
 
@@ -74,6 +89,8 @@ Select several JAR, ZIP or PNG files at once. The first matching path wins, and 
 
 Choose **Global** or **Current only**. Check preservation, close matches, gradients and color adjustments independently. Spawn eggs default to the egg palette. Where available, pick a mob or combine both per image. Both previews show pixel dimensions. The count below shows how many pixels changed color. Set gradient strength, minimum run and pixels per dot (0 detects upscaling). Projects through v4 default to 1 pixel per dot. Use **Adjust without a palette** after choosing the original to change saturation, brightness and contrast directly. The preview blends translucent layers. Export preserves original alpha.
 
+The texture list previews originals. Use × to remove a reference or exclude a swatch, ↶ to restore a color, or **Undo palette change** to reverse the last change. Combine tool sets and switch between icon and held textures where available. **Reduce color bleed between parts** uses neighboring colors and shared swatches. **Preserve mirror symmetry** mirrors gradients on symmetric axes only. Bed icons can use Bedrock-style reference paths. Ominous banners and pattern templates use estimated palettes.
+
 The 3D preview supports cuboid models and the first animation frame. In-game effects, tints, parent inheritance and pack-specific conditions are not simulated.
 
 ## 简体中文
@@ -85,6 +102,8 @@ The 3D preview supports cuboid models and the first animation frame. In-game eff
 可同时选择多个 JAR、ZIP 和 PNG。相同路径优先使用第一个文件，仍可手动选择其他来源。点击 3D 模型下方的部件可查看各自的参考图。水、草木和旗帜可使用经处理的颜色，勾选「使用原始参考图」可取消处理。关联图包括洞穴藤蔓的果实、发光花朵和钓鱼浮标。
 
 选择「全局设置」或「仅此图」，可同时勾选保留明暗、仅替换相近色、渐变和颜色调整。刷怪蛋默认使用蛋的颜色，有对应素材时可单独选择生物或两者的颜色。两张预览图都显示尺寸，下方另列变色像素数。渐变可输入强度、最短长度和每点像素数，0 为自动识别，v4 及更早的项目默认 1。打开原图后可选择「无需参考图直接调色」，调整饱和度、亮度和对比度。3D 预览混合半透明层，导出保留原图透明度。
+
+贴图列表显示原图缩略图。按 × 移除参考图或排除某种颜色，按 ↶ 恢复颜色。「撤销色板更改」可回退一步。可批量添加工具，按需切换图标和手持贴图。「减少部件之间的串色」参考相邻颜色和共用色。「保持左右或上下对称」只在原图对称的方向上镜像渐变。床的图标支持基岩版参考路径，不祥旗帜和旗帜图案模板采用估算配色。
 
 3D 预览支持长方体模型和动画首帧，不模拟游戏内特效、染色、父模型继承及资源包特有的条件设置。
 
