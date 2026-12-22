@@ -98,7 +98,7 @@ def test_workflow():
 
         page.locator(".settings summary").click()
         download("#save", "settings.json")
-        assert json.loads((root / "settings.json").read_text("utf-8"))["v"] == 7
+        assert json.loads((root / "settings.json").read_text("utf-8"))["v"] == 8
         page.locator("#auto").click()
         idle()
         assert page.locator("#palette button").count() == 1

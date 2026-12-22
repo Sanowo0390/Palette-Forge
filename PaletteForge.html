@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:">
-<title>Palette Forge 0.6</title>
+<title>Palette Forge 0.7</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101317;color:#edf1f5;font:14px/1.55 "Yu Gothic UI",Meiryo,sans-serif;--mint:#7ae1bf;--line:#30373f;--muted:#9caab7}main{max-width:1760px;margin:auto;padding:17px 2.2vw}header,.row,.bar,.tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{margin-bottom:18px}strong{font:700 22px Arial;letter-spacing:-.7px}strong span,b,.accent{color:var(--mint)}small,.sub{font-size:12px;color:var(--muted);overflow-wrap:anywhere}button,input,select,.btn{font:inherit;color:inherit;background:#232931;border:1px solid #39434e;border-radius:7px;padding:8px 11px;min-width:0}button,select,.btn,input[type=checkbox]{cursor:pointer}button:hover,.btn:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}.primary{background:var(--mint);color:#092b23;font-weight:bold;border:1px solid var(--mint)}.sources{display:grid;grid-template-columns:1fr 1fr;gap:14px}.source{padding:12px 16px;background:#191e24;display:flex;align-items:center;gap:12px;border:1px dashed #485561;border-radius:10px;cursor:pointer;min-width:0}.source:hover,.drag{border-color:var(--mint);background:#1d2d2d}.source div{overflow:hidden;flex:1}.source small{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.tag{background:#253c39;color:var(--mint);border-radius:7px;font:bold 17px Arial;padding:10px 13px}.layout{display:grid;grid-template-columns:clamp(225px,20vw,315px) minmax(0,1fr) 284px;gap:14px}section{background:#191e24;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}h2{font-size:15px;margin:0 0 12px}h3{font-size:13px;margin:15px 0 7px;color:#c9d3db}#info{padding:12px 2px;color:var(--mint);font-size:13px;overflow-wrap:anywhere}.wide{width:100%}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.split>*{min-width:0}.file{display:flex;align-items:center;gap:5px;margin:2px 0;padding:6px;border-radius:6px;cursor:pointer}.file:hover{background:#222831}.file div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px/1.5 Consolas,monospace;flex:1}.file small{display:block;font:11px/1.4 Arial}.on{background:#203632!important;color:var(--mint);border-color:#458f7d}input{accent-color:var(--mint)}#list{height:clamp(305px,54vh,780px);overflow:auto;margin:10px -8px 0;scrollbar-width:thin;scrollbar-color:#434c55 transparent}.tabs button{flex:1;padding:6px;white-space:nowrap;font-size:13px}.stage{height:clamp(245px,28vw,495px);background-color:#252b32;background-image:conic-gradient(#2c333b 25%,transparent 0 50%,#2c333b 0 75%,transparent 0);background-size:22px 22px;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:auto;position:relative}.stage canvas{image-rendering:pixelated;touch-action:none;cursor:crosshair;flex:none}#title{font:600 18px Consolas,monospace;overflow-wrap:anywhere}.note{background:#11161b;border-radius:7px;padding:10px;font-size:12px;color:#aabac5;margin-top:12px}.sep{border-top:1px solid var(--line);margin:15px 0}.swatches{display:flex;flex-wrap:wrap;gap:4px;max-height:118px;overflow:auto;padding:3px}.swatches button{width:24px;height:24px;padding:0;border-radius:4px;border-color:#ffffff32}.swatches button:hover,.swatches .pick{outline:2px solid white}.compact{font-size:12px;padding:6px 9px}.logo{image-rendering:pixelated}#ref{image-rendering:pixelated;max-width:90px;max-height:90px;width:80px;object-fit:contain}.hide{display:none!important}summary{cursor:pointer}footer{padding:14px 0;color:var(--muted);font-size:12px}body.busy main{pointer-events:none;opacity:.7}body.busy #info{color:white}#hint{min-height:39px}#tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}#tools button{font-size:13px;padding:7px 2px}#tools button:last-child{grid-column:span 2}#popup{width:min(580px,95vw);color:inherit;background:#1b2026;border:1px solid #46525c;border-radius:12px}dialog::backdrop{background:#000a}#matches{height:48vh;overflow:auto}#matches button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;margin-top:4px;font-size:12px}
 @media(max-width:1080px){.layout{grid-template-columns:220px minmax(0,1fr)}#panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}}@media(max-width:720px){.layout,.sources,#panel{display:block}section,.source{margin-bottom:10px}#list{height:140px}.stage{height:180px}.source{padding:8px}.source .btn{font-size:12px}}
@@ -158,9 +158,12 @@ footer{padding-top:12px;max-width:960px}
 #toolSources button{font-size:11px}
 #referenceTip{display:block;margin-top:6px}
 
+#partStats,#gradInfo{color:var(--mint);margin:5px 0;line-height:1.6}
+#gradInfo{white-space:pre-line;display:block}
+#channel{max-width:100%;padding:6px 4px}
 </style>
 <main class="start" id="app">
-<header><div class="row"><svg width="34" height="34" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#83eac7" d="M0 0h8v3H3v2H0z"/><path fill="#3da189" d="M0 5h3v3H0z"/><path fill="#ffbe78" d="M4 4h3v2H4z"/></svg><strong>Palette <span>Forge</span></strong><small class="version">v0.6</small></div>
+<header><div class="row"><svg width="34" height="34" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#83eac7" d="M0 0h8v3H3v2H0z"/><path fill="#3da189" d="M0 5h3v3H0z"/><path fill="#ffbe78" d="M4 4h3v2H4z"/></svg><strong>Palette <span>Forge</span></strong><small class="version">v0.7</small></div>
 <div class="row"><select id="lang" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="zh-Hans">简体中文</option></select><details class="settings editorOnly"><summary>設定ファイル</summary><div><button id="save">設定を保存</button><label class="btn">設定を開く<input type="file" id="load" accept=".json" hidden></label></div></details>
 <button class="editorOnly" id="png">PNG 保存</button><button class="primary editorOnly" id="export">ZIP 書き出し ↓</button></div></header>
 <div id="intro">
@@ -206,19 +209,20 @@ footer{padding-top:12px;max-width:960px}
 <div id="range" hidden><div class="bar"><label for="limitValue">色差の上限</label><input class="num" type="number" id="limitValue" min="1" max="50" value="12"></div>
 <input class="wide" id="limit" type="range" aria-label="色差の上限" min="1" max="50" value="12">
 <small>小さくすると、見本から遠い色は置換しません。</small></div>
-<label class="row"><input type="checkbox" id="separate">パーツの色移りを抑える</label><small>周囲の色や色違いの画像から、柄・布などを推定します。</small>
+<label class="row"><input type="checkbox" id="separate">パーツの色移りを抑える</label><small>近くの画素を参考に、別のパーツの色が混ざるのを抑えます。</small></div></div>
+<div class="group" id="gradientGroup">
 <label class="row"><input type="checkbox" id="gradient">グラデーション</label>
 <div id="gradControls" hidden>
-<small>置換後に同じ色が続く場所に中間色を足します。</small>
+<div class="bar"><label for="channel">色の変え方</label><select id="channel"><option value="palette">見本の色で補間</option><option value="light">明度</option><option value="chroma">彩度</option><option value="both">明度と彩度</option></select></div><small id="channelHint"></small>
 <div class="bar"><label for="strengthValue">強さ (%)</label><input id="strengthValue" aria-label="強さ" class="num" type="number" min="0" max="100" value="40"></div>
 <input class="wide" id="strength" aria-label="強さ" type="range" min="0" max="100" value="40">
 <div class="bar"><label for="axis">方向</label><select id="axis"><option value="auto">縦・横</option><option value="x">横だけ</option><option value="y">縦だけ</option></select></div>
 <div class="bar"><label for="minimum">最短の長さ（ドット）</label><input class="num" id="minimum" type="number" min="2" max="16384" value="2"></div>
 <div class="bar"><label for="dot">1ドットの幅（px）</label><input class="num" id="dot" type="number" min="0" max="64" value="0"></div>
 <small>0 で自動判定</small> <small id="dotHint"></small>
-<label class="row"><input type="checkbox" id="symmetric">左右・上下の対称を保つ</label><small>元画像が対称な方向だけ、明暗を鏡写しにします。</small>
-<label class="row"><input id="reverse" type="checkbox">明暗を反転</label>
-</div></div></div>
+<label class="row"><input type="checkbox" id="symmetric">左右・上下の対称を保つ</label><small>輪郭が対称な方向に、同じ強さの変化をかけます。元の色の違いは残ります。</small>
+<label class="row"><input id="reverse" type="checkbox">変化の向きを反転</label>
+</div></div>
 <div class="group">
 <label class="row"><input id="toneOn" type="checkbox"><b>色調整</b></label>
 <small id="adjustHint"></small>
@@ -226,7 +230,7 @@ footer{padding-top:12px;max-width:960px}
 </div>
 <div id="currentBox"><div class="bar"><b>選択中の画像</b><small id="currentStatus"></small></div>
 <div id="effective"></div><button class="compact wide" id="showOne">この画像だけ変更</button>
-<div id="tintStats"><small id="gradInfo"></small><div id="tones" class="row" style="gap:2px;margin-top:6px"></div></div></div>
+<small id="partStats" hidden></small><div id="tintStats"><small id="gradInfo"></small><div id="tones" class="row" style="gap:2px;margin-top:6px"></div></div></div>
 </div><div id="penPane" hidden><div class="bar"><h3>なぞった部分</h3><small id="marked"></small></div>
 <div id="tools"><button data-act="keep" class="on">元の色を保護</button><button data-act="exact">完全置換</button><button data-act="shade">陰影維持</button><button data-act="clear">指定を消す</button><button data-act="paint">指定色で塗る</button></div>
 <h3>筆の範囲</h3><select class="wide" id="scope"><option value="pixel">1 ピクセル</option><option value="fill">隣り合う同色</option><option value="color">画像全体の同色</option><option value="face">3D の面</option><option value="cube">3D のパーツ全体</option></select>
@@ -272,11 +276,12 @@ footer{padding-top:12px;max-width:960px}
 <div class="brow"><span>グラデーション</span><select id="bg"><option value="">変更しない</option><option value="on">ON</option><option value="off">OFF</option><option value="inherit">全体設定に戻す</option></select></div>
 <div class="brow"><span>強さ (%)</span><div class="numeric"><select id="bs" aria-label="強さの操作"></select><input aria-label="強さ" id="bsn" type="number" min="0" max="100" value="40"></div></div>
 <input aria-label="強さのスライダー" id="bslider" type="range" min="0" max="100" value="40" class="wide">
+<div class="brow"><span>色の変え方</span><select id="bChannel"><option value="">変更しない</option><option value="palette">見本の色で補間</option><option value="light">明度</option><option value="chroma">彩度</option><option value="both">明度と彩度</option><option value="inherit">全体設定に戻す</option></select></div>
 <div class="brow"><span>方向</span><select id="ba"><option value="">変更しない</option><option value="auto">縦・横</option><option value="x">横だけ</option><option value="y">縦だけ</option><option value="inherit">全体設定に戻す</option></select></div>
 <div class="brow"><span>最短の長さ（ドット）</span><div class="numeric"><select id="bnm" aria-label="最短の長さ（ドット）"><option value="">変更しない</option><option value="set">指定値にする</option><option value="inherit">全体設定に戻す</option></select><input aria-label="最短の長さ（ドット）" type="number" id="bnmn" min="2" max="16384" value="2"></div></div>
 <div class="brow"><span>1ドットの幅（px）</span><div class="numeric"><select id="bdot" aria-label="1ドットの幅（px）"><option value="">変更しない</option><option value="set">指定値にする</option><option value="inherit">全体設定に戻す</option></select><input aria-label="1ドットの幅（px）" type="number" id="bdotn" min="0" max="64" value="0"></div></div>
 <div class="brow"><span>左右・上下の対称を保つ</span><select id="bSymmetric"><option value="">変更しない</option><option value="yes">ON</option><option value="no">OFF</option><option value="inherit">全体設定に戻す</option></select></div>
-<div class="brow"><span>明暗の反転</span><select id="br"><option value="">変更しない</option><option value="yes">反転する</option><option value="no">反転しない</option><option value="inherit">全体設定に戻す</option></select></div>
+<div class="brow"><span>変化の向き</span><select id="br"><option value="">変更しない</option><option value="yes">反転する</option><option value="no">反転しない</option><option value="inherit">全体設定に戻す</option></select></div>
 <div class="note" id="batchHelp"></div>
 <label class="row" style="margin-top:12px"><input type="checkbox" id="activate">対象に書き出し用のチェックを入れる</label>
 </div></div>
@@ -285,6 +290,24 @@ footer{padding-top:12px;max-width:960px}
 <script>
 'use strict';
 const zh={
+ "色の変え方": "渐变类型",
+ "見本の色で補間": "参考色插值",
+ "明度": "明度",
+ "明度と彩度": "明度和饱和度",
+ "輪郭が対称な方向に、同じ強さの変化をかけます。元の色の違いは残ります。": "沿轮廓的对称方向镜像渐变，保留原始颜色差异。",
+ "近くの画素を参考に、別のパーツの色が混ざるのを抑えます。": "参考相邻像素，减少部件之间的串色。",
+ "見本にある明暗の間を補間します。": "在参考色的明暗之间插值。",
+ "色相を保ちながら明るさを変えます。": "保持色相，改变明度。",
+ "明るさを保ちながら鮮やかさを変えます。無彩色は変わりません。": "保持明度，改变鲜艳度。灰色不变。",
+ "明るさと鮮やかさを一緒に変えます。": "同时改变明度和饱和度。",
+ "対称を適用した画素": "镜像像素",
+ "左右": "左右",
+ "上下": "上下",
+ "対象の方向に対称な色の並びがありません。": "在此方向没有可镜像的连续色块。",
+ "2ドットの対称な並びでは明暗差が付きません。": "两个对称像素的强度相同。",
+ "この設定で変化する連続色はありません。": "当前设置下没有会发生变化的连续色块。",
+ "色移り抑制で候補を変更": "防串色更改的像素",
+ "グラデーションを適用": "应用渐变",
  "表示別の見本": "显示方式色板",
  "アイコン": "图标",
  "手持ち": "手持",
@@ -403,7 +426,7 @@ const zh={
  "縦・横": "自动",
  "横だけ": "仅水平",
  "縦だけ": "仅垂直",
- "明暗を反転": "反转明暗",
+ "変化の向きを反転": "反转渐变",
  "この画像の設定": "当前纹理",
  "この画像だけ変更": "仅调整当前纹理",
  "変換方式": "配色方式",
@@ -459,7 +482,7 @@ const zh={
  "強さ (%)": "强度 (%)",
  "方向": "方向",
  "連続する長さ": "连续长度",
- "明暗の反転": "反转明暗",
+ "変化の向き": "反转渐变",
  "反転する": "反转",
  "反転しない": "不反转",
  "対象に書き出し用のチェックを入れる": "勾选这些纹理用于导出",
@@ -596,6 +619,24 @@ const zh={
  "無効な設定": "无效的设置"
 };
 const strings={
+ "色の変え方": "Gradient type",
+ "見本の色で補間": "Palette blend",
+ "明度": "Lightness",
+ "明度と彩度": "Lightness and saturation",
+ "輪郭が対称な方向に、同じ強さの変化をかけます。元の色の違いは残ります。": "Mirror the gradient across symmetric shapes. Original color differences remain.",
+ "近くの画素を参考に、別のパーツの色が混ざるのを抑えます。": "Use nearby pixels to reduce color bleed between parts.",
+ "見本にある明暗の間を補間します。": "Blend nearby light and dark swatches.",
+ "色相を保ちながら明るさを変えます。": "Vary lightness while preserving hue.",
+ "明るさを保ちながら鮮やかさを変えます。無彩色は変わりません。": "Vary color intensity at constant lightness. Grays stay gray.",
+ "明るさと鮮やかさを一緒に変えます。": "Vary lightness and color intensity together.",
+ "対称を適用した画素": "Mirrored pixels",
+ "左右": "Left/right",
+ "上下": "Top/bottom",
+ "対象の方向に対称な色の並びがありません。": "No matching symmetric runs in this direction.",
+ "2ドットの対称な並びでは明暗差が付きません。": "Two mirrored dots have equal intensity.",
+ "この設定で変化する連続色はありません。": "No runs change with these settings.",
+ "色移り抑制で候補を変更": "Remapped by color bleed reduction",
+ "グラデーションを適用": "Gradient applied",
  "表示別の見本": "Display palettes",
  "アイコン": "Icon",
  "手持ち": "In hand",
@@ -714,7 +755,7 @@ const strings={
  "縦・横": "Auto",
  "横だけ": "Horizontal",
  "縦だけ": "Vertical",
- "明暗を反転": "Reverse shading",
+ "変化の向きを反転": "Reverse gradient",
  "この画像の設定": "This texture",
  "この画像だけ変更": "Override defaults",
  "変換方式": "Mapping",
@@ -770,7 +811,7 @@ const strings={
  "強さ (%)": "Strength (%)",
  "方向": "Direction",
  "連続する長さ": "Min. run",
- "明暗の反転": "Reverse shading",
+ "変化の向き": "Reverse gradient",
  "反転する": "Reverse",
  "反転しない": "Normal",
  "対象に書き出し用のチェックを入れる": "Include these textures in the export",
@@ -998,8 +1039,14 @@ function shade(L,a,b){
 function palette({p}){let set=new Set();for(let i=0;i<p.length/4;i++)if(p[i*4+3])set.add(rgb(p,i));check(set.size&&set.size<=8192,tr('参照色は 1〜8192 色までです'));return [...set].map(c=>[c,...lab(c)]).sort((a,b)=>a[1]-b[1])}
 // Select the nearest darker and lighter palette stops in OKLab.
 // Only add intermediate shades to eligible runs; leave manual edits intact.
+const channelNames={palette:'見本の色で補間',light:'明度',chroma:'彩度',both:'明度と彩度'};
+const channelHints={palette:'見本にある明暗の間を補間します。',light:'色相を保ちながら明るさを変えます。',chroma:'明るさを保ちながら鮮やかさを変えます。無彩色は変わりません。',both:'明るさと鮮やかさを一緒に変えます。'};
+function gradientKind(r){
+ const channel=opt(r,'channel');
+ return channel==='palette'&&modeOf(r)==='adjust'?'light':channel
+}
 function gradientOn(r){
- return mapping(modeOf(r))&&(r?.grad==='on'||(r?.grad!=='off'&&defaults.gradient))
+ return modeOf(r)!=='keep'&&(r?.grad==='on'||(r?.grad!=='off'&&defaults.gradient))
 }
 // Ignore transparent padding. Visible runs within a frame must be divisible by
 // the same width, on both axes. A solid full frame has no scale evidence.
@@ -1032,7 +1079,7 @@ const dotUnit=(im,r=cur)=>integer(opt(r,'dot'),0,64,0)||dotSize(im);
 // Controls edit the shared defaults or just the selected image. Rendering and
 // export always read these values independently of which tab is visible.
 const tonesKeys=['saturation','brightness','contrast'];
-const factory=()=>({mode:'shade',resumeMode:'shade',gradient:false,separate:true,symmetric:false,limit:12,strength:40,axis:'auto',reverse:false,minimum:2,dot:0,toneOn:false,saturation:0,brightness:0,contrast:0});
+const factory=()=>({mode:'shade',resumeMode:'shade',gradient:false,channel:"palette",separate:true,symmetric:false,limit:12,strength:40,axis:'auto',reverse:false,minimum:2,dot:0,toneOn:false,saturation:0,brightness:0,contrast:0});
 let defaults=factory(),individual=false;
 const near=m=>m==='nearShade'||m==='safe';
 const shading=m=>m==='nearShade'||m==='shade';
@@ -1061,6 +1108,10 @@ function refreshControls(){
  $('preserve').checked=shading(active);$('near').checked=near(active);
  $('paletteOptions').hidden=!enable;
  $('range').hidden=!enable||!near(m);
+ $('gradientGroup').hidden=m==='keep';
+ $('channel').options[0].disabled=!enable;
+ $('channel').value=gradientKind(row);
+ $('channelHint').textContent=tr(channelHints[gradientKind(row)]);
  $('gradient').checked=gradientOn(row);
  $('gradControls').hidden=!$('gradient').checked;
  $('toneOn').checked=!!opt(row,'toneOn')&&m!=='keep';
@@ -1107,6 +1158,7 @@ function bindControls(){
  for(let id of ['gradient','reverse','toneOn','separate','symmetric'])$(id).onchange=()=>{
   setOption(id,$(id).checked);repaintSettings()
  };
+ $('channel').onchange=()=>{setOption('channel',$('channel').value);repaintSettings()};
  $('axis').onchange=()=>{setOption('axis',$('axis').value);repaintSettings(false)};
  for(let id of ['strength','limit','dot','minimum',...tonesKeys]){
   const slider=$(id),box=$(id+'Value')||slider;
@@ -1212,71 +1264,146 @@ function handleHue(c){
  let red=c>>16,g=c>>8&255,b=c&255;
  return red>b+15&&g>b&&(g-b)/(red-b)>.33
 }
-// Connected neighborhoods use mean chroma to avoid borrowing a shadow from
-// a different material. Keep each pixel's lightness and threshold comparison.
-function neighborhoods(image,info){
+// Group by neighboring colors with a bounded distance from the seed. A chain
+// of intermediate colors must not connect two unrelated parts. Pack the mean
+// chroma into one key per pixel so repeated patterns can share match results.
+function neighborhoods(image,r){
  const {w,h,p}=image,fw=image.fw||w,fh=image.fh||h;
- let ids=new Uint32Array(w*h),queue=new Uint32Array(w*h),groups=[null],lookup=new Map();
+ const means=new Uint16Array(w*h),queue=new Uint32Array(fw*fh),lookup=new Map();
  function color(i){
-  let c=rgb(p,i);
-  if(!lookup.has(c)){
-   let [l,a,b]=lab(c);
-   lookup.set(c,{a,b,l,part:info?.source(c)??0})
-  }
-  return lookup.get(c)
+  let c=rgb(p,i),v=lookup.get(c);
+  if(!v){v=lab(c);if(lookup.size<65536)lookup.set(c,v)}
+  return v
  }
  for(let i=0;i<w*h;i++){
-  if(ids[i]||!p[i*4+3])continue;
-  let id=groups.length,head=0,end=1,a=0,b=0;queue[0]=i;ids[i]=id;
-  function visit(j,first){
-   if(ids[j]||!p[j*4+3])return;
-   let t=color(j);
-   if(first.part!==t.part||Math.hypot(first.a-t.a,first.b-t.b)>.085||Math.abs(t.l-first.l)>.38)return;
-   ids[j]=id;queue[end++]=j
+  if(means[i]||!p[4*i+3]||r.pix[i]!==undefined)continue;
+  let [l,a,b]=color(i),chroma=Math.hypot(a,b),head=0,end=1,sa=0,sb=0;
+  queue[0]=i;means[i]=1;
+  function visit(j){
+   if(means[j]||!p[4*j+3]||r.pix[j]!==undefined)return;
+   const [L,A,B]=color(j),C=Math.hypot(A,B);
+   if(Math.abs(l-L)>.32||Math.hypot(a-A,b-B)>.06)return;
+   if(Math.min(C,chroma)<.018?Math.max(C,chroma)>.032:a*A+b*B<.87*C*chroma)return;
+   means[j]=1;queue[end++]=j
   }
   while(head<end){
    let j=queue[head++],t=color(j),x=j%w%fw,y=Math.floor(j/w)%fh;
-   a+=t.a;b+=t.b;
-   if(x)visit(j-1,t);if(x+1<fw)visit(j+1,t);
-   if(y)visit(j-w,t);if(y+1<fh)visit(j+w,t)
+   sa+=t[1];sb+=t[2];
+   if(x)visit(j-1);if(x+1<fw)visit(j+1);
+   if(y)visit(j-w);if(y+1<fh)visit(j+w)
   }
-  groups.push({a:a/end,b:b/end,count:end})
+  if(end<3)continue;
+  let key=(128+Math.round(sa/end*320))*256+128+Math.round(sb/end*320);
+  for(let k=0;k<end;k++)means[queue[k]]=key
  }
- return {ids,groups}
+ return means
 }
-function mirrorPositions(image,position,runs,eligible,horizontal,reverse){
- let {w,h,p}=image,fw=image.fw||w,fh=image.fh||h;
- for(let by=0;by<h;by+=fh)for(let bx=0;bx<w;bx+=fw){
-  let x0=bx+fw,x1=-1,y0=by+fh,y1=-1;
-  for(let y=by;y<by+fh;y++)for(let x=bx;x<bx+fw;x++)if(p[4*(y*w+x)+3]){
+// Always start with the ordinary nearest color. A region or material hint
+// may resolve ambiguity but cannot override exact matches or a safe cutoff.
+function chooseSample(base,colors,c,mean,info,shading,limit){
+ const {l,a,b,q,d}=base;
+ if(!d||d>limit)return q;
+ const u=mean>1?((mean>>8)-128)/320:a,v=mean>1?((mean&255)-128)/320:b;
+ const part=info?.source(c),conflict=info&&info.target(q[0])!==part;
+ const dist=t=>Math.hypot(t[2]-a,t[3]-b);
+ const off=dist(q),neutral=Math.hypot(a,b)<.018;
+ if(!conflict&&(mean<=1||off<.018))return q;
+ // In shade mode L comes from the source. Judge the resulting color
+ // mostly by a,b, as a light neutral can be a better dark gray than brown.
+ const score=(t,e)=>(shading ? .18:1)*e+(shading?1.8:.55)*dist(t)**2+
+    .8*((t[2]-u)**2+(t[3]-v)**2)+(conflict&&info.target(t[0])!==part ? .012:0);
+ const ceiling=Math.min(limit,(Math.sqrt(d)+(shading&&conflict ? .32:.045))**2);
+ let best=q,bestScore=score(q,d)-.00015;
+ for(let t of colors){
+  if(t===q)continue;
+  let e=(t[1]-l)**2+(t[2]-a)**2+(t[3]-b)**2;
+  if(e>ceiling)continue;
+  let err=dist(t);
+  if(neutral&&err>off+.001)continue;
+  if(shading&&(err>off+.012||err>=off&&e>(Math.sqrt(d)+.08)**2))continue;
+  if(!conflict&&err+.005>=off)continue;
+  if(conflict&&(info.target(t[0])!==part||err>off+.035))continue;
+  let cost=score(t,e);
+  if(cost<bestScore){best=t;bestScore=cost}
+ }
+ return best
+}
+// Test silhouettes per animation frame, then fall back to individual UV
+// islands. Mirror only the gradient, never copy pixels or overwrite details.
+function mirrorFields(image,unit,dir){
+ const {w,h,p}=image,fw=image.fw||w,fh=image.fh||h;
+ const xField=dir==='y'?null:new Int16Array(w*h),yField=dir==='x'?null:new Int16Array(w*h);
+ const seen=new Uint32Array(w*h),queue=new Uint32Array(fw*fh);
+ function field(offset,size){
+  const span=Math.floor((Math.floor(size/unit)-1)/2);
+  if(span<1)return 10001; // two mirrored dots must have equal intensity
+  return 10001+Math.round(10000*(1-2*Math.min(span,Math.floor(offset/unit))/span))
+ }
+ for(let top=0;top<h;top+=fh)for(let left=0;left<w;left+=fw){
+  let x0=left+fw,x1=-1,y0=top+fh,y1=-1;
+  for(let y=top;y<top+fh;y++)for(let x=left;x<left+fw;x++){
+   if(!p[4*(y*w+x)+3])continue;
    x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)
   }
-  function same(i,j){return p[i*4+3]===p[j*4+3]&&(!p[i*4+3]||rgb(p,i)===rgb(p,j))}
-  let sx=true,sy=true;
+  let sx=!!xField&&x1>x0,sy=!!yField&&y1>y0;
   for(let y=y0;y<=y1&&(sx||sy);y++)for(let x=x0;x<=x1;x++){
-   let i=y*w+x;sx=sx&&same(i,y*w+x0+x1-x);sy=sy&&same(i,(y0+y1-y)*w+x)
+   if(!p[4*(y*w+x)+3])continue;
+   if(sx&&!p[4*(y*w+x0+x1-x)+3])sx=false;
+   if(sy&&!p[4*((y0+y1-y)*w+x)+3])sy=false
   }
-  if(!sx&&!sy)continue;
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
-   let i=y*w+x,j=(sy?Math.min(y,y0+y1-y):y)*w+(sx?Math.min(x,x0+x1-x):x);
-   if(!eligible[i]||!runs[i])continue;
-   if(i!==j){
-    if(eligible[j]&&runs[j])position[i]=position[j];
-    continue
+   let seed=y*w+x;if(!p[seed*4+3]||seen[seed])continue;
+   let l=x,r=x,t=y,b=y,head=0,end=0,id=seed+1;
+   function add(i){
+    if(!seen[i]&&p[4*i+3]){queue[end++]=i;seen[i]=id}
    }
-   // A run crossing the mirror axis needs both ends of the tonal range.
-   let across=horizontal[i]?sx&&runs[i]>x1+x0-2*x:sy&&runs[i]>y1+y0-2*y;
-   if(across&&runs[i]>2)position[i]=(reverse?-1:1)*(Math.abs(position[i])*2-1)
+   add(seed);
+   while(head<end){
+    let i=queue[head++],u=i%w,v=Math.floor(i/w);
+    l=Math.min(l,u);r=Math.max(r,u);t=Math.min(t,v);b=Math.max(b,v);
+    if(u>x0)add(i-1);if(u<x1)add(i+1);if(v>y0)add(i-w);if(v<y1)add(i+w)
+   }
+   let mx=!!xField&&!sx&&l<r,my=!!yField&&!sy&&t<b;
+   for(let k=0;k<end&&(mx||my);k++){
+    let i=queue[k];
+    if(mx&&seen[i+l+r-2*(i%w)]!==id)mx=false;
+    if(my&&seen[(t+b-Math.floor(i/w))*w+i%w]!==id)my=false
+   }
+   if(sx){l=x0;r=x1}if(sy){t=y0;b=y1}
+   for(let k=0;k<end;k++){
+    let i=queue[k],u=i%w,v=Math.floor(i/w);
+    if(sx||mx)xField[i]=field(Math.min(u-l,r-u),r-l+1);
+    if(sy||my)yField[i]=field(Math.min(v-t,b-v),b-t+1)
+   }
   }
  }
+ return [yField,xField]
 }
-
-function rampRuns(image,out,colors,r,eligible,parts,pools){
+// In OKLab, scaling a and b together keeps the hue. Reduce chroma on
+// out-of-gamut colors instead of clipping the individual RGB channels.
+function channelShade([L,a,b],delta,channel){
+ if(channel!=='chroma')L=Math.max(0,Math.min(1,L+.16*delta));
+ if(channel!=='light'){a*=1+delta;b*=1+delta}
+ let lo=0,hi=1;
+ for(let k=0;k<9;k++){
+  let s=k?(lo+hi)/2:1,x=a*s,y=b*s;
+  let l=(L+.39633778*x+.21580376*y)**3,m=(L-.10556135*x-.06385417*y)**3,n=(L-.08948418*x-1.29148555*y)**3;
+  let red=4.07674166*l-3.30771159*m+.23096993*n,
+      green=-1.268438*l+2.6097574*m-.3413194*n,blue=-.00419609*l-.70341861*m+1.7076147*n;
+  if(Math.min(red,green,blue)>=-1e-6&&Math.max(red,green,blue)<=1.000001){
+   lo=s;if(!k)break
+  }else hi=s
+ }
+ return shade(L,a*lo,b*lo)
+}
+function rampRuns(image,out,colors,r,eligible,parts,pools,axes){
  const {w,h,p}=image,fw=image.fw||w,fh=image.fh||h,dir=opt(r,'axis'),
  strength=+opt(r,'strength')/100,unit=dotUnit(image,r),min=integer(opt(r,'minimum'),2,16384,2),stops=new Map(),lut=new Map();
- if(!strength||colors.length<2)return 0;
+ const channel=gradientKind(r);
+ if(!strength||channel==='palette'&&colors.length<2)return 0;
  const runs=new Uint16Array(w*h),position=new Float32Array(w*h);
- const horizontal=opt(r,'symmetric')?u8(w*h):null;
+ const fields=opt(r,'symmetric')?mirrorFields(image,unit,dir):null;
+ const mirrored=fields?u8(w*h):null;
  function scan(first,step,length,isX=false){
   for(let a=0;a<length;){
    let i=first+a*step;if(!eligible[i]){a++;continue}
@@ -1286,17 +1413,23 @@ function rampRuns(image,out,colors,r,eligible,parts,pools){
    if(dots>=min){
     let reversed=opt(r,'reverse'),lo=rgb(p,i),hi=rgb(p,first+(b-1)*step);
     if(lo!==hi&&lab(lo)[0]<lab(hi)[0])reversed=!reversed;
-    for(let k=0;k<size;k++){let q=i+k*step;if(size>runs[q]){
-     if(horizontal)horizontal[q]=isX;
-     runs[q]=size;position[q]=(reversed?-1:1)*(1-2*Math.min(dots-1,Math.floor(k/unit))/(dots-1))
-    }}
+     for(let k=0;k<size;k++){
+      const q=i+k*step,field=fields?.[+isX]?.[q];
+      if(size<=runs[q])continue;
+      runs[q]=size;
+      if(mirrored)mirrored[q]=field?(isX?1:2):0;
+      if(field){
+       position[q]=(opt(r,'reverse')?-1:1)*(field-10001)/10000;
+       if(!position[q]&&size===unit*2)axes.two=true
+      }else position[q]=(reversed?-1:1)*(1-2*Math.min(dots-1,Math.floor(k/unit))/(dots-1))
+     }
    }
    a=b
   }
  }
  if(dir!=='x')for(let x=0;x<w;x++)for(let y=0;y<h;y+=fh)scan(y*w+x,w,Math.min(h-y,fh));
  if(dir!=='y')for(let y=0;y<h;y++)for(let x=0;x<w;x+=fw)scan(y*w+x,1,Math.min(w-x,fw),true);
- if(horizontal)mirrorPositions(image,position,runs,eligible,horizontal,opt(r,'reverse'));
+
  function getStops(c,part){
   let token=c+part*16777216;
   if(stops.has(token))return stops.get(token);
@@ -1307,7 +1440,7 @@ function rampRuns(image,out,colors,r,eligible,parts,pools){
    if(d<best[side]){near[side]=q;best[side]=d}
    if(dc<.012&&d<score[side]){pair[side]=q;score[side]=d}
   }
-  if(!pair[0]&&!pair[1])pair=near;
+  if(!pair[0]&&!pair[1]&&!opt(r,'separate'))pair=near;
   let entry=[base,...pair];stops.set(token,entry);return entry
  }
  let changed=0;
@@ -1316,55 +1449,72 @@ function rampRuns(image,out,colors,r,eligible,parts,pools){
   let c=rgb(out,i),pos=position[i],part=parts?.[i]||0,key=(c+part*16777216)*1024+Math.round(pos*255)+256;
   let value=lut.get(key);
   if(value===undefined){
-   let [base,dark,light]=getStops(c,part),q=pos>0?light:dark;
-   if(!q)continue;
-   let t=Math.abs(pos)*strength*Math.min(1,.125/Math.max(.001,Math.abs(q[1]-base[0])));
-   value=shade(...base.map((v,j)=>v+(q[j+1]-v)*t));
+   if(channel!=='palette')value=channelShade(lab(c),pos*strength,channel);
+   else{
+    let [base,dark,light]=getStops(c,part),q=pos>0?light:dark;
+    if(!q)continue;
+    let t=Math.abs(pos)*strength*Math.min(1,.125/Math.max(.001,Math.abs(q[1]-base[0])));
+    value=shade(...base.map((v,j)=>v+(q[j+1]-v)*t));
+   }
    if(lut.size<65536)lut.set(key,value)
   }
-  if(c!==value){put(out,i,value);changed++}
+  if(c!==value){
+   put(out,i,value);changed++;
+   if(mirrored?.[i])axes[mirrored[i]===1?'x':'y']++
+  }
  }
  return changed
 }
 
 function recolor(image,colors,r){
- const separate=opt(r,'separate'),info=separate&&colors.material;
+ const {w,h,p}=image,mode=modeOf(r),separate=opt(r,'separate'),info=separate&&colors.material;
  if(r.skip?.length){let omit=new Set(r.skip);colors=colors.filter(q=>!omit.has(q[0]))}
- const pools=[colors],parts=info&&gradientOn(r)?u8(image.w*image.h):null;
- if(info)for(let k=0;k<3;k++)pools[k]=colors.filter(q=>info.target(q[0])===k);
- const clusters=separate&&colors.length>1&&image.w*image.h<=65536&&colors.length<=512&&mapping(modeOf(r))?neighborhoods(image,info):null;
- let {w,h,p}=image,eligible=gradientOn(r)&&colors.length>1?u8(w*h):null;
- let out=p.slice(),cache=new Map(),diff=0,mode=r.mode||defaults.mode,limit=(+opt(r,'limit')/100)**2;
+ const channel=gradientKind(r),ramp=gradientOn(r);
+ const eligible=ramp&&(channel!=='palette'||colors.length>1)?u8(w*h):null;
+ const means=separate&&colors.length>1&&mapping(mode)?neighborhoods(image,r):null;
+ const pools=[colors],parts=info&&eligible?u8(w*h):null;
+ if(parts)for(let k=0;k<3;k++)pools[k+1]=colors.filter(q=>info.target(q[0])===k);
+ const out=p.slice(),nearest=new Map(),cache=new Map(),limit=(+opt(r,'limit')/100)**2;
+ let diff=0,adjusted=0;
  for(let i=0;i<w*h;i++){
- if(!p[i*4+3])continue;
- let act=r.pix[i]??mode,c=rgb(p,i),dst=c;
- if(typeof act==='number')dst=act;
- else if(act!=='keep'&&act!=='adjust'&&colors.length){
- let region=clusters?.groups[clusters.ids[i]],part=info?info.source(c):0;
- if(parts)parts[i]=part;
- let pool=pools[part];
- if(!pool?.length){if(info)continue;pool=colors}
- let key=c+16777216*(region?.count>1?clusters.ids[i]:0),pair=cache.get(key);
- if(!pair){
- check((cache.size+1)*colors.length<50000000,tr('画像の色数が多すぎます'));
- let [l,a,b]=lab(c),best=Infinity,q;
- let score=Infinity;
- for(let entry of pool){
-  let d=(entry[1]-l)**2+(entry[2]-a)**2+(entry[3]-b)**2;
-  let cost=d;
-  if(region&&region.count>1&&d>0)cost+=.32*((entry[2]-region.a)**2+(entry[3]-region.b)**2);
-  if(cost<score){score=cost;best=d;q=entry;if(!d)break}
+  if(!p[i*4+3])continue;
+  let act=r.pix[i]??mode,c=rgb(p,i),dst=c;
+  if(typeof act==='number')dst=act;
+  else if(act==='adjust'){
+   if(eligible&&r.pix[i]===undefined)eligible[i]=1
+  }else if(act!=='keep'&&colors.length){
+   let match=nearest.get(c);
+   if(!match){
+    check((nearest.size+1)*colors.length<50000000,tr('画像の色数が多すぎます'));
+    let [l,a,b]=lab(c),d=Infinity,q;
+    for(let t of colors){
+     let e=(t[1]-l)**2+(t[2]-a)**2+(t[3]-b)**2;
+     if(e<d){d=e;q=t;if(!e)break}
+    }
+    match={q,d,l,a,b};nearest.set(c,match)
+   }
+   if(near(act)&&match.d>limit)continue;
+   let chosen=match.q;
+   if(means&&match.d&&r.pix[i]===undefined){
+    let key=c+16777216*means[i];
+    chosen=cache.get(key);
+    if(!chosen){
+     chosen=chooseSample(match,colors,c,means[i],info,shading(act),near(act)?limit:Infinity);
+     if(cache.size<65536)cache.set(key,chosen)
+    }
+    if(chosen!==match.q)adjusted++
+   }
+   dst=shading(act)&&match.d?shade(match.l,chosen[2],chosen[3]):chosen[0];
+   if(eligible&&r.pix[i]===undefined){
+    eligible[i]=1;
+    if(parts)parts[i]=info.target(chosen[0])+1
+   }
+  }
+  if(dst!==c){diff++;put(out,i,dst)}
  }
- pair={allowed:best<=limit,exact:q[0],safe:best<=limit?q[0]:c,shade:best?shade(l,q[2],q[3]):c};cache.set(key,pair)
- }
- dst=act==='nearShade'?(pair.allowed?pair.shade:c):pair[act];
- if(eligible&&r.pix[i]===undefined&&(!['safe','nearShade'].includes(act)||pair.allowed))eligible[i]=1
- }
- if(dst!==c){diff++;put(out,i,dst)}
- }
- let changed=0,tones=[];
+ let changed=0,tones=[],axes={x:0,y:0};
  if(eligible){
-  let flat=out.slice();changed=rampRuns(image,out,colors,r,eligible,parts,pools);
+  let flat=out.slice();changed=rampRuns(image,out,colors,r,eligible,parts,pools,axes);
   if(changed){diff=0;let set=new Set();for(let i=0;i<w*h;i++){
    let c=rgb(out,i);if(c!==rgb(p,i))diff++;
    if(set.size<22&&c!==rgb(flat,i))set.add(c)
@@ -1374,7 +1524,7 @@ function recolor(image,colors,r){
   grade(out,r);diff=0;
   for(let i=0;i<w*h;i++)if(rgb(out,i)!==rgb(p,i))diff++
  }
- return {w,h,p:out,diff,changed,tones}
+ return {w,h,p:out,diff,changed,tones,axes,adjusted}
 }
 let A,B,rows=[],cur,src,dst,ref,colors=[],history=[],act='keep',paint=0,zoom=1,want3D=false,preferredScope='cube',three=false,faces=[],hits,rot=[-.63,.32],busy=false,demo=true;
 const fresh=(n,match)=>({n,match,ref:match,more:B?.bundle?B.names.slice(1):[],on:!!match,pix:{},mode:'',grad:'',tune:{}});
@@ -1807,6 +1957,7 @@ function opt(r,k){
 function cleanTune(t){
  let o={};if(!t)return o;
  for(let [k,lo,hi] of [['strength',0,100],['limit',1,50]])if(Number.isInteger(t[k])&&t[k]>=lo&&t[k]<=hi)o[k]=t[k];
+ if(typeof t.channel==='string'&&Object.hasOwn(channelNames,t.channel))o.channel=t.channel;
  if(['auto','x','y'].includes(t.axis))o.axis=t.axis;
  if(Number.isInteger(+t.minimum)&&+t.minimum>=2&&+t.minimum<=16384)o.minimum=String(+t.minimum);
  if(Number.isInteger(t.dot)&&t.dot>=0&&t.dot<=64)o.dot=t.dot;
@@ -1825,13 +1976,15 @@ function effective(r){
   lines.push(shading(m)?tr('陰影を残す'):tr('完全置換'));
   if(near(m))lines.push(tr('色差の上限')+' '+opt(r,'limit'));
   if(opt(r,'separate'))lines.push(tr('パーツの色移りを抑える'));
-  if(gradientOn(r)&&opt(r,'symmetric'))lines.push(tr('左右・上下の対称を保つ'));
-  if(gradientOn(r))lines.push(tr('グラデーション')+' '+opt(r,'strength')+'% · '+opt(r,'minimum')+tr(' ドット')+' · '+({auto:tr('縦・横'),x:tr('横だけ'),y:tr('縦だけ')})[opt(r,'axis')]+(opt(r,'reverse')?tr(' 反転'):''))
+ }
+ if(gradientOn(r)){
+  if(opt(r,'symmetric'))lines.push(tr('左右・上下の対称を保つ'));
+  lines.push(tr('グラデーション')+' · '+tr(channelNames[gradientKind(r)])+' '+opt(r,'strength')+'% · '+opt(r,'minimum')+tr(' ドット')+' · '+({auto:tr('縦・横'),x:tr('横だけ'),y:tr('縦だけ')})[opt(r,'axis')]+(opt(r,'reverse')?tr(' 反転'):''))
  }
  if(opt(r,'toneOn'))lines.push(tonesKeys.map((k,i)=>tr(['彩度','明るさ','コントラスト'][i])+' '+opt(r,k)).join(' / '));
  return lines.join(' · ')||tr('元の色')
 }
-const batchKeys=['bm','bSeparate','bg','bs','bl','ba','bnm','bdot','br','bSymmetric'];
+const batchKeys=['bm','bSeparate','bg','bs','bl','ba','bnm','bdot','br','bSymmetric','bChannel'];
 let batchStack=[],lastBatch='';
 function refreshUndo(){
  $('groupUndo').hidden=!batchStack.length;
@@ -1855,7 +2008,7 @@ function plan(r){
  if($('bm').value)delete tune.beforeKeep;
  if($('bm').value)mode=$('bm').value==='inherit'?'':$('bm').value==='set'?method($('bPreserve').checked,$('bNear').checked):$('bm').value;
  if($('bg').value)grad=$('bg').value==='inherit'?'':$('bg').value;
- for(let [id,k] of [['bs','strength'],['bl','limit'],['ba','axis'],['bnm','minimum'],['bdot','dot'],['br','reverse'],['bSymmetric','symmetric'],['bSeparate','separate']]){
+ for(let [id,k] of [['bs','strength'],['bl','limit'],['ba','axis'],['bChannel','channel'],['bnm','minimum'],['bdot','dot'],['br','reverse'],['bSymmetric','symmetric'],['bSeparate','separate']]){
   let v=$(id).value;if(!v)continue;
   if(v==='inherit')delete tune[k];
   else if(id==='bnm')tune.minimum=$('bnmn').value;
@@ -1899,7 +2052,7 @@ function redrawBatch(){
  $('batchList').replaceChildren(frag);
  $('listLegend').textContent=tr('適用後の強さを表示。○ は書き出し対象外。');
  let help=[];
- if(disabled&&['bs','ba','bnm','bdot','br','bSymmetric'].some(id=>$(id).value))help.push(disabled+tr(' 枚ではグラデーションが無効です。必要に応じて ON を指定してください。'));
+ if(disabled&&['bs','ba','bnm','bdot','br','bSymmetric','bChannel'].some(id=>$(id).value))help.push(disabled+tr(' 枚ではグラデーションが無効です。必要に応じて ON を指定してください。'));
  if(nonSafe&&$('bl').value)help.push(tr('色差上限は近い色だけを変換するときに有効です。'));
  if(off)help.push(off+tr(' 枚は未チェックです。'));
  if(['bs','bl'].some(id=>['add','sub'].includes($(id).value)))help.push(tr('増減は現在の値が基準です。上限と下限で止まります。'));
@@ -1978,7 +2131,7 @@ async function select(r,reset=true){
  $('export').disabled=!A||A.single||demo;$('choose').disabled=!B||!r||B.single||B.empty;$('auto').disabled=!B||!r;
  $('undo').disabled=true;$('hint').textContent='';$('marked').textContent='';$('inspect').textContent=tr('画素にカーソルを合わせて色を確認');
 
- if(!r){$('parts').hidden=true;$('tintStats').hidden=true;return}
+ if(!r){$('partStats').hidden=true;$('parts').hidden=true;$('tintStats').hidden=true;return}
  src=await readImg(A,r.n);faces=await geometry(r.n);$('model').disabled=!faces.length;
  if(r.ref){
  let paths=refsOf(r),result=await combined(paths,true,r);
@@ -2046,7 +2199,16 @@ function update(){
  $('changedPixels').textContent=tr('色が変わった画素')+' '+dst.diff+' / '+src.w*src.h+' px';
  $('angles').hidden=!three;
  if(three)for(let [i,k] of ['yawValue','pitchValue'].entries())$(k).value=Math.round(rot[i]*180/Math.PI)%360;
- $('tintStats').hidden=!gradientOn(cur);$('gradInfo').textContent=!gradientOn(cur)?tr('この画像では無効です。'):dst.changed+tr(' px に中間色を適用。手動指定は維持します。');
+ $('partStats').hidden=!mapping(modeOf(cur))||!opt(cur,'separate')||!cur.ref;
+ $('partStats').textContent=tr('色移り抑制で候補を変更')+' · '+dst.adjusted+' px';
+ $('tintStats').hidden=!gradientOn(cur);
+ const stats=[dst.changed?tr('グラデーションを適用')+' · '+dst.changed+' px':tr('この設定で変化する連続色はありません。')];
+ if(opt(cur,'symmetric')){
+  const {x,y,two}=dst.axes;
+  stats.push(x||y?tr('対称を適用した画素')+' · '+tr('左右')+' '+x+' / '+tr('上下')+' '+y:
+   tr(two?'2ドットの対称な並びでは明暗差が付きません。':'対象の方向に対称な色の並びがありません。'))
+ }
+ $('gradInfo').textContent=stats.join('\n');
  $('tones').replaceChildren();
  for(let c of dst.tones){let el=document.createElement('span');el.style.cssText='width:10px;height:16px;border-radius:2px;background:'+hex(c);el.title=hex(c);$('tones').append(el)}
  $('variant').hidden=!three||$('variant').options.length<2;$('size').textContent=src.w+' × '+src.h;$('diff').textContent=dst.w+' × '+dst.h;
@@ -2686,12 +2848,12 @@ $('export').onclick=()=>run(async()=>{
 });
 function projectData(){
  const {saturation,brightness,contrast,...options}=defaults;
- return {v:7,...options,tone:{saturation,brightness,contrast},want3D,a:A.id,b:B.id,rows}
+ return {v:8,...options,tone:{saturation,brightness,contrast},want3D,a:A.id,b:B.id,rows}
 }
 $('save').onclick=()=>{if(!A||!B||demo)return msg(tr('元画像と見本を読み込んでから保存してください。'));download(JSON.stringify(projectData()),'PaletteForge.json')};
 $('load').onchange=()=>{let f=$('load').files[0];$('load').value='';run(async()=>{
  if(!f)return;let x=JSON.parse(await f.text()),modes=['safe','shade','exact','nearShade','adjust'];
- check(A&&B&&!demo&&[1,2,3,4,5,6,7].includes(x.v)&&x.a===A.id&&x.b===B.id&&x.rows.length===rows.length&&modes.includes(x.mode),tr('保存時と同じ元画像と見本を読み込んでください'));
+ check(A&&B&&!demo&&[1,2,3,4,5,6,7,8].includes(x.v)&&x.a===A.id&&x.b===B.id&&x.rows.length===rows.length&&modes.includes(x.mode),tr('保存時と同じ元画像と見本を読み込んでください'));
  let idx=rows.indexOf(cur);
  let next=rows.map((r,i)=>{let t=x.rows[i],more=x.v>=4?t.more??[]:[];
  check(Array.isArray(more)&&more.every(n=>n!==t.ref&&B.names.includes(n))&&(!more.length||t.ref)&&new Set(more).size===more.length,tr('無効な参照画像'));
@@ -2700,9 +2862,12 @@ $('load').onchange=()=>{let f=$('load').files[0];$('load').value='';run(async()=
  let newlyMatched=!t.ref&&!t.match&&r.match;
  if(newlyMatched){t.ref=r.match;more=initialOf(r).slice(1);t.on=false}
  let skip=x.v>=7&&Array.isArray(t.skip)?[...new Set(t.skip.filter(c=>Number.isInteger(c)&&c>=0&&c<=16777215))].slice(0,8192):[];
+ // Old settings could leave an inactive gradient checked in adjust-only mode.
+ if(x.v<8&&x.mode==='adjust'&&x.gradient&&mapping(t.mode||x.mode)&&!t.grad)t.grad='on';
+ if(x.v<8&&(t.mode||x.mode)==='adjust'&&(t.grad==='on'||t.grad!=='off'&&x.gradient))t.grad='off';
  return {...r,more,skip,raw:x.v>=5?!!t.raw:!newlyMatched&&!!recipeFor(r.n,[t.ref,...more]),tune:cleanTune(t.tune),grad:['on','off'].includes(t.grad)?t.grad:'',mode:t.mode,pix:t.pix,ref:t.ref,on:!!(t.on&&(t.ref||B.empty||(t.mode||x.mode)==='adjust'))}});
  discardBatches();rows=next;individual=false;
- defaults={...factory(),separate:x.v>=7&&!!x.separate,symmetric:x.v>=7&&!!x.symmetric,mode:x.mode,resumeMode:modes.includes(x.resumeMode)&&mapping(x.resumeMode)?x.resumeMode:'shade',gradient:x.v>=2&&!!x.gradient,reverse:!!x.reverse,
+ defaults={...factory(),channel:x.v>=8&&typeof x.channel==='string'&&Object.hasOwn(channelNames,x.channel)?x.channel:'palette',separate:x.v>=7&&!!x.separate,symmetric:x.v>=7&&!!x.symmetric,mode:x.mode,resumeMode:modes.includes(x.resumeMode)&&mapping(x.resumeMode)?x.resumeMode:'shade',gradient:x.v>=2&&!!x.gradient&&(x.v>=8||x.mode!=='adjust'),reverse:!!x.reverse,
   axis:['x','y'].includes(x.axis)?x.axis:'auto',minimum:integer(x.minimum,2,16384,2),
   dot:x.v>=5?integer(x.dot,0,64,0):1,strength:integer(x.strength,0,100,40),limit:integer(x.limit,1,50,12)};
  for(let k of tonesKeys)defaults[k]=x.v>=5?integer(x.tone?.[k],-100,100,0):0;

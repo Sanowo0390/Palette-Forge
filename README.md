@@ -1,4 +1,4 @@
-# Palette Forge v0.6
+# Palette Forge v0.7
 
 日本語 · [English](#english) · [简体中文](#简体中文)
 
@@ -26,8 +26,8 @@ Minecraft Java 版のリソースパックや PNG の色を、別の画像から
 - 左の一覧には元画像のサムネイルが表示されます。中央の見本画像や色の **×** で、その画像や色を自動配色から外せます。外した色は **↶** で復帰します。「見本の変更を戻す」は画像ごとに直前の1回を戻します。見本の組み合わせを変えると除外色はリセットされます。
 - 「表示別の見本」が出たら、アイコン・手持ち・両方から選べます。槍などは表示先の定義を優先し、手掛かりが少ない場合は名前や解像度を使います。変換元の解像度は変わりません。
 - 「見本を選ぶ（複数可）」で、同じ素材または全素材の道具をまとめて追加できます。剣・斧・ツルハシ・クワ・シャベル・槍の名前に対応します。
-- 「パーツの色移りを抑える」は隣接画素の平均色や、色違いの画像に共通する色を参考にします。柄や支柱の色が布や金属に混じる場合に使います。パーツに使える色がなくなると元の色を残します。誤判定した場合は「この画像だけ」でオフにできます。
-- 「グラデーション」の「左右・上下の対称を保つ」をオンにすると、元画像の色と透明度が対称な方向だけ明暗を鏡写しにします。透明な余白を除き、アニメーションでは各コマを個別に判定します。
+- 「パーツの色移りを抑える」は隣接画素の平均色や、色違いの画像に共通する色を参考にします。柄や支柱の色が布や金属に混じる場合に使います。見本に同じ色があれば、その色を優先します。設定欄に、通常の最近色から候補を変更した画素数を表示します。誤判定した場合は「この画像だけ」でオフにできます。
+- 「グラデーション」の「左右・上下の対称を保つ」をオンにすると、透明な余白を除いた輪郭から対称軸を探します。画像全体で対称でなければ、離れたパーツでも判定します。左右の模様や陰影が異なっていても、グラデーションの強さは鏡写しになります。元の色の違いは残ります。左右・上下の適用画素数を設定欄で確認できます。
 
 ### 素材とパーツを選ぶ
 
@@ -44,7 +44,26 @@ Minecraft Java 版のリソースパックや PNG の色を、別の画像から
 - 見本の色に限定するには「見本の色に合わせる」だけを有効にし、手動指定を確認します。半透明の重なりは画面上で混色します。
 - **色調整** は彩度・明るさ・コントラストをそれぞれ −100〜100 で変更します。配色とグラデーションの後に適用し、ブラシで指定した画素は保護します。元画像だけを開いたら「見本なしで色調整」から直接始められます。
 - **グラデーション** は強さ（0〜100%）、最短の長さ（2〜16,384 ドット）、1ドットの幅（0＝自動、1〜64 px）を数値指定できます。全体設定のほか「この画像だけ」や「まとめて変更」から個別に調整できます。例えば 2 倍拡大した画像で最短 2 ドットなら、4 px 以上連続した色を 2 px 刻みで変換します。
-- v4 以前の設定を読み込むと、従来の 1 px 単位と元の参照を引き継ぎます。新しい自動判定を使うにはドット幅を 0 にし、対象画像で「自動に戻す」を押します。新規保存は v7 です。旧設定では色移り抑制と対称処理がオフで始まります。
+- v4 以前の設定を読み込むと、従来の 1 px 単位と元の参照を引き継ぎます。新しい自動判定を使うにはドット幅を 0 にし、対象画像で「自動に戻す」を押します。新規保存は v8 です。v6 以前では色移り抑制と対称処理がオフで始まります。
+
+### グラデーションの種類
+
+「配色」→「グラデーション」→「色の変え方」で選択します。変換後に同じ色が連続する部分に適用します。最短の長さを下回る部分、ブラシ指定、透明な画素は変えません。
+
+| 種類 | 効果 |
+|---|---|
+| 見本の色で補間 | 見本にある明暗の間の色を作る |
+| 明度 | 色相を保ち、明るさを変える |
+| 彩度 | 明るさを保ち、鮮やかさを変える。無彩色は変化しない |
+| 明度と彩度 | 明るさと鮮やかさを一緒に変える |
+
+見本なしでも明度・彩度を選べます。対称にしたい場合は「左右・上下の対称を保つ」をオンにしてください。たとえば横に5ドット並ぶ部分では両端が同じ強さになり、中央に向かって変化します。「変化の向きを反転」で中央と両端の強弱を入れ替えます。2ドットだけの左右対称な並びでは両端が同じ強さになるため差が出ません。
+
+## v0.7
+
+- すべてのテクスチャで色移り抑制の判定を見直しました。パーツの推定が外れたときに、元の色から大きく離れた候補を選びにくくしました。
+- フレームとパーツの輪郭で対称を判定し、適用結果を画素数で表示します。
+- 明度・彩度・両方のグラデーションを追加しました。全体、画像ごと、一括の設定に対応します。設定形式は v8 です。v1〜v7 も読み込めます。
 
 ## v0.6
 
@@ -91,6 +110,8 @@ Choose **Global** or **Current only**. Check preservation, close matches, gradie
 
 The texture list previews originals. Use × to remove a reference or exclude a swatch, ↶ to restore a color, or **Undo palette change** to reverse the last change. Combine tool sets and switch between icon and held textures where available. **Reduce color bleed between parts** uses neighboring colors and shared swatches. **Preserve mirror symmetry** mirrors gradients on symmetric axes only. Bed icons can use Bedrock-style reference paths. Ominous banners and pattern templates use estimated palettes.
 
+Under **Gradient type**, choose palette blending, lightness, saturation or both. The last three work without a reference. Grays stay gray in saturation mode. Mirroring checks silhouettes in each animation frame and disconnected parts, and mirrors intensity while retaining the original details. Two mirrored dots have equal intensity. The status shows how many pixels were affected. Color bleed reduction keeps exact matches and uses material names only as hints.
+
 The 3D preview supports cuboid models and the first animation frame. In-game effects, tints, parent inheritance and pack-specific conditions are not simulated.
 
 ## 简体中文
@@ -104,6 +125,8 @@ The 3D preview supports cuboid models and the first animation frame. In-game eff
 选择「全局设置」或「仅此图」，可同时勾选保留明暗、仅替换相近色、渐变和颜色调整。刷怪蛋默认使用蛋的颜色，有对应素材时可单独选择生物或两者的颜色。两张预览图都显示尺寸，下方另列变色像素数。渐变可输入强度、最短长度和每点像素数，0 为自动识别，v4 及更早的项目默认 1。打开原图后可选择「无需参考图直接调色」，调整饱和度、亮度和对比度。3D 预览混合半透明层，导出保留原图透明度。
 
 贴图列表显示原图缩略图。按 × 移除参考图或排除某种颜色，按 ↶ 恢复颜色。「撤销色板更改」可回退一步。可批量添加工具，按需切换图标和手持贴图。「减少部件之间的串色」参考相邻颜色和共用色。「保持左右或上下对称」只在原图对称的方向上镜像渐变。床的图标支持基岩版参考路径，不祥旗帜和旗帜图案模板采用估算配色。
+
+在「渐变类型」中可选参考色插值、明度、饱和度或两者。后三种无需参考图。饱和度渐变不会改变灰色。镜像功能按动画帧和独立部件的轮廓判断对称方向，保留原图细节，只镜像渐变的强度。两个对称像素的强度相同。状态栏显示受影响的像素数。防串色功能保留完全匹配的颜色，材质名称只作为参考。
 
 3D 预览支持长方体模型和动画首帧，不模拟游戏内特效、染色、父模型继承及资源包特有的条件设置。
 

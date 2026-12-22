@@ -107,12 +107,13 @@ def test_controls():
         page.evaluate("select(rows[0])")
         assert page.input_value("#brightnessValue") == "25"
         page.check("#symmetric")
+        page.select_option("#channel", "both")
         page.locator(".colorTile input").first.click()
         expected = page.evaluate("Array.from(dst.p)")
         page.click(".settings summary")
         save("#save", "config.json")
         project = json.loads((root / "config.json").read_text("utf-8"))
-        assert project["v"] == 7 and project["rows"][0]["tune"]["brightness"] == 25
+        assert project["v"] == 8 and project["rows"][0]["tune"]["brightness"] == 25
         page.click("#inheritAll")
         assert page.input_value("#brightnessValue") == "0"
         assert len(page.evaluate("refsOf(cur)")) == 2
@@ -120,11 +121,23 @@ def test_controls():
         idle()
         assert page.evaluate("Array.from(dst.p)") == expected
         page.click("#forOne")
+        assert page.input_value("#channel") == "both"
         assert page.is_checked("#symmetric") and page.is_checked("#separate")
         assert page.evaluate("cur.skip.length") == 1
         save("#export", "out.zip")
         with ZipFile(root / "out.zip") as result:
             assert exported_pixels(result.read(egg)) == expected
+        # In v7 a checked global gradient was dormant on adjust-only rows.
+        project.update(v=7, mode="adjust", gradient=True)
+        project.pop("channel")
+        project["rows"][0]["tune"].pop("channel")
+        project["rows"][1]["mode"] = "exact"
+        (root / "v7.json").write_text(json.dumps(project), encoding="utf-8")
+        page.locator("#load").set_input_files(root / "v7.json")
+        idle()
+        assert page.evaluate("!gradientOn(rows[0]) && gradientOn(rows[1])")
+        assert page.evaluate("gradientKind(rows[1])") == "palette"
+        project["rows"][1]["mode"] = ""
         project.update(v=5, mode="nearShade", tone={"brightness": 14})
         for r in project["rows"]:
             r["tune"] = {}
@@ -148,9 +161,57 @@ def test_controls():
             const a=apply(true),b=apply(false);
             if(a[1]===a[3]||a[1]!==a[5]||a[2]!==a[4]||b[1]===b[5])return false;
             put(p,5,0xd2d2d2);
-            if(String(apply(true))!==String(apply(false)))return false
+            // Differences in the highlight do not invalidate the silhouette.
+            if(String(apply(true))===String(apply(false))||apply(true)[5]!==0xd2d2d2)return false
           }
           return true
+        }""")
+
+        # Direct gradients work on a single color, even without a palette.
+        assert page.evaluate("""() => {
+          function image(w,h,colors){
+            const p=new Uint8Array(w*h*4);
+            colors.forEach((c,i)=>{if(c!==null){put(p,i,c);p[i*4+3]=191}});
+            return {w,h,p}
+          }
+          const c=0x936861,im=image(5,1,Array(5).fill(c));
+          const apply=(channel,src=im,opts={},pix={})=>recolor(src,[],{mode:'adjust',grad:'on',pix,
+            tune:{dot:1,minimum:2,strength:60,axis:'x',toneOn:false,channel,...opts}});
+          const light=apply('light'),sat=apply('chroma'),mix=apply('both');
+          const read=(out,i)=>lab(rgb(out.p,i)),ch=t=>Math.hypot(t[1],t[2]);
+          if(read(light,0)[0]-read(light,4)[0]<.15)return false;
+          if(Math.abs(ch(read(light,0))-ch(read(light,4)))>.005)return false;
+          if(Math.abs(read(sat,0)[0]-read(sat,4)[0])>.005)return false;
+          if(ch(read(sat,0))-ch(read(sat,4))<.035)return false;
+          if(rgb(mix.p,0)===rgb(sat.p,0)||rgb(mix.p,0)===rgb(light.p,0))return false;
+          if(apply('chroma',image(5,1,Array(5).fill(0x999999))).changed)return false;
+          if(apply('both',im,{strength:0}).changed)return false;
+          if(rgb(apply('light',im,{reverse:true}).p,0)!==rgb(light.p,4))return false;
+          const manual=apply('light',im,{}, {0:'keep',1:0x123456});
+          if(rgb(manual.p,0)!==c||rgb(manual.p,1)!==0x123456||manual.p[3]!==191)return false;
+          const uv=image(10,1,[c,c,c,null,null,c,c,c,c,c]);
+          const mirrored=apply('light',uv,{symmetric:true});
+          if(!mirrored.axes.x||rgb(mirrored.p,0)!==rgb(mirrored.p,2)||
+             rgb(mirrored.p,5)!==rgb(mirrored.p,9)||mirrored.p[15])return false;
+          const odd=image(4,2,[c,c,c,c,c,null,null,null]);
+          if(apply('light',odd,{symmetric:true}).axes.x)return false;
+          const sheet=image(6,1,Array(6).fill(c));sheet.fw=3;sheet.fh=1;
+          const frames=apply('light',sheet,{symmetric:true});
+          return rgb(frames.p,0)===rgb(frames.p,3)&&rgb(frames.p,1)===rgb(frames.p,4)
+            &&rgb(frames.p,0)!==rgb(frames.p,1)
+        }""")
+        # An arbitrary untitled image must benefit from local-color matching.
+        assert page.evaluate("""() => {
+          const im={w:4,h:1,p:new Uint8Array([90,90,90,255,115,115,115,255,
+            90,90,90,255,116,96,70,255])};
+          const colors=palette({p:new Uint8Array([116,96,70,255,143,143,143,255])});
+          const r={mode:'shade',pix:{},grad:'off',tune:{toneOn:false,separate:true}};
+          const on=recolor(im,colors,r),off=recolor(im,colors,{...r,tune:{toneOn:false,separate:false}});
+          if(!on.adjusted||rgb(on.p,1)===rgb(off.p,1)||rgb(on.p,3)!==0x746046)return false;
+          colors.material={source:()=>0,target:c=>+(c===0x746046)};
+          if(rgb(recolor(im,colors,r).p,3)!==0x746046)return false;
+          r.mode='nearShade';r.tune.limit=1;
+          return !recolor(im,colors,r).diff
         }""")
 
         # An item ID connects differently named resources in two mod packs.
@@ -172,7 +233,7 @@ def test_controls():
                     for material in ("iron", "copper"):
                         head = (222, 101, 45, 255) if material == "copper" else (220, 220, 220, 255)
                         pack.writestr(base + "item/tools/" + material + "_spear_3d.png",
-                                      rgba(head, (77, 46, 13, 255)))
+                                      rgba(head, (77, 46, 13, 255), (88, 63, 23, 255)))
                 else:
                     pack.writestr("textures/items/bed_black.png", original)
                     pack.writestr(base + "item/stick.png", rgba((101, 83, 37, 255)))
@@ -187,13 +248,18 @@ def test_controls():
             "sample_a", "sample_b"]
         assert page.evaluate("rows.find(r=>stem(r.n)==='black_bed').ref") == "textures/items/bed_black.png"
         page.evaluate("select(rows.find(r=>stem(r.n)==='copper_spear_3d'))")
+        page.uncheck("#gradient")
         page.check("#separate")
         page.uncheck("#preserve")
         page.uncheck("#near")
         page.uncheck("#toneOn")
-        assert page.evaluate("rgb(dst.p,1)") == 0x655325
+        # The first pixel is nearly exact. Only the ambiguous second shade
+        # should be steered toward the shared handle sample.
+        assert page.evaluate("rgb(dst.p,1)") == 0x4F2C0D
+        assert page.evaluate("rgb(dst.p,2)") == 0x655325
         page.uncheck("#separate")
         assert page.evaluate("rgb(dst.p,1)") == 0x4F2C0D
+        assert page.evaluate("rgb(dst.p,2)") == 0x4F2C0D
         page.click("#view_both")
         idle()
         assert len(page.evaluate("refsOf(cur)")) == 2
@@ -211,4 +277,4 @@ def test_controls():
 
 if __name__ == "__main__":
     test_controls()
-    print("Passed: demo, padded grids, egg selection, combined controls and v7 export, symmetry, material boundaries and display variants.")
+    print("Passed: demo, padded grids, egg selection, combined controls and v8 export, symmetry, material boundaries and display variants.")
