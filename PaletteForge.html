@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:">
-<title>Palette Forge 0.9</title>
+<title>Palette Forge 0.10</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101317;color:#edf1f5;font:14px/1.55 "Yu Gothic UI",Meiryo,sans-serif;--mint:#7ae1bf;--line:#30373f;--muted:#9caab7}main{max-width:1760px;margin:auto;padding:17px 2.2vw}header,.row,.bar,.tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{margin-bottom:18px}strong{font:700 22px Arial;letter-spacing:-.7px}strong span,b,.accent{color:var(--mint)}small,.sub{font-size:12px;color:var(--muted);overflow-wrap:anywhere}button,input,select,.btn{font:inherit;color:inherit;background:#232931;border:1px solid #39434e;border-radius:7px;padding:8px 11px;min-width:0}button,select,.btn,input[type=checkbox]{cursor:pointer}button:hover,.btn:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}.primary{background:var(--mint);color:#092b23;font-weight:bold;border:1px solid var(--mint)}.sources{display:grid;grid-template-columns:1fr 1fr;gap:14px}.source{padding:12px 16px;background:#191e24;display:flex;align-items:center;gap:12px;border:1px dashed #485561;border-radius:10px;cursor:pointer;min-width:0}.source:hover,.drag{border-color:var(--mint);background:#1d2d2d}.source div{overflow:hidden;flex:1}.source small{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.tag{background:#253c39;color:var(--mint);border-radius:7px;font:bold 17px Arial;padding:10px 13px}.layout{display:grid;grid-template-columns:clamp(225px,20vw,315px) minmax(0,1fr) 284px;gap:14px}section{background:#191e24;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}h2{font-size:15px;margin:0 0 12px}h3{font-size:13px;margin:15px 0 7px;color:#c9d3db}#info{padding:12px 2px;color:var(--mint);font-size:13px;overflow-wrap:anywhere}.wide{width:100%}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.split>*{min-width:0}.file{display:flex;align-items:center;gap:5px;margin:2px 0;padding:6px;border-radius:6px;cursor:pointer}.file:hover{background:#222831}.file div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px/1.5 Consolas,monospace;flex:1}.file small{display:block;font:11px/1.4 Arial}.on{background:#203632!important;color:var(--mint);border-color:#458f7d}input{accent-color:var(--mint)}#list{height:clamp(305px,54vh,780px);overflow:auto;margin:10px -8px 0;scrollbar-width:thin;scrollbar-color:#434c55 transparent}.tabs button{flex:1;padding:6px;white-space:nowrap;font-size:13px}.stage{height:clamp(245px,28vw,495px);background-color:#252b32;background-image:conic-gradient(#2c333b 25%,transparent 0 50%,#2c333b 0 75%,transparent 0);background-size:22px 22px;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:auto;position:relative}.stage canvas{image-rendering:pixelated;touch-action:none;cursor:crosshair;flex:none}#title{font:600 18px Consolas,monospace;overflow-wrap:anywhere}.note{background:#11161b;border-radius:7px;padding:10px;font-size:12px;color:#aabac5;margin-top:12px}.sep{border-top:1px solid var(--line);margin:15px 0}.swatches{display:flex;flex-wrap:wrap;gap:4px;max-height:118px;overflow:auto;padding:3px}.swatches button{width:24px;height:24px;padding:0;border-radius:4px;border-color:#ffffff32}.swatches button:hover,.swatches .pick{outline:2px solid white}.compact{font-size:12px;padding:6px 9px}.logo{image-rendering:pixelated}#ref{image-rendering:pixelated;max-width:90px;max-height:90px;width:80px;object-fit:contain}.hide{display:none!important}summary{cursor:pointer}footer{padding:14px 0;color:var(--muted);font-size:12px}body.busy main{pointer-events:none;opacity:.7}body.busy #info{color:white}#hint{min-height:39px}#tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}#tools button{font-size:13px;padding:7px 2px}#tools button:last-child{grid-column:span 2}#popup{width:min(580px,95vw);color:inherit;background:#1b2026;border:1px solid #46525c;border-radius:12px}dialog::backdrop{background:#000a}#matches{height:48vh;overflow:auto}#matches button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;margin-top:4px;font-size:12px}
 @media(max-width:1080px){.layout{grid-template-columns:220px minmax(0,1fr)}#panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}}@media(max-width:720px){.layout,.sources,#panel{display:block}section,.source{margin-bottom:10px}#list{height:140px}.stage{height:180px}.source{padding:8px}.source .btn{font-size:12px}}
@@ -189,9 +189,29 @@ footer{padding-top:12px;max-width:960px}
 #penPane .undoRow{display:flex;gap:5px;flex-wrap:wrap}
 .undoRow button{flex:auto}
 @media(max-width:630px){#audit{padding:12px}.auditFilters{grid-template-columns:1fr 1fr}#auditSearch{grid-column:1/-1}#auditGrid{grid-template-columns:1fr 1fr;gap:6px}.auditCard{padding:6px}.auditCard canvas{height:56px}.auditCard button{gap:2px}.auditCard small{font-size:10px}}
+
+#searchGroups{display:flex;gap:4px;margin:8px 0}
+#searchGroups button{padding:5px 2px;flex:1;min-width:0;font-size:12px;line-height:1.3}
+#searchGroups button b{display:block;color:var(--mint);font-size:13px;font-weight:600}
+#searchGroups button[aria-pressed=true]{background:#223e39;border-color:#6bb7a4;color:#a5f4db}
+.resultHeading{font-size:12px;color:#a4b8c2;background:#151b21;border-bottom:1px solid var(--line);padding:6px 9px;position:sticky;top:0;z-index:1}
+button.searchHit{width:100%;background:transparent;text-align:left;border-color:transparent;padding:5px}
+button.searchHit:hover{background:#222d34;border-color:#41525a}
+button.searchHit.on{background:#213733;color:var(--mint)}
+button.searchHit[data-source=sample] small{color:#d9bb91}
+.searchHit small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#sampleDialog{color:inherit;background:#191f25;border:1px solid #43535b;border-radius:14px;padding:18px;width:min(460px,95vw);max-height:94vh}
+#sampleTitle,#samplePath,#sampleTarget{overflow-wrap:anywhere;white-space:pre-line}
+#sampleTitle{font-size:17px;margin:0;flex:1;min-width:0}
+#sampleImage{display:block;width:100%;height:min(38vh,350px);object-fit:contain;image-rendering:pixelated;background:repeating-conic-gradient(#20282f 0 25%,#252e36 0 50%) 0/18px 18px;margin:12px auto 7px;border-radius:8px}
+#sampleImage.orbit{cursor:grab;touch-action:none}
+#sampleImage.orbit:active{cursor:grabbing}
+#sampleTarget{color:var(--mint);font-size:13px;margin:16px 0 8px}
+#sampleDialog .row{justify-content:flex-end;margin-top:10px}
+#moreMatches{width:100%;margin-top:6px}
 </style>
 <main class="start" id="app">
-<header><div class="row"><svg width="34" height="34" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#83eac7" d="M0 0h8v3H3v2H0z"/><path fill="#3da189" d="M0 5h3v3H0z"/><path fill="#ffbe78" d="M4 4h3v2H4z"/></svg><strong>Palette <span>Forge</span></strong><small class="version">v0.9</small></div>
+<header><div class="row"><svg width="34" height="34" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#83eac7" d="M0 0h8v3H3v2H0z"/><path fill="#3da189" d="M0 5h3v3H0z"/><path fill="#ffbe78" d="M4 4h3v2H4z"/></svg><strong>Palette <span>Forge</span></strong><small class="version">v0.10</small></div>
 <div class="row"><select id="lang" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="zh-Hans">简体中文</option></select><details class="settings editorOnly"><summary>設定ファイル</summary><div><button id="save">設定を保存</button><label class="btn">設定を開く<input type="file" id="load" accept=".json" hidden></label></div></details>
 <button class="editorOnly" id="png">PNG 保存</button><button class="editorOnly" id="auditOpen">変更を確認</button><button class="primary editorOnly" id="export">ZIP 書き出し ↓</button></div></header>
 <div id="intro">
@@ -205,7 +225,8 @@ footer{padding-top:12px;max-width:960px}
 <div id="startFoot"><button id="toneStart" hidden>見本なしで色調整</button><button id="tryDemo">サンプルで試す</button><p>ブラウザ内で処理します。ファイルは送信されません。</p></div>
 <div id="groupUndo" hidden><span id="groupMessage"></span><button id="undoBatch" class="compact">一括設定を取り消す ↶</button></div><div class="layout"><section><div class="bar"><h2>テクスチャ</h2><small id="count"></small></div>
 <div id="bedInfo" hidden><select id="bedScope" class="wide" style="margin-bottom:6px" aria-label="サブパック"></select><small id="bedNote" style="display:block;margin-bottom:8px"></small></div>
-<input type="search" id="search" class="wide" placeholder="名前・フォルダで検索">
+<input type="search" id="search" class="wide" placeholder="モデル・画像・見本を検索" aria-label="モデル・画像・見本を検索">
+<div id="searchGroups" hidden><button id="modelsGroup" title="クリックで絞り込み、もう一度押すと全件表示">3D<b></b></button><button id="originalsGroup" title="クリックで絞り込み、もう一度押すと全件表示">元画像<b></b></button><button id="samplesGroup" title="クリックで絞り込み、もう一度押すと全件表示">色の見本<b></b></button></div>
 <select class="wide" id="filter" style="margin:8px 0"><option value="">すべて</option><option value="region">モデルの範囲指定あり</option><option value="yes">選択済み</option><option value="no">未対応</option><option value="edit">個別設定あり</option><option value="auto">対応あり</option><option value="approx">推定のみ</option></select>
 <button id="openBatch">まとめて変更</button><div class="bar"><small id="shown"></small><div><button class="compact" id="all">表示分を選択</button> <button class="compact" id="none">解除</button></div></div><div id="list"></div>
 <small>チェックした画像だけ色を変更します。</small></section>
@@ -273,12 +294,17 @@ footer{padding-top:12px;max-width:960px}
 <p>③ 左ドラッグで塗り、右ドラッグで回転します。Ctrl + Z で一筆戻します。編集範囲の色分けは書き出しに含まれません。</p>
 <p>④ PNG は現在の画像を保存し、ZIP / MCPACK はパック全体を保存します。作業を再開するには、設定ファイルと同じ元画像・見本を読み込んでください。</p>
 <p>3D は簡易表示です。ゲーム内の着色や特殊効果は含みません。同じ画素を使う面は一緒に変わります。</p></details></footer>
+<dialog id="sampleDialog" aria-labelledby="sampleTitle">
+<div class="bar"><h2 id="sampleTitle"></h2><button id="sampleClose" class="compact" aria-label="閉じる">✕</button></div>
+<small id="samplePath"></small><canvas id="sampleImage"></canvas><small id="samplePixels"></small>
+<div id="sampleTarget"></div><small id="sampleNote">見本には表示中のモデルが使う画像全体の色を使います。</small>
+<div class="row"><button id="sampleAdd">見本に追加…</button><button id="sampleUse" class="primary">この見本に変更…</button></div></dialog>
 <dialog id="popup" aria-labelledby="pickTitle">
 <div class="bar"><h2 id="pickTitle">参照パレットを作る</h2><button id="close" class="compact" aria-label="閉じる">✕</button></div>
 <div class="pickGrid">
 <div><input class="wide" id="find" type="search" placeholder="アイテム名・パスで検索　例　diamond" aria-label="参照元を検索">
 <div class="bar pickRow"><small id="found"></small><label><input type="checkbox" id="itemOnly"> item のみ</label></div>
-<div class="row"><button class="compact" id="addVisible">表示中を追加</button><label><input type="checkbox" id="raw">元の見本を使う</label></div><div id="toolSources" class="row" hidden><button class="compact" id="addMaterial">同じ素材の道具を追加</button><button class="compact" id="addTools">全素材の道具を追加</button></div><div id="matches"></div></div>
+<div class="row"><button class="compact" id="addVisible">表示中を追加</button><label><input type="checkbox" id="raw">元の見本を使う</label></div><div id="toolSources" class="row" hidden><button class="compact" id="addMaterial">同じ素材の道具を追加</button><button class="compact" id="addTools">全素材の道具を追加</button></div><div id="matches"></div><button id="moreMatches" class="compact" hidden>次の候補を表示</button></div>
 <div class="combine"><div class="bar"><b id="selCount"></b><button class="compact" id="emptySel">全解除</button></div>
 <div id="chosen"></div>
 <div class="bar pickRow"><b>統合プレビュー</b><small id="totalColors"></small></div>
@@ -336,6 +362,17 @@ footer{padding-top:12px;max-width:960px}
 <script>
 'use strict';
 const zh={
+ "モデル・画像・見本を検索": "搜索模型、图片和参考图",
+ "クリックで絞り込み、もう一度押すと全件表示": "点击筛选，再次点击显示全部",
+ "元画像": "原图",
+ "3Dモデル": "3D 模型",
+ "次の候補を表示": "显示更多结果",
+ "このモデルは 2D で表示します。": "此模型以 2D 显示。",
+ "ドラッグで回転": "拖动旋转",
+ "配色する画像": "要配色的图片",
+ "見本には表示中のモデルが使う画像全体の色を使います。": "参考色取自上方路径所示的整张纹理。",
+ "見本に追加…": "添加到参考图…",
+ "この見本に変更…": "更换参考图…",
  "モデル名で検索・Enter で先頭を表示": "搜索模型，回车显示首个结果",
  "モデル名で検索": "搜索模型名称",
  "変更を確認": "检查更改",
@@ -714,6 +751,17 @@ const zh={
  "無効な設定": "无效的设置"
 };
 const strings={
+ "モデル・画像・見本を検索": "Search models, images and palettes",
+ "クリックで絞り込み、もう一度押すと全件表示": "Click to filter. Click again to show all.",
+ "元画像": "Originals",
+ "3Dモデル": "3D models",
+ "次の候補を表示": "Show more results",
+ "このモデルは 2D で表示します。": "This model is shown in 2D.",
+ "ドラッグで回転": "Drag to rotate",
+ "配色する画像": "Editing",
+ "見本には表示中のモデルが使う画像全体の色を使います。": "The palette uses the entire texture shown in the path above.",
+ "見本に追加…": "Add to palette…",
+ "この見本に変更…": "Replace palette…",
  "モデル名で検索・Enter で先頭を表示": "Search models · Enter to show the first match",
  "モデル名で検索": "Search models",
  "変更を確認": "Review changes",
@@ -1228,7 +1276,7 @@ async function preparePack(pack,reference=false){
   if(!match)continue;
   const [,scope='',local]=match;
   if(/^(?:textures\/(?:.*\.texture_set|terrain_texture|item_texture|flipbook_textures)|(?:attachables|entity|models\/entity)\/.+)\.json$/i.test(local)){
-   if(!reference||!local.startsWith('models/'))metas.push({scope,local,f});
+   metas.push({scope,local,f});
    continue
   }
   const path=local.match(/^textures\/(.+)\.(png|tga)$/i)?.[1];
@@ -2517,7 +2565,7 @@ function resetInput(){
 }
 function batchRows(){
  const q=$('query').value.trim().toLowerCase(),type=$('matchType').value,scope=$('which').value;
- let match=rows.filter(r=>type==='single'?r===cur:inScope(r)&&(type==='file'?base(r.n).toLowerCase():searchName(A,r.n)).includes(q));
+ let match=rows.filter(r=>type==='single'?r===cur:inScope(r)&&(type==='file'?base(r.n).toLowerCase():searchText(A,r.n)).includes(q));
  let chosen=match.filter(r=>(canExport(r)||$('bm').value==='adjust')&&(scope==='any'||(scope==='checked'?r.on:scope==='unchecked'?!r.on:scope==='edited'?edited(r):scope==='approx'?estimated(r):false)));
  return {chosen,skip:match.filter(r=>!canExport(r)&&$('bm').value!=='adjust').length}
 }
@@ -2648,7 +2696,7 @@ $('undoBatch').onclick=()=>{
  if(!batchStack.length)msg(undo.length+tr(' 枚への一括設定を取り消しました。'))
 };
 
-function shown(){let f=$('filter').value,q=$('search').value.toLowerCase();return rows.filter(r=>inScope(r)&&searchName(A,r.n).includes(q)&&(!f||(f==='region'?!!r.region:f==='yes'?r.on:f==='no'?!r.ref:f==='auto'?!!r.ref:f==='approx'?estimated(r):edited(r))))}
+function shown(){let f=$('filter').value,q=$('search').value.trim().toLowerCase();return rows.filter(r=>inScope(r)&&(!q||searchText(A,r.n).includes(q))&&(!f||(f==='region'?!!r.region:f==='yes'?r.on:f==='no'?!r.ref:f==='auto'?!!r.ref:f==='approx'?estimated(r):edited(r))))}
 function edited(r){return r.region||r.skip?.length||r.raw||Object.keys(r.tune||{}).length||r.grad||r.mode||r.match!==r.ref||!isInitial(r)||Object.keys(r.pix).length}
 const rowViews=new WeakMap();
 let listed=[];
@@ -2659,7 +2707,7 @@ function fileView(r){
   const note=document.createElement('small'),mini=document.createElement('canvas');
   box.type='checkbox';
   box.onclick=e=>{e.stopPropagation();r.on=box.checked;list();if(three)update()};
-  el.onclick=()=>run(()=>select(r));
+  el.onclick=()=>run(()=>select(r,true,!!$('search').value.trim()));
   label.textContent=bedLabel(A,r.n);label.append(note);
   mini.width=mini.height=1;mini.dataset.n=r.n;
   el.append(box,mini,label);
@@ -2674,20 +2722,173 @@ function fileView(r){
  if(box.checked!==r.on)box.checked=r.on;
  if(box.disabled!==disabled)box.disabled=disabled;
  const scope=A.bedrock?.entries.get(r.n)?.scope;
- let text=(scope?scope+' · ':'')+v.folder+(edited(r)?tr('　● 編集'):'')+(disabled?tr('　未対応'):'')+(approx?' · '+tr('推定'):'');
+ let text=($('search').value.trim()?'2D · ':'')+(scope?scope+' · ':'')+v.folder+(edited(r)?tr('　● 編集'):'')+(disabled?tr('　未対応'):'')+(approx?' · '+tr('推定'):'');
  if(text!==v.text){
   note.textContent=v.text=text;
   note.style.color=approx?'#e6bc82':''
  }
  return v
 }
+let searchGroup='',resultKey='',searchCache=null,searchTimer;
+const searchButtons=['models','originals','samples'];
+function searchCatalog(q,items){
+ if(searchCache?.q===q&&searchCache.rows===rows&&searchCache.b===B&&searchCache.items.length===items.length&&items.every((r,i)=>r===searchCache.items[i]))return searchCache;
+ const byName=new Map(items.map(r=>[r.n,r])),models=[],samples=[];
+ for(const pack of [A,B]){
+  for(const hit of pack?.catalog||[]){
+   if(!hit.search.includes(q))continue;
+   const ref=pack===B;
+   const n=hit.paths.find(n=>(ref||byName.has(n))&&n.toLowerCase().includes(q))||hit.paths.find(n=>ref||byName.has(n));
+   if(n)models.push({hit,n,ref,row:ref?null:byName.get(n),rank:queryRank(hit.label,q)})
+  }
+ }
+ for(const n of B?.names||[])if(searchText(B,n).includes(q))samples.push({n,ref:true,rank:queryRank(n,q)});
+ const order=(a,b)=>a.rank-b.rank||Number(a.ref)-Number(b.ref)||(a.hit?.label||stem(a.n)).localeCompare(b.hit?.label||stem(b.n));
+ models.sort(order);samples.sort(order);
+ return searchCache={q,rows,b:B,items,models,samples}
+}
+function resultButton(result){
+ const {hit,n,ref,row}=result,pack=ref?B:A;
+ const el=document.createElement('button'),mini=document.createElement('canvas'),label=document.createElement('div'),note=document.createElement('small');
+ el.type='button';el.className='file searchHit';el.dataset.source=ref?'sample':'original';
+ el.dataset.n=n;mini.width=mini.height=1;
+ const source=pack.origins?.get(n)||pack.name,entry=pack.bedrock?.entries.get(n),scope=entry&&(entry.scope||tr('共通画像'));
+ if(hit)el.dataset.model=hit.key;
+ label.textContent=hit?hit.label:bedLabel(pack,n);
+ const kind=ref?tr('色の見本'):tr('元画像');
+ note.textContent=[hit?'3D':null,kind,scope,ref?source:base(n)].filter(Boolean).join(' · ');
+ el.title=[source,hit?.key,n].filter(Boolean).join('\n');
+ label.append(note);el.append(mini,label);mini.result=result;previews.observe(mini);
+ el.onclick=()=>{
+  if(ref){run(()=>inspectSample(result));return}
+  selectedModels.set(row.n,hit.key);want3D=true;
+  run(async()=>{await select(row,false);if(!three)msg(tr('このモデルは 2D で表示します。'))})
+ };
+ return el
+}
+function groupHeading(title,count){
+ const head=document.createElement('div');
+ head.className='resultHeading';head.textContent=title+' · '+count;return head
+}
+function queryList(q,items,container){
+ const {models,samples}=searchCatalog(q,items);
+ const sections={models,originals:items,samples};
+ const key=JSON.stringify([q,searchGroup,locale,$('filter').value,$('bedScope').value]);
+ const rebuild=resultKey!==key||listed.length!==items.length||items.some((r,i)=>r!==listed[i]);
+ $('searchGroups').hidden=false;
+ const showOriginals=!searchGroup||searchGroup==='originals';
+ $('all').parentElement.hidden=$('openBatch').hidden=!showOriginals;
+ $('filter').hidden=searchGroup==='samples';
+ $('shown').textContent=showOriginals?tr('元画像')+' · '+items.length:amount(sections[searchGroup].length,' 件');
+ for(const group of searchButtons){
+  const button=$(group+'Group');
+  button.setAttribute('aria-pressed',String(searchGroup===group));
+  button.querySelector('b').textContent=sections[group].length
+ }
+ if(rebuild){
+  previews.disconnect();
+  const frag=document.createDocumentFragment();
+  const headings={models:tr('3Dモデル'),originals:tr('元画像'),samples:tr('色の見本')};
+  for(const group of searchButtons){
+   if(searchGroup&&searchGroup!==group)continue;
+   const entries=sections[group];
+   if(!entries.length)continue;
+   frag.append(groupHeading(headings[group],entries.length));
+   for(const entry of entries){
+    if(group!=='originals'){frag.append(resultButton(entry));continue}
+    const {el,mini}=fileView(entry);frag.append(el);
+    if(!mini.dataset.loaded)previews.observe(mini)
+   }
+  }
+  if(!frag.childNodes.length)frag.append(groupHeading(tr('条件に合う画像がありません。'),0));
+  container.replaceChildren(frag);resultKey=key;listed=items
+ }else if(showOriginals)for(const r of items)fileView(r);
+ for(const el of container.querySelectorAll('[data-model][data-source="original"]'))
+  el.classList.toggle('on',!!three&&el.dataset.n===cur?.n&&el.dataset.model===$('variant').value)
+}
+function resetResults(){
+ clearTimeout(searchTimer);
+ searchGroup='';searchCache=null;resultKey='';listed=[];
+ $('list').replaceChildren();previews.disconnect()
+}
+for(const group of searchButtons)$(group+'Group').onclick=()=>{
+ searchGroup=searchGroup===group?'':group;
+ list();$('list').scrollTop=0
+};
+function searchAgain(){
+ clearTimeout(searchTimer);
+ searchGroup='';searchCache=null;list();$('list').scrollTop=0
+}
+async function searchPreview({n,hit,ref}){
+ const image=await readImg(ref?B:A,n);
+ if(!hit)return {image};
+ const owner=hit.pack;
+ const modelFaces=owner.bedrock?bedFaces(owner.bedrock.models.get(hit.key),image):
+  await javaFaces(owner,hit.primary||n,hit.key,image,false);
+ return {image,modelFaces,flip:!!owner.bedrock||hit.key.endsWith('/sulfur_cube_bucket_3d.json')}
+}
+// Use separate render buffers for search previews. Opening a reference must not
+// change the editor's active model, paint hit map, camera or selection.
+function drawSearch(canvas,scene,angle=[-.63,.32],size=56){
+ const {modelFaces,image,flip}=scene;
+ if(!modelFaces?.length){
+  if(size>56){blit(canvas,image);return}
+  const small=thumb(image);
+  canvas.width=small.width;canvas.height=small.height;canvas.getContext('2d').drawImage(small,0,0);return
+ }
+ const left=u8(size*size*4),right=u8(left.length),stack=layers(left,right,{},size);
+ projectFaces(modelFaces,angle,flip,size,stack,null,null);
+ blit(canvas,{w:size,h:size,p:left})
+}
+let sampleScene=null,sampleAngle,sampleDrag=null,sampleName;
+function redrawSample(){if(sampleScene)drawSearch($('sampleImage'),sampleScene,sampleAngle,360)}
+async function inspectSample(result){
+ const {n,hit}=result;
+ sampleScene=await searchPreview(result);sampleName=n;
+ sampleAngle=[-.63,.32];sampleDrag=null;
+ const threeD=!!sampleScene.modelFaces?.length;
+ $('sampleTitle').textContent=hit?.label||bedLabel(B,n);
+ $('samplePath').textContent=[B.origins?.get(n)||B.name,hit?.key,n].filter(Boolean).join('\n');
+ $('samplePixels').textContent=sampleScene.image.w+' × '+sampleScene.image.h+(threeD?' · '+tr('ドラッグで回転'):'');
+ $('sampleImage').classList.toggle('orbit',threeD);
+ $('sampleUse').disabled=!cur;
+ $('sampleAdd').disabled=!cur||refsOf(cur).includes(n);
+ $('sampleTarget').textContent=cur?tr('配色する画像')+' · '+base(cur.n):'';
+ $('sampleNote').hidden=!hit;
+ redrawSample();$('sampleDialog').showModal()
+}
+$('sampleImage').onpointerdown=e=>{
+ if(!sampleScene?.modelFaces?.length)return;
+ e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);
+ sampleDrag={x:e.clientX,y:e.clientY,angle:sampleAngle,id:e.pointerId}
+};
+$('sampleImage').onpointermove=e=>{
+ if(!sampleDrag||sampleDrag.id!==e.pointerId)return;
+ sampleAngle=[sampleDrag.angle[0]+(e.clientX-sampleDrag.x)*.012,sampleDrag.angle[1]+(e.clientY-sampleDrag.y)*.012];redrawSample()
+};
+$('sampleImage').onlostpointercapture=()=>{sampleDrag=null};
+$('sampleClose').onclick=()=>$('sampleDialog').close();
+$('sampleDialog').onclose=()=>{sampleScene=sampleDrag=null;$('sampleImage').width=1};
+for(const id of ['sampleAdd','sampleUse'])$(id).onclick=()=>{
+ const names=id==='sampleAdd'?[...new Set([...refsOf(cur),sampleName])]:[sampleName];
+ $('sampleDialog').close();
+ openChooser(names,$('search').value.trim())
+};
+
 function list(scroll=false){
- const items=shown(),container=$('list');
+ const items=shown(),container=$('list'),q=$('search').value.trim().toLowerCase();
+ const count=rows.filter(r=>r.on).length+' / '+rows.length+tr(' 選択');
+ if($('count').textContent!==count)$('count').textContent=count;
+ if(q){
+  items.sort((a,b)=>queryRank(a.n,q)-queryRank(b.n,q));
+  queryList(q,items,container);return
+ }
+ if(resultKey)resetResults();
+ $('searchGroups').hidden=true;
+ $('all').parentElement.hidden=$('openBatch').hidden=$('filter').hidden=false;
  const rebuild=items.length!==listed.length||items.some((r,i)=>r!==listed[i]);
  const frag=rebuild?document.createDocumentFragment():null;
  if(rebuild)previews.disconnect();
- const count=rows.filter(r=>r.on).length+' / '+rows.length+tr(' 選択');
- if($('count').textContent!==count)$('count').textContent=count;
  const summary=amount(items.length,' 件');
  if($('shown').textContent!==summary)$('shown').textContent=summary;
  let selected;
@@ -2702,7 +2903,7 @@ function list(scroll=false){
  if(rebuild){container.replaceChildren(frag);listed=items}
  if(selected&&scroll)container.scrollTop=selected.offsetTop-container.offsetTop-50
 }
-async function select(r,reset=true){
+async function select(r,reset=true,openImage=false){
  status();
  if(three)preferredScope=$('scope').value;
  previewCache=null;lastOverlay=null;
@@ -2725,9 +2926,10 @@ async function select(r,reset=true){
  if(colors.length)pick(colors[0][0],false);if(act==='paint')setAct('keep')
  }
  $('png').disabled=false;$('scope').querySelectorAll('option').forEach(o=>o.disabled=['face','cube'].includes(o.value)&&!faces.length);
- three=want3D&&!!faces.length;
+ three=!openImage&&want3D&&!!faces.length;
  if(three)$('scope').value=preferredScope;
- else if(['face','cube'].includes($('scope').value))$('scope').value='pixel';update()
+ else if(['face','cube'].includes($('scope').value))$('scope').value='pixel';update();
+ if(resultKey)list()
 }
 const swatchButtons=new Map();
 function pick(c,toggle=true){
@@ -2856,22 +3058,124 @@ function yieldForUI(){
   last=performance.now();return sleep()
  }
 }
-async function indexModels(){
- if(A.index)return;
- A.index=new Map();
- const pause=yieldForUI();
- for(let [model,entry] of A.files){
-  if(!model.includes('/models/')||!model.endsWith('.json')||entry.size>2000000)continue;
-  try{
-   let pending=pause();if(pending)await pending;
-   let m=JSON.parse(dec.decode(await entry.read()));if(!m.elements?.length)continue;
-   let keys=new Set();
-   for(let e of m.elements)for(let f of Object.values(e.faces||{})){
-    let name=resolveTexture(m,f.texture);if(name)keys.add(texturePath(model,name))
-   }
-   for(let key of keys){if(!A.index.has(key))A.index.set(key,[]);A.index.get(key).push(model)}
-  }catch{}
+// Search uses a reverse index. The editable rows remain one per original file.
+// Do not put reference files or model aliases into the export list.
+function bedKey(e,m,models){
+ return [e.scope,m.scope,''].map(scope=>scope+'/'+m.id).find(k=>models.has(k))
+}
+function resourcePath(path,key,kind){
+ if(typeof key!=='string'||!key||key.startsWith('#'))return '';
+ const prefix=path.slice(0,path.lastIndexOf('assets/'));
+ const [ns,id]=key.includes(':')?key.split(':'):['minecraft',key];
+ return prefix+'assets/'+ns+'/'+kind+'/'+id+'.json'
+}
+async function readModel(pack,path){
+ const file=pack.files.get(path);
+ if(!file||file.size>2000000)return;
+ try{return JSON.parse(dec.decode(await file.read()))}catch{}
+}
+// Resolve inherited elements with the child's texture substitutions.
+async function fullModel(pack,path){
+ const seen=new Set(),textures=Object.create(null);
+ let elements;
+ while(path&&seen.size<16&&!seen.has(path)){
+  seen.add(path);
+  const model=await readModel(pack,path);if(!model)break;
+  if(!elements&&Array.isArray(model.elements))elements=model.elements;
+  for(const [k,v] of Object.entries(model.textures||{})){
+   if(typeof v==='string'&&!Object.hasOwn(textures,k))textures[k]=v
+  }
+  path=resourcePath(path,model.parent,'models')
  }
+ return {elements,textures}
+}
+function modelLinks(node,path,aliases,depth=0){
+ if(!node||typeof node!=='object'||depth>16)return;
+ if(typeof node.model==='string'){
+  const key=resourcePath(path,node.model,'models');
+  if(key){
+   if(!aliases.has(key))aliases.set(key,new Set());
+   aliases.get(key).add(path)
+  }
+ }
+ for(const value of Object.values(node))if(value&&typeof value==='object')modelLinks(value,path,aliases,depth+1)
+}
+async function indexModels(pack){
+ if(!pack||pack.catalog)return;
+ const catalog=pack.catalog=[],aliases=pack.aliases=new Map(),index=pack.index=new Map();
+ const pause=yieldForUI(),names=new Set(pack.names);
+ function alias(n,terms){
+  if(!aliases.has(n))aliases.set(n,new Set());
+  for(const term of terms)aliases.get(n).add(term)
+ }
+ if(pack.sources){
+  for(const {part,keys} of pack.sources){
+   await indexModels(part);
+   for(const [n,terms] of part.aliases)aliases.set(keys.get(n),terms);
+   for(const hit of part.catalog)catalog.push({...hit,primary:hit.paths[0],paths:hit.paths.map(n=>keys.get(n))})
+  }
+  return
+ }
+ if(pack.bedrock){
+  const {entries,models}=pack.bedrock;
+  for(const [n,e] of entries){
+   const seen=new Set();
+   for(const m of e.models){
+    const key=bedKey(e,m,models),identity=key+'\n'+m.label;
+    if(!key||seen.has(identity))continue;
+    seen.add(identity);alias(n,[key,m.label]);
+    catalog.push({pack,key,label:m.label,search:(m.label+' '+key+' '+n).toLowerCase(),paths:[n]})
+   }
+  }
+ }else if(!pack.single&&!pack.empty){
+  const specs=new Map(),items=new Map();
+  for(const path of pack.files.keys()){
+   const match=path.match(/(?:^|\/)assets\/[^/]+\/(models|items)\/.+\.json$/);
+   if(!match)continue;
+   const pending=pause();if(pending)await pending;
+   const m=await readModel(pack,path);if(!m)continue;
+   if(match[1]==='items'){modelLinks(m.model,path,items);continue}
+   const faceKeys=new Set(),textures=Object.create(null);
+   if(Array.isArray(m.elements))for(const cube of m.elements)for(const face of Object.values(cube?.faces||{})){
+    if(typeof face?.texture==='string')faceKeys.add(face.texture)
+   }
+   for(const [k,v] of Object.entries(m.textures||{}))if(typeof v==='string')textures[k]=v;
+   specs.set(path,{textures,parent:resourcePath(path,m.parent,'models'),faces:Array.isArray(m.elements)?faceKeys:null});
+   if(Array.isArray(m.overrides))modelLinks(m.overrides,path,items)
+  }
+  for(const [path,spec] of specs){
+   const pending=pause();if(pending)await pending;
+   const textures=Object.create(null),chain=new Set();
+   let faces,part=spec;
+   while(part&&chain.size<16&&!chain.has(part)){
+    chain.add(part);
+    faces??=part.faces;
+    for(const [k,v] of Object.entries(part.textures))if(!Object.hasOwn(textures,k))textures[k]=v;
+    part=specs.get(part.parent)
+   }
+   const keys=faces||Object.keys(textures).filter(k=>/^layer\d+$/.test(k)).map(k=>'#'+k);
+   const terms=[path,...(items.get(path)||[])],targets=new Set();
+   for(const k of keys){
+    const key=resolveTexture({textures},k);if(!key)continue;
+    const n=texturePath(path,key);if(!names.has(n))continue;
+    alias(n,terms);targets.add(n)
+   }
+   if(!faces?.size||!targets.size)continue;
+   for(const n of targets){
+    if(!index.has(n))index.set(n,[]);
+    index.get(n).push(path)
+   }
+   catalog.push({pack,key:path,label:base(path).slice(0,-5),search:[...terms,...targets].join(' ').toLowerCase(),paths:[...targets]})
+  }
+ }
+ for(const [n,terms] of aliases)aliases.set(n,Array.from(terms).join(' ').toLowerCase())
+}
+function searchText(pack,n){
+ return searchName(pack,n)+' '+(pack.aliases?.get(n)||'')
+}
+function queryRank(n,q){
+ const name=stem(n).toLowerCase();
+ return name===q?0:name.includes(q)?1:n.toLowerCase().includes(q)?2:3
 }
 // The pack owns its cache. Shared pixel arrays are read-only, including
 // when a material recipe uses one reference in multiple different tints.
@@ -2939,12 +3243,14 @@ function bedGeometry(n,menu){
  if(!e?.models.length)return [];
  const options=new Map();
  for(const m of e.models){
-  const key=[e.scope,m.scope,''].map(scope=>scope+'/'+m.id).find(k=>models.has(k));
+  const key=bedKey(e,m,models);
   if(!key||options.has(key))continue;
   options.set(key,models.get(key));menu.add(new Option(m.label,key))
  }
  if(options.has(selectedModels.get(n)))menu.value=selectedModels.get(n);
- const model=options.get(menu.value);
+ return bedFaces(options.get(menu.value),src)
+}
+function bedFaces(model,src){
  if(!model)return [];
  try{
   const bones=new Map(model.bones.map(b=>[b.name,b])),out=[],tex={image:src,active:true};
@@ -3016,7 +3322,7 @@ async function geometry(n){
  let menu=$('variant');menu.replaceChildren();menu.hidden=true;
  if(A.bedrock)return bedGeometry(n,menu);
  if(A.single||!n.includes('/textures/'))return [];
- await indexModels();
+ await indexModels(A);
  let paths=(A.index.get(n)||[]).slice().sort((a,b)=>{
   let rank=x=>base(x)===stem(n)+'.json'?0:base(x)===stem(n)+'_3d.json'?1:2;
   return rank(a)-rank(b)||a.length-b.length
@@ -3024,9 +3330,15 @@ async function geometry(n){
  if(!paths.length)return [];
  for(let path of paths)menu.add(new Option(base(path).slice(0,-5),path));
  if(paths.includes(selectedModels.get(n)))menu.value=selectedModels.get(n);
- let path=menu.value;
+ return javaFaces(A,n,menu.value,src,true)
+}
+function defaultUV({from:[x,y,z],to:[X,Y,Z]},dir){
+ return {down:[x,16-Z,X,16-z],up:[x,z,X,Z],north:[16-X,16-Y,16-x,16-y],
+  south:[x,16-Y,X,16-y],west:[z,16-Y,Z,16-y],east:[16-Z,16-Y,16-z,16-y]}[dir]
+}
+async function javaFaces(owner,n,path,image,editor){
  try{
- let m=JSON.parse(dec.decode(await A.files.get(path).read())),out=[],textures=new Map([[n,{image:src,active:true}]]);
+ let m=await fullModel(owner,path),out=[],textures=new Map([[n,{image,active:true}]]);
  if(!m.elements||m.elements.length>1500)return [];
  for(let [cube,e] of m.elements.entries()){
  let pts=Array.from({length:8},(_,k)=>{
@@ -3042,20 +3354,20 @@ async function geometry(n){
  return p
  });
  for(let [dir,f] of Object.entries(e.faces||{})){
- let name=resolveTexture(m,f.texture);
- if(!name||!f.uv||!Object.hasOwn(corners,dir))continue;
+ let name=resolveTexture(m,f?.texture);
+ if(!name||!Object.hasOwn(corners,dir))continue;
  let target=texturePath(path,name);
  if(!textures.has(target)){
-  let pack=A.files.has(target)?A:B?.files.has(target)?B:null,tex=null;
+  let pack=owner.files.has(target)?owner:owner===A&&B?.files.has(target)?B:null,tex=null;
   if(pack)try{
-   let image=await readImg(pack,target),r=pack===A?rows.find(row=>row.n===target):null;
-   tex={image,r,target,colors:[]};extras.push(tex);
+   let image=await readImg(pack,target),r=editor&&pack===A?rows.find(row=>row.n===target):null;
+   tex={image,r,target,colors:[]};if(editor)extras.push(tex);
    if(r?.ref)tex.colors=(await combined(refsOf(r),false,r)).colors
   }catch{}
-  if(!tex)missing++;textures.set(target,tex)
+  if(editor&&!tex)missing++;textures.set(target,tex)
  }
  let tex=textures.get(target);if(!tex)continue;
- let im=tex.image,uv=f.uv.map((v,i)=>v*(i%2?im.fh:im.fw)/16+(i%2?im.y0:im.x0));
+ let im=tex.image,uv=(f.uv||defaultUV(e,dir)).map((v,i)=>v*(i%2?im.fh:im.fw)/16+(i%2?im.y0:im.x0));
  if(!uv.every(Number.isFinite))continue;
  let [a,b,c,d]=uv,coords=[[a,b],[c,b],[c,d],[a,d]],k=(f.rotation||0)/90;
  out.push({cube,tex,uv,pts:corners[dir].map(i=>pts[i]),coords:coords.map((_,i)=>coords[(i-k+4)%4])})
@@ -3078,8 +3390,8 @@ function showParts(){
 const R=420;
 // Store the nearest layers per covered pixel. The pick buffer always points
 // to the frontmost face even if a different texture shows through it.
-function layers(left,right,scratch={}){
- const count=R*R,limit=12;
+function layers(left,right,scratch={},sizePx=R){
+ const count=sizePx*sizePx,limit=12;
  const {size,zbuf,front,back,opacity}=scratch.buffers??={
   size:u8(count),zbuf:[],front:[],back:[],opacity:[]
  };
@@ -3157,9 +3469,14 @@ function render(show,rotationOnly=false){
  }
  // The sulfur cube's eyes are on its north face. Keep that orientation
  // when moving between the creature and the shared bucket material.
- let yaw=rot[0]+(A.bedrock||$('variant').value.endsWith('/sulfur_cube_bucket_3d.json')?Math.PI:0);
+ projectFaces(faces,rot,A.bedrock||$('variant').value.endsWith('/sulfur_cube_bucket_3d.json'),R,stack,show,hits);
+ $('before').original=null;
+ blit($('before'),{w:R,h:R,p:left});blit($('after'),{w:R,h:R,p:right})
+}
+function projectFaces(faces,rot,flip,R,stack,show,hits){
+ let yaw=rot[0]+(flip?Math.PI:0);
  for(let [fi,f] of faces.entries()){
- let im=f.tex.image,preview=f.tex.active?show:f.tex.result;
+ let im=f.tex.image,preview=show?(f.tex.active?show:f.tex.result):im;
  let pts=f.pts.map(p=>{let [x,y,z]=turn(turn(p,1,yaw),0,rot[1]);return [R*(.5+.47*x),R*(.5-.47*y),z]});
  let [a,b,,d]=pts,dx=b[0]-a[0],dy=b[1]-a[1],ex=d[0]-a[0],ey=d[1]-a[1],det=dx*ey-dy*ex;// The projected basis uses screen Y down. Negative area is a back
  // face, including the near side of inside-out outline shells.
@@ -3175,13 +3492,11 @@ function render(show,rotationOnly=false){
  let z=a[2]+s*dz+k*fz,i=y*R+x;
  let l=Math.floor(u[0]+s*du+k*fu),h=Math.floor(u[1]+s*dv+k*fv);
  let j=h*im.w+l;if(l<0||l>=im.w||h<0||h>=im.h||!im.p[j*4+3])continue;
- if(stack.insert(i,z,rgb(im.p,j),rgb(preview.p,j),im.p[4*j+3])){
+ if(stack.insert(i,z,rgb(im.p,j),rgb(preview.p,j),im.p[4*j+3])&&hits){
   hits[i*2]=fi;hits[i*2+1]=f.tex.active?j:-1
  }
  }}}
  stack.finish();
- $('before').original=null;
- blit($('before'),{w:R,h:R,p:left});blit($('after'),{w:R,h:R,p:right})
 }
 // Snapshot the active texture's UV bounds. Changing the camera or preview model
 // must not silently change which texels will be exported.
@@ -3390,7 +3705,15 @@ $('undo').onclick=()=>moveStroke(false);
 $('redo').onclick=()=>moveStroke(true);
 $('reset').onclick=()=>{if(cur&&Object.keys(cur.pix).length){remember({pix:cur.pix,on:cur.on});cur.pix={};list();update()}};
 $('plus').onclick=()=>{zoom=Math.min(zoom*1.5,16);resize()};$('minus').onclick=()=>{zoom=Math.max(zoom/1.5,.5);resize()};$('fit').onclick=()=>{zoom=1;resize()};
-$('search').oninput=$('bedScope').onchange=$('filter').onchange=()=>{list();$('list').scrollTop=0};
+$('bedScope').onchange=$('filter').onchange=searchAgain;
+$('search').oninput=()=>{
+ clearTimeout(searchTimer);
+ // Do not build thousands of results for the first letter of a longer word.
+ const length=$('search').value.trim().length;
+ if(length&&length<3&&rows.length+(B?.names.length||0)>1500)searchTimer=setTimeout(searchAgain,180);
+ else searchAgain()
+};
+$('search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)searchAgain()};
 for(let id of ['all','none'])$(id).onclick=()=>{for(let r of shown())r.on=canExport(r)&&id==='all';list();if(three)update()};
 $('mask').onchange=update;
 // All consumers use the same ordered set of source paths.
@@ -3454,7 +3777,12 @@ const previews=new IntersectionObserver(entries=>{
   previewQueue=previewQueue.then(async()=>{
    if(!target.isConnected||pack!==A)return;
    try{
-    const canvas=thumb(await readImg(pack,name));
+    if(target.result){
+      const scene=await searchPreview(target.result);
+      if(target.isConnected&&pack===A)drawSearch(target,scene);
+      return
+     }
+     const canvas=thumb(await readImg(pack,name));
     if(target.isConnected){
      target.width=canvas.width;target.height=canvas.height;
      target.getContext('2d').drawImage(canvas,0,0);target.dataset.loaded='1'
@@ -3520,27 +3848,29 @@ function nameElement(n){
  let label=document.createElement('span'),path=document.createElement('small');
  label.textContent=bedLabel(B,n);path.textContent=(B.bedrock?.entries.get(n)?.scope?B.bedrock.entries.get(n).scope+' · ':'')+(B.origins?.get(n)?B.origins.get(n)+' · ':'')+(n.includes('/')?n.slice(0,n.lastIndexOf('/')).split('/textures/').pop():'PNG');label.append(path);return label
 }
+let matchSet=[],loadedMatches=0;
 function matches(){
  observer.disconnect();
- const q=$('find').value.trim().toLowerCase(),items=$('itemOnly').checked,first=[],rest=[];
- let count=0;
- for(let n of B.names){
-  if((items&&!itemPath(n))||!searchName(B,n).includes(q))continue;
-  count++;
-  if(first.length===300)continue;
-  if(!q||stem(n).toLowerCase().startsWith(q))first.push(n);
-  else if(rest.length<300)rest.push(n)
- }
- const a=first.concat(rest).slice(0,300);
+ const q=$('find').value.trim().toLowerCase(),items=$('itemOnly').checked;
+ matchSet=B.names.filter(n=>(!items||itemPath(n))&&(!q||searchText(B,n).includes(q)));
+ if(q)matchSet.sort((a,b)=>queryRank(a,q)-queryRank(b,q));
+ loadedMatches=0;
  $('matches').replaceChildren();$('matches').scrollTop=0;
- $('found').textContent=amount(count,' 件')+(count>300?tr(' ・ 先頭 300 件を表示'):'');
- for(let n of a){
+ appendMatches()
+}
+$('moreMatches').onclick=appendMatches;
+function appendMatches(){
+ const next=matchSet.slice(loadedMatches,loadedMatches+300);
+ loadedMatches+=next.length;
+ $('moreMatches').hidden=loadedMatches>=matchSet.length;
+ $('found').textContent=(loadedMatches<matchSet.length?loadedMatches+' / ':'')+amount(matchSet.length,' 件');
+ for(const n of next){
   let line=document.createElement('label'),cb=document.createElement('input'),c=document.createElement('canvas');
   line.title=n;cb.type='checkbox';cb.checked=selection.has(n);cb.dataset.n=c.dataset.n=n;
   cb.onchange=()=>{if(cb.checked)selection.add(n);else selection.delete(n);review()};
   line.append(cb,c,nameElement(n));line.classList.toggle('on',cb.checked);$('matches').append(line);observer.observe(c)
  }
- if(!a.length)$('matches').textContent=tr('条件に合う画像がありません。')
+ if(!matchSet.length)$('matches').textContent=tr('条件に合う画像がありません。')
 }
 async function review(){
  let version=++rev,names=[...selection];
@@ -3618,12 +3948,13 @@ function change(names,raw=false){
  run(()=>select(cur,false))
 }
 $('auto').onclick=()=>change(initialOf(cur));
-$('choose').onclick=()=>{
+$('choose').onclick=()=>openChooser(refsOf(cur),$('search').value.trim());
+function openChooser(initial,query){
  $('addMaterial').hidden=!toolSources(cur,true).length;
  $('toolSources').hidden=!toolSources(cur,false).length;
- $('popup').showModal();$('find').value='';$('itemOnly').checked=false;
+ $('popup').showModal();$('find').value=query;$('itemOnly').checked=false;
  $('itemOnly').parentElement.hidden=!B.names.some(itemPath);
- $('raw').checked=!!cur.raw;$('raw').parentElement.hidden=!autoRefs.get(cur.n)?.recipe;selection=new Set(refsOf(cur));$('reuse').disabled=!priorRefs.length;$('initialRef').disabled=!initialOf(cur).length;
+ $('raw').checked=!!cur.raw;$('raw').parentElement.hidden=!autoRefs.get(cur.n)?.recipe;selection=new Set(initial);$('reuse').disabled=!priorRefs.length;$('initialRef').disabled=!initialOf(cur).length;
  matches();review();$('find').focus()
 };
 $('raw').onchange=review;
@@ -3648,10 +3979,11 @@ async function openFiles(id,files){
  if(!files.every(f=>/\.png$/i.test(f.name))){
   check(files.reduce((s,f)=>s+f.size,0)<300*1024*1024,tr('合計 300 MB 未満の画像を指定してください。'));
   // Keep colliding source paths selectable without hiding the preferred archive.
-  const merged=new Map(),origins=new Map(),ids=[],names=[],bedEntries=new Map();
+  const merged=new Map(),origins=new Map(),ids=[],names=[],bedEntries=new Map(),sources=[];
   for(let [i,f] of files.entries()){
    let pack=await preparePack(archive(new Uint8Array(await f.arrayBuffer()),f.name,true),true);
    ids.push([f.name,pack.id]);
+   const keys=new Map();sources.push({part:pack,keys});
    for(let [n,entry] of pack.files)if(!merged.has(n))merged.set(n,entry);
    for(let n of pack.names){
     let key=n;
@@ -3662,11 +3994,11 @@ async function openFiles(id,files){
      if(pack.files.has(n+'.mcmeta'))merged.set(key+'.mcmeta',pack.files.get(n+'.mcmeta'))
     }
     if(pack.bedrock)bedEntries.set(key,pack.bedrock.entries.get(n));
-    origins.set(key,f.name);names.push(key)
+    keys.set(n,key);origins.set(key,f.name);names.push(key)
    }
   }
   let name=files.map(f=>f.name).join(' + ');
-  return openPack(id,{size:0,name},{files:merged,origins,names,name,bedrock:bedEntries.size?bedIndex(bedEntries):null,id:crc(enc.encode(JSON.stringify(ids)))})
+  return openPack(id,{size:0,name},{files:merged,origins,names,name,sources,bedrock:bedEntries.size?bedIndex(bedEntries):null,id:crc(enc.encode(JSON.stringify(ids)))})
  }
  check(files.reduce((s,f)=>s+f.size,0)<300*1024*1024,tr('合計 300 MB 未満の画像を指定してください。'));
  let map=new Map(),identity=[],codes=new Set();
@@ -3692,6 +4024,7 @@ async function openPack(id,f,provided=null){
  let pack=provided||archive(new Uint8Array(await f.arrayBuffer()),f.name,id==='b');
  if(!demo&&((id==='a'&&A)||(id==='b'&&B))&&(rows.some(edited)||rows.some(r=>r.on!==!!r.ref))&&!confirm(tr('ファイルを変更すると選択と個別設定が初期化されます。続けますか？'))){status();return}
  if(!provided)await preparePack(pack,id==='b');
+ await indexModels(pack);resetResults();
  flushRefs();individual=false;if(demo){A=B=null;demo=false;defaults=factory();$('demoTip').hidden=true;for(let id of ['an','bn'])$(id).textContent=tr(id==='an'?'ZIP・MCPACK・PNG・TGA':'ZIP・MCPACK・JAR・PNG・TGA（複数可）')}
  $('toneStart').hidden=id!=='a'||!!B;
  if(B?.empty||(id==='b'&&pack.empty)){
@@ -3834,7 +4167,7 @@ function auditCard(a){
 function drawAudit(reset=false){
  const q=$('auditSearch').value.trim().toLowerCase(),kind=$('auditKind').value,sort=$('auditSort').value;
  auditMatches=auditRows.filter(a=>{
-  if(q&&!searchName(A,a.r.n).includes(q))return false;
+  if(q&&!searchText(A,a.r.n).includes(q))return false;
   switch(kind){
    case 'error':return a.error;
    case 'removed':return a.off;

@@ -1,4 +1,4 @@
-# Palette Forge v0.9
+# Palette Forge v0.10
 
 日本語 · [English](#english) · [简体中文](#简体中文)
 
@@ -13,6 +13,15 @@ Minecraft Java 版・統合版のリソースパックや PNG・TGA の色を、
 5. 「PNG 保存」で現在の画像を、「ZIP 書き出し」または「MCPACK 書き出し」でパック全体を保存します。パックでは左の一覧でチェックした画像だけを変換します。
 
 「まとめて変更」で名前やフォルダを指定して一括編集できます。作業を再開するには「設定ファイル」から設定を保存し、次回も同じ元ファイルと見本を選んでから設定を開きます。
+
+### モデル・元画像・見本をまとめて探す
+
+左の検索欄に `sword` などと入力します。読み込んだファイルからモデル名、アイテム名、画像名、フォルダを検索します。バニラの画像も探すには、先に「色の見本」でクライアント JAR を選んでください。
+
+- **3D** には、元画像と見本の両方からプレビュー可能な直方体モデルが並びます。複数のモデルが同じ画像を使っていても、モデルごとに開けます。統合版の共通部分とサブパックの別も表示します。
+- **元画像** で画像を選ぶと 2D で開きます。3D の結果から開くと、そのモデルが選択されます。書き出しと一括編集の単位は元画像です。共有画像の一部だけを変えたい場合は、3D で「このモデルの範囲だけ自動配色」を押してください。
+- **色の見本** には読み込んだ見本側の画像が出ます。見本側のモデルや画像を開いても編集内容は変わりません。「見本に追加…」「この見本に変更…」のあとで選択を確定します。見本側のモデルから選ぶ場合は、パス欄の画像全体を参照します。
+- 件数ボタンを押して絞り込み、もう一度押すとすべての種類が表示されます。検索欄を空にすると元の一覧に戻ります。Java 版の平面アイテムは対応する画像として探せます。動的なモデル切り替え、特殊メッシュ、読み込んでいない画像を必要とするモデルには表示できないものがあります。
 
 ### 書き出す前に変更を見比べる
 
@@ -57,7 +66,7 @@ Minecraft Java 版・統合版のリソースパックや PNG・TGA の色を、
 ### 素材とパーツを選ぶ
 
 - 2番のファイル選択で JAR・ZIP・MCPACK・PNG・TGA をまとめて開けます（合計 300 MB 未満）。同じパスは先に読み込んだファイルが優先です。重複した候補もファイル名を確認しながら追加できます。複数 PNG だけを開くと全色をまとめて使います。
-- 「見本を選ぶ（複数可）」で候補をチェックします。検索を変えても選択は残ります。「表示中を追加」は表示した最大 300 件を追加します。見本の合計は重複を除いて 8,192 色までです。
+- 「見本を選ぶ（複数可）」で候補をチェックします。検索を変えても選択は残ります。「次の候補を表示」で300件ずつ読み進められます。「表示中を追加」は読み込んだ候補をまとめて追加します。見本の合計は重複を除いて 8,192 色までです。
 - 生き物入りバケツは生き物・水・容器で別々の見本を使います。3D の下に並ぶパーツ名を押すと、同じモデルの別画像に移れます。チェック印はその画像が ZIP の変換対象であることを示します。
 - 旗は布に染料の色を掛け、支柱の色を別に抽出します。水はバケツの金属色を除外します。草やツタの色はバイオームによって変わるため目安です。補正を外すには見本選択の「元の見本を使う」をチェックします。
 - 洞窟のツタの実、ヒトミソウの開閉や発光、釣り竿の浮きなどの関連色は、見本に該当画像があればまとめて候補に入ります。状態変化や発光そのものは再現しません。
@@ -83,6 +92,11 @@ Minecraft Java 版・統合版のリソースパックや PNG・TGA の色を、
 | 明度と彩度 | 明るさと鮮やかさを一緒に変える |
 
 見本なしでも明度・彩度を選べます。対称にしたい場合は「左右・上下の対称を保つ」をオンにしてください。たとえば横に5ドット並ぶ部分では両端が同じ強さになり、中央に向かって変化します。「変化の向きを反転」で中央と両端の強弱を入れ替えます。2ドットだけの左右対称な並びでは両端が同じ強さになるため差が出ません。
+
+## v0.10
+
+- 左の検索欄から元画像、3Dモデル、見本側の画像を開けるようにしました。画像が共通でもモデルごとに選べます。見本側のプレビューと編集画面は独立しています。
+- Java 版のアイテム定義・モデル名・親モデルから画像を探し、統合版の見本側でもモデルを検索できます。設定形式は v9 のままです。
 
 ## v0.9
 
@@ -139,7 +153,7 @@ Minecraft Java 版・統合版のリソースパックや PNG・TGA の色を、
 - ファイル選択と編集画面を分離。「配色」と「ブラシ」を切り替えて使えます。
 - 右上から日本語・英語・簡体字中国語を選べます。
 
-3D は直方体モデルの簡易プレビューです。ゲームの特殊効果、動的な着色、親モデルの継承、パック固有の条件分岐には対応していません。アニメーションのプレビューは先頭フレームを使います。ゲーム本体と素材は同梱していません。
+3D は直方体モデルの簡易プレビューです。ゲームの特殊効果、動的な着色、パック固有の条件分岐には対応していません。アニメーションのプレビューは先頭フレームを使います。ゲーム本体と素材は同梱していません。
 
 ## English
 
@@ -155,6 +169,8 @@ The texture list previews originals. Use × to remove a reference or exclude a s
 
 Under **Gradient type**, choose palette blending, lightness, saturation or both. The last three work without a reference. Grays stay gray in saturation mode. Mirroring checks silhouettes in each animation frame and disconnected parts, and mirrors intensity while retaining the original details. Two mirrored dots have equal intensity. The status shows how many pixels were affected. Color bleed reduction keeps exact matches and uses material names only as hints.
 
+**Version 0.10** searches both inputs. Type `sword` in the left search box to see 3D models, originals and palette images. Load a client JAR as a palette source to include vanilla images. Click a count to filter, and click it again to show all results. Open a model to see it in 3D or an original to view its pixels. Reference previews do not modify the original. Add or replace a reference and confirm in the picker. Model references use the entire indicated texture. The picker can load more results in groups of 300. Export still operates on original files.
+
 **Version 0.9** adds **Review changes**. Compare checked images before export, sort by largest OKLab color shift (Δ × 100) or changed percentage, and exclude results across all pages. Click an image to apply the selection and edit it. Cancel discards changes to this selection. Stop a scan or export between files.
 
 Use **Limit automatic color to this model** in 3D to restrict automatic edits to one model’s texture area. Search long model lists and press Enter to display the first match. Changing the preview does not move the area. Manual edits still apply. Models that share pixels will change together. Settings v9 save the area and the app reads v1–v8. Undo and redo up to 25 strokes per texture on the 12 most recently painted textures with Ctrl+Z and Ctrl+Y. History is kept only in this session.
@@ -163,7 +179,7 @@ Version 0.8 supports unencrypted Bedrock resource packs on either side. Search b
 
 Version 0.7.1 speeds up pack loading, texture switching, tone adjustments, rotation and ZIP export. Existing v8 settings still work.
 
-The 3D preview supports cuboid models and the first animation frame. In-game effects, tints, parent inheritance and pack-specific conditions are not simulated.
+The 3D preview supports cuboid models and the first animation frame. In-game effects, tints and pack-specific conditions are not simulated.
 
 ## 简体中文
 
@@ -179,6 +195,8 @@ The 3D preview supports cuboid models and the first animation frame. In-game eff
 
 在「渐变类型」中可选参考色插值、明度、饱和度或两者。后三种无需参考图。饱和度渐变不会改变灰色。镜像功能按动画帧和独立部件的轮廓判断对称方向，保留原图细节，只镜像渐变的强度。两个对称像素的强度相同。状态栏显示受影响的像素数。防串色功能保留完全匹配的颜色，材质名称只作为参考。
 
+**0.10 版**可在左侧输入 `sword` 同时搜索两个输入中的 3D 模型、原图和参考图。要包含原版图片，请先将客户端 JAR 作为参考来源加载。点击数量筛选，再次点击显示全部。选择模型打开 3D 视图，选择原图打开 2D 视图。预览参考图不改变编辑内容。添加或更换参考图后请在选择窗口确认。模型参考色取自所示的整张纹理。参考图列表每次可继续加载 300 项。导出仍以原图为单位。
+
 **0.9 版**新增「检查更改」。可以对比已选图片，按最大色差（OKLab 距离 × 100）或更改比例排序，跨页排除搜索结果。点击图片即可应用选择并编辑。取消会放弃本次选择更改。检查和导出可在图片之间停止。
 
 在 3D 界面中选择「仅对当前模型范围自动配色」。模型较多时可搜索名称并按回车显示首个匹配项。切换预览不改变已选范围。范围外的手动编辑仍然生效，使用相同像素的模型也会改变。设置 v9 保存所选范围，仍可打开 v1 至 v8。使用 Ctrl+Z 撤销、Ctrl+Y 重做，当前会话保留最近编辑的 12 张纹理各 25 笔操作。
@@ -187,7 +205,7 @@ The 3D preview supports cuboid models and the first animation frame. In-game eff
 
 0.7.1 版优化了资源包加载、贴图切换、调色、旋转和 ZIP 导出。可继续使用 v8 设置。
 
-3D 预览支持长方体模型和动画首帧，不模拟游戏内特效、染色、父模型继承及资源包特有的条件设置。
+3D 预览支持长方体模型和动画首帧，不模拟游戏内特效、染色及资源包特有的条件设置。
 
 ## 開発を再開する / Development
 
