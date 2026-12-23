@@ -1,4 +1,4 @@
-# Palette Forge v0.8
+# Palette Forge v0.9
 
 日本語 · [English](#english) · [简体中文](#简体中文)
 
@@ -9,10 +9,26 @@ Minecraft Java 版・統合版のリソースパックや PNG・TGA の色を、
 1. [PaletteForge.html](./PaletteForge.html) を開き、GitHub の **Download raw file** で保存します。ダウンロードした HTML を Chrome で開きます。
 2. 「色を変える画像」に ZIP・MCPACK・PNG・TGA のいずれかを、「色の見本」に画像、別のリソースパック、または画像を含む JAR を指定します。ファイルが手元にないときは「サンプルで試す」から始められます。
 3. 「配色」で「全体設定」か「この画像だけ」を選び、使いたい項目をチェックします。初期状態では「見本の色に合わせる」「陰影を残す」「パーツの色移りを抑える」が有効です。
-4. 「ブラシ」で保護したい部分を左ドラッグします。3D の回転は右ドラッグです。Ctrl + Z で一筆戻ります。複数の面が同じ画素を使っている場合、まとめて変わります。
+4. 「ブラシ」で保護したい部分を左ドラッグします。3D の回転は右ドラッグです。Ctrl + Z で一筆戻し、Ctrl + Y または Ctrl + Shift + Z でやり直します。複数の面が同じ画素を使っている場合、まとめて変わります。
 5. 「PNG 保存」で現在の画像を、「ZIP 書き出し」または「MCPACK 書き出し」でパック全体を保存します。パックでは左の一覧でチェックした画像だけを変換します。
 
 「まとめて変更」で名前やフォルダを指定して一括編集できます。作業を再開するには「設定ファイル」から設定を保存し、次回も同じ元ファイルと見本を選んでから設定を開きます。
+
+### 書き出す前に変更を見比べる
+
+パックを開いて「変更を確認」を押すと、チェック済みの全画像を変換し、左に元画像、右に変換結果を表示します。ファイルはまだ保存されません。
+
+- 最大色差（Δ）は変化が最も大きい画素の OKLab 距離を100倍した値です。変更率の分母は完全に透明な部分を除いた画素数です。縮小画像では小さな変更を見つけやすいように変化のあった画素を優先します。
+- 「推定のみ」「エラーのみ」などで絞り込めます。「検索結果を除外」は現在のページ以外も含む全検索結果に作用します。「除外予定」を選ぶと除外した画像を戻せます。エラーがある画像は除外するか、編集画面で修正してください。
+- 「選択を反映」で元の一覧に戻ります。画像を押すと選択を反映してその画像を開きます。「キャンセル」または Esc で、確認画面内の選択変更を破棄します。「反映して書き出す」でパックを保存します。処理中の「中止」は画像ごとの区切りで停止します。
+
+### 共有画像の一部だけを変える
+
+3D でモデルを選んで「このモデルの範囲だけ自動配色」を押します。モデル候補が12件以上なら名前で絞り込み、Enter で先頭の候補を表示できます。見本が未指定なら「見本を選ぶ」から指定してください。
+
+- 表示モデルが今の画像から使う範囲に、配色・色調整・グラデーションを限定します。別モデルを表示しても範囲は固定されます。「表示モデルの範囲に変更」で置き換え、「範囲を解除」で画像全体に戻せます。「モデルの範囲指定あり」で画像を探せます。
+- 画像1枚につき指定できる範囲は1モデル分です。手動の画素指定は範囲外でも優先します。ほかのモデルが同じ画素を使っている場合、その部分は一緒に変わります。
+- 一筆ごとの履歴は直近に描いた12画像について各25操作まで保持します。履歴は設定ファイルに含まれません。見本なしの色調整中も、ブラシで元の色を保護できます。
 
 ### 統合版のパックを使う
 
@@ -53,7 +69,7 @@ Minecraft Java 版・統合版のリソースパックや PNG・TGA の色を、
 - 見本の色に限定するには「見本の色に合わせる」だけを有効にし、手動指定を確認します。半透明の重なりは画面上で混色します。
 - **色調整** は彩度・明るさ・コントラストをそれぞれ −100〜100 で変更します。配色とグラデーションの後に適用し、ブラシで指定した画素は保護します。元画像だけを開いたら「見本なしで色調整」から直接始められます。
 - **グラデーション** は強さ（0〜100%）、最短の長さ（2〜16,384 ドット）、1ドットの幅（0＝自動、1〜64 px）を数値指定できます。全体設定のほか「この画像だけ」や「まとめて変更」から個別に調整できます。例えば 2 倍拡大した画像で最短 2 ドットなら、4 px 以上連続した色を 2 px 刻みで変換します。
-- v4 以前の設定を読み込むと、従来の 1 px 単位と元の参照を引き継ぎます。新しい自動判定を使うにはドット幅を 0 にし、対象画像で「自動に戻す」を押します。新規保存は v8 です。v6 以前では色移り抑制と対称処理がオフで始まります。
+- v4 以前の設定を読み込むと、従来の 1 px 単位と元の参照を引き継ぎます。新しい自動判定を使うにはドット幅を 0 にし、対象画像で「自動に戻す」を押します。新規保存は v9 です。v6 以前では色移り抑制と対称処理がオフで始まります。
 
 ### グラデーションの種類
 
@@ -67,6 +83,12 @@ Minecraft Java 版・統合版のリソースパックや PNG・TGA の色を、
 | 明度と彩度 | 明るさと鮮やかさを一緒に変える |
 
 見本なしでも明度・彩度を選べます。対称にしたい場合は「左右・上下の対称を保つ」をオンにしてください。たとえば横に5ドット並ぶ部分では両端が同じ強さになり、中央に向かって変化します。「変化の向きを反転」で中央と両端の強弱を入れ替えます。2ドットだけの左右対称な並びでは両端が同じ強さになるため差が出ません。
+
+## v0.9
+
+- 「変更を確認」で変換前後を比較し、保存前に対象を絞れるようにしました。確認と書き出しは途中で中止できます。
+- 3D のモデル検索、モデルが画像を使う範囲への自動配色の限定、画像ごとのブラシ履歴とやり直しに対応しました。
+- 設定 v9 に自動配色の範囲を保存します。v1〜v8 の設定も引き続き開けます。
 
 ## v0.8
 
@@ -133,6 +155,10 @@ The texture list previews originals. Use × to remove a reference or exclude a s
 
 Under **Gradient type**, choose palette blending, lightness, saturation or both. The last three work without a reference. Grays stay gray in saturation mode. Mirroring checks silhouettes in each animation frame and disconnected parts, and mirrors intensity while retaining the original details. Two mirrored dots have equal intensity. The status shows how many pixels were affected. Color bleed reduction keeps exact matches and uses material names only as hints.
 
+**Version 0.9** adds **Review changes**. Compare checked images before export, sort by largest OKLab color shift (Δ × 100) or changed percentage, and exclude results across all pages. Click an image to apply the selection and edit it. Cancel discards changes to this selection. Stop a scan or export between files.
+
+Use **Limit automatic color to this model** in 3D to restrict automatic edits to one model’s texture area. Search long model lists and press Enter to display the first match. Changing the preview does not move the area. Manual edits still apply. Models that share pixels will change together. Settings v9 save the area and the app reads v1–v8. Undo and redo up to 25 strokes per texture on the 12 most recently painted textures with Ctrl+Z and Ctrl+Y. History is kept only in this session.
+
 Version 0.8 supports unencrypted Bedrock resource packs on either side. Search by entity ID or filter the original by subpack. Export includes checked images across **all** subpacks. Select palettes manually for shared atlases. Detected material maps and the manifest are preserved. The same UUID may conflict with an installed copy. Static cube previews do not run animation controllers. True-color 24/32-bit TGA files can be raw or RLE and are written uncompressed after edits.
 
 Version 0.7.1 speeds up pack loading, texture switching, tone adjustments, rotation and ZIP export. Existing v8 settings still work.
@@ -152,6 +178,10 @@ The 3D preview supports cuboid models and the first animation frame. In-game eff
 贴图列表显示原图缩略图。按 × 移除参考图或排除某种颜色，按 ↶ 恢复颜色。「撤销色板更改」可回退一步。可批量添加工具，按需切换图标和手持贴图。「减少部件之间的串色」参考相邻颜色和共用色。「保持左右或上下对称」只在原图对称的方向上镜像渐变。床的图标支持基岩版参考路径，不祥旗帜和旗帜图案模板采用估算配色。
 
 在「渐变类型」中可选参考色插值、明度、饱和度或两者。后三种无需参考图。饱和度渐变不会改变灰色。镜像功能按动画帧和独立部件的轮廓判断对称方向，保留原图细节，只镜像渐变的强度。两个对称像素的强度相同。状态栏显示受影响的像素数。防串色功能保留完全匹配的颜色，材质名称只作为参考。
+
+**0.9 版**新增「检查更改」。可以对比已选图片，按最大色差（OKLab 距离 × 100）或更改比例排序，跨页排除搜索结果。点击图片即可应用选择并编辑。取消会放弃本次选择更改。检查和导出可在图片之间停止。
+
+在 3D 界面中选择「仅对当前模型范围自动配色」。模型较多时可搜索名称并按回车显示首个匹配项。切换预览不改变已选范围。范围外的手动编辑仍然生效，使用相同像素的模型也会改变。设置 v9 保存所选范围，仍可打开 v1 至 v8。使用 Ctrl+Z 撤销、Ctrl+Y 重做，当前会话保留最近编辑的 12 张纹理各 25 笔操作。
 
 0.8 版支持将未加密的基岩版资源包用作原图或参考图。可按实体标识符搜索或按子包筛选原图。导出包含所有分组中已勾选的纹理。共享图集请手动指定参考图。识别到的材质贴图和清单将保留原样，相同的 UUID 可能与已安装的资源包冲突。静态方块模型预览不执行动画控制器。支持未压缩及 RLE 压缩的 24/32 位真彩色 TGA，修改后以未压缩格式保存。
 

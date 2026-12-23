@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:">
-<title>Palette Forge 0.8</title>
+<title>Palette Forge 0.9</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101317;color:#edf1f5;font:14px/1.55 "Yu Gothic UI",Meiryo,sans-serif;--mint:#7ae1bf;--line:#30373f;--muted:#9caab7}main{max-width:1760px;margin:auto;padding:17px 2.2vw}header,.row,.bar,.tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{margin-bottom:18px}strong{font:700 22px Arial;letter-spacing:-.7px}strong span,b,.accent{color:var(--mint)}small,.sub{font-size:12px;color:var(--muted);overflow-wrap:anywhere}button,input,select,.btn{font:inherit;color:inherit;background:#232931;border:1px solid #39434e;border-radius:7px;padding:8px 11px;min-width:0}button,select,.btn,input[type=checkbox]{cursor:pointer}button:hover,.btn:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}.primary{background:var(--mint);color:#092b23;font-weight:bold;border:1px solid var(--mint)}.sources{display:grid;grid-template-columns:1fr 1fr;gap:14px}.source{padding:12px 16px;background:#191e24;display:flex;align-items:center;gap:12px;border:1px dashed #485561;border-radius:10px;cursor:pointer;min-width:0}.source:hover,.drag{border-color:var(--mint);background:#1d2d2d}.source div{overflow:hidden;flex:1}.source small{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.tag{background:#253c39;color:var(--mint);border-radius:7px;font:bold 17px Arial;padding:10px 13px}.layout{display:grid;grid-template-columns:clamp(225px,20vw,315px) minmax(0,1fr) 284px;gap:14px}section{background:#191e24;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}h2{font-size:15px;margin:0 0 12px}h3{font-size:13px;margin:15px 0 7px;color:#c9d3db}#info{padding:12px 2px;color:var(--mint);font-size:13px;overflow-wrap:anywhere}.wide{width:100%}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.split>*{min-width:0}.file{display:flex;align-items:center;gap:5px;margin:2px 0;padding:6px;border-radius:6px;cursor:pointer}.file:hover{background:#222831}.file div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px/1.5 Consolas,monospace;flex:1}.file small{display:block;font:11px/1.4 Arial}.on{background:#203632!important;color:var(--mint);border-color:#458f7d}input{accent-color:var(--mint)}#list{height:clamp(305px,54vh,780px);overflow:auto;margin:10px -8px 0;scrollbar-width:thin;scrollbar-color:#434c55 transparent}.tabs button{flex:1;padding:6px;white-space:nowrap;font-size:13px}.stage{height:clamp(245px,28vw,495px);background-color:#252b32;background-image:conic-gradient(#2c333b 25%,transparent 0 50%,#2c333b 0 75%,transparent 0);background-size:22px 22px;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:auto;position:relative}.stage canvas{image-rendering:pixelated;touch-action:none;cursor:crosshair;flex:none}#title{font:600 18px Consolas,monospace;overflow-wrap:anywhere}.note{background:#11161b;border-radius:7px;padding:10px;font-size:12px;color:#aabac5;margin-top:12px}.sep{border-top:1px solid var(--line);margin:15px 0}.swatches{display:flex;flex-wrap:wrap;gap:4px;max-height:118px;overflow:auto;padding:3px}.swatches button{width:24px;height:24px;padding:0;border-radius:4px;border-color:#ffffff32}.swatches button:hover,.swatches .pick{outline:2px solid white}.compact{font-size:12px;padding:6px 9px}.logo{image-rendering:pixelated}#ref{image-rendering:pixelated;max-width:90px;max-height:90px;width:80px;object-fit:contain}.hide{display:none!important}summary{cursor:pointer}footer{padding:14px 0;color:var(--muted);font-size:12px}body.busy main{pointer-events:none;opacity:.7}body.busy #info{color:white}#hint{min-height:39px}#tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}#tools button{font-size:13px;padding:7px 2px}#tools button:last-child{grid-column:span 2}#popup{width:min(580px,95vw);color:inherit;background:#1b2026;border:1px solid #46525c;border-radius:12px}dialog::backdrop{background:#000a}#matches{height:48vh;overflow:auto}#matches button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;margin-top:4px;font-size:12px}
 @media(max-width:1080px){.layout{grid-template-columns:220px minmax(0,1fr)}#panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}}@media(max-width:720px){.layout,.sources,#panel{display:block}section,.source{margin-bottom:10px}#list{height:140px}.stage{height:180px}.source{padding:8px}.source .btn{font-size:12px}}
@@ -161,11 +161,39 @@ footer{padding-top:12px;max-width:960px}
 #partStats,#gradInfo{color:var(--mint);margin:5px 0;line-height:1.6}
 #gradInfo{white-space:pre-line;display:block}
 #channel{max-width:100%;padding:6px 4px}
+
+#job,#audit{border:1px solid #43535b;border-radius:14px;background:#171d23;color:inherit;padding:20px;box-shadow:0 14px 80px #0008}
+#job{width:min(400px,91vw)}
+#jobName{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#job progress{display:block;width:100%;accent-color:var(--mint);margin:14px 0 8px;height:8px}
+#audit{width:min(1040px,96vw);max-height:94dvh}
+#audit h2{margin:0;font-size:18px}
+#auditCounts{color:var(--mint);margin:4px 0 14px}
+.auditFilters{display:grid;grid-template-columns:minmax(130px,1fr) auto auto;gap:8px}
+.auditFilters>*{min-width:0}
+.auditTools{margin:10px 0}
+#auditGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(207px,1fr));gap:10px;max-height:49vh;min-height:120px;overflow:auto;align-content:start;padding:1px 5px 2px 1px}
+.auditCard{background:#202930;border:1px solid #35444c;border-radius:9px;padding:10px;min-width:0}
+.auditCard.off{background:#161a1f;border-style:dashed}
+.auditCard.off button,.auditCard.off small{opacity:.55}
+.auditCard label{display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;font-size:13px}
+.auditCard span,.auditCard small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.auditCard button{display:flex;justify-content:space-around;width:100%;gap:6px;margin:8px 0;padding:5px;background:#13181e}
+.auditCard canvas{width:47%;height:76px;object-fit:contain;image-rendering:pixelated;background:repeating-conic-gradient(#20282f 0 25%,#252e36 0 50%) 0/14px 14px}
+.auditCard .problem{color:#ffb49b;white-space:normal;overflow-wrap:anywhere}
+.auditCard .measure{color:#a6e3d3;font-variant-numeric:tabular-nums}
+.auditHelp{display:block;margin:12px 0}
+#regionBox{margin:9px 0;overflow-wrap:anywhere}
+#regionBox small{display:block;margin-top:4px}
+#regionName{color:var(--mint);font-size:12px}
+#penPane .undoRow{display:flex;gap:5px;flex-wrap:wrap}
+.undoRow button{flex:auto}
+@media(max-width:630px){#audit{padding:12px}.auditFilters{grid-template-columns:1fr 1fr}#auditSearch{grid-column:1/-1}#auditGrid{grid-template-columns:1fr 1fr;gap:6px}.auditCard{padding:6px}.auditCard canvas{height:56px}.auditCard button{gap:2px}.auditCard small{font-size:10px}}
 </style>
 <main class="start" id="app">
-<header><div class="row"><svg width="34" height="34" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#83eac7" d="M0 0h8v3H3v2H0z"/><path fill="#3da189" d="M0 5h3v3H0z"/><path fill="#ffbe78" d="M4 4h3v2H4z"/></svg><strong>Palette <span>Forge</span></strong><small class="version">v0.8</small></div>
+<header><div class="row"><svg width="34" height="34" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#83eac7" d="M0 0h8v3H3v2H0z"/><path fill="#3da189" d="M0 5h3v3H0z"/><path fill="#ffbe78" d="M4 4h3v2H4z"/></svg><strong>Palette <span>Forge</span></strong><small class="version">v0.9</small></div>
 <div class="row"><select id="lang" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="zh-Hans">简体中文</option></select><details class="settings editorOnly"><summary>設定ファイル</summary><div><button id="save">設定を保存</button><label class="btn">設定を開く<input type="file" id="load" accept=".json" hidden></label></div></details>
-<button class="editorOnly" id="png">PNG 保存</button><button class="primary editorOnly" id="export">ZIP 書き出し ↓</button></div></header>
+<button class="editorOnly" id="png">PNG 保存</button><button class="editorOnly" id="auditOpen">変更を確認</button><button class="primary editorOnly" id="export">ZIP 書き出し ↓</button></div></header>
 <div id="intro">
 <div class="example"><div><canvas id="exA"></canvas><small>変換前</small></div><div class="demoMid"><div id="exampleColors"></div><small>色の見本</small><span>→</span></div><div><canvas id="exB"></canvas><small>変換後</small></div></div>
 <h1>テクスチャの色を合わせる</h1>
@@ -178,13 +206,15 @@ footer{padding-top:12px;max-width:960px}
 <div id="groupUndo" hidden><span id="groupMessage"></span><button id="undoBatch" class="compact">一括設定を取り消す ↶</button></div><div class="layout"><section><div class="bar"><h2>テクスチャ</h2><small id="count"></small></div>
 <div id="bedInfo" hidden><select id="bedScope" class="wide" style="margin-bottom:6px" aria-label="サブパック"></select><small id="bedNote" style="display:block;margin-bottom:8px"></small></div>
 <input type="search" id="search" class="wide" placeholder="名前・フォルダで検索">
-<select class="wide" id="filter" style="margin:8px 0"><option value="">すべて</option><option value="yes">選択済み</option><option value="no">未対応</option><option value="edit">個別設定あり</option><option value="auto">対応あり</option><option value="approx">推定のみ</option></select>
+<select class="wide" id="filter" style="margin:8px 0"><option value="">すべて</option><option value="region">モデルの範囲指定あり</option><option value="yes">選択済み</option><option value="no">未対応</option><option value="edit">個別設定あり</option><option value="auto">対応あり</option><option value="approx">推定のみ</option></select>
 <button id="openBatch">まとめて変更</button><div class="bar"><small id="shown"></small><div><button class="compact" id="all">表示分を選択</button> <button class="compact" id="none">解除</button></div></div><div id="list"></div>
 <small>チェックした画像だけ色を変更します。</small></section>
 <section><div class="bar"><div id="title"></div><div class="tabs"><button id="uv" class="on">2D</button><button id="model">3D</button></div></div>
 <div class="bar" style="margin:8px 0"><small id="path"></small><div class="row"><button class="compact" id="minus">−</button><input class="num" id="zoomValue" type="number" aria-label="表示倍率 (%)" min="50" max="1600" value="100"><span>%</span><button class="compact" id="fit">全体</button><button class="compact" id="plus">＋</button></div></div>
+<div id="modelFind" class="row" hidden style="margin-bottom:6px"><input type="search" style="flex:1;min-width:0" id="modelQuery" placeholder="モデル名で検索・Enter で先頭を表示" aria-label="モデル名で検索"><small id="modelCount"></small></div>
 <select id="variant" hidden style="width:100%;margin-bottom:10px" title="この画像を使うモデルを切り替え"></select><div class="split"><div><div class="bar" style="margin:0 0 6px">変換前 <small id="size"></small></div><div class="stage"><canvas id="before"></canvas></div></div><div><div class="bar accent" style="margin:0 0 6px">変換後 <small id="diff"></small></div><div class="stage"><canvas id="after"></canvas></div></div></div>
 <div id="angles" class="row" hidden><label>横回転 (°) <input class="num" id="yawValue" type="number" min="-360" max="360"></label><label>縦回転 (°) <input class="num" id="pitchValue" type="number" min="-360" max="360"></label></div>
+<div id="regionBox" hidden><div class="bar"><b id="regionName"></b><div class="row"><button id="useRegion" class="compact"></button><button id="releaseRegion" class="compact">範囲を解除</button></div></div><small id="regionHelp">手塗りは範囲外でも残ります。同じ画素を使う他のモデルにも色が反映されます。</small></div>
 <div class="bar stats"><small id="gridReadout"></small><small id="changedPixels"></small></div><div class="note" id="hint"></div><div class="row" id="parts" hidden></div>
 <div class="bar" style="margin-top:16px"><b>パレット</b><div><button class="compact" id="auto">自動に戻す</button> <button id="choose" class="compact">見本を選ぶ（複数可）</button></div></div>
 <div id="eggOptions" class="group" hidden><b>この卵の見本</b>
@@ -236,7 +266,7 @@ footer{padding-top:12px;max-width:960px}
 <div id="tools"><button data-act="keep" class="on">元の色を保護</button><button data-act="exact">完全置換</button><button data-act="shade">陰影維持</button><button data-act="clear">指定を消す</button><button data-act="paint">指定色で塗る</button></div>
 <h3>筆の範囲</h3><select class="wide" id="scope"><option value="pixel">1 ピクセル</option><option value="fill">隣り合う同色</option><option value="color">画像全体の同色</option><option value="face">3D の面</option><option value="cube">3D のパーツ全体</option></select>
 <label class="row" style="margin:12px 0;font-size:13px"><input type="checkbox" id="mask">編集範囲を色分け</label><div id="legend" hidden></div>
-<div class="split"><button id="undo" class="compact">一筆戻す ↶</button><button id="reset" class="compact">指定を全消去</button></div><div class="note" id="inspect">画素にカーソルを合わせて色を確認</div></div></section></div>
+<div class="undoRow"><button id="undo" class="compact">一筆戻す ↶</button><button id="redo" class="compact">やり直す ↷</button><button id="reset" class="compact">指定を全消去</button></div><div class="note" id="inspect">画素にカーソルを合わせて色を確認</div></div></section></div>
 <footer><details><summary>使い方</summary>
 <p>① 左の一覧で画像を選びます。チェックした画像は ZIP / MCPACK に変換後の色で保存し、それ以外は元のまま残します。</p>
 <p>②「配色」で全体またはこの画像だけに適用する項目を選びます。色の見本が未設定なら「見本を選ぶ（複数可）」から追加してください。複数の見本を組み合わせられます。</p>
@@ -287,10 +317,64 @@ footer{padding-top:12px;max-width:960px}
 <label class="row" style="margin-top:12px"><input type="checkbox" id="activate">対象に書き出し用のチェックを入れる</label>
 </div></div>
 <div class="bar batchFooter"><small id="batchHint" role="status"></small><div class="row"><button id="cancelBatch">キャンセル</button><button id="applyBatch" class="primary">適用</button></div></div>
-</dialog></main>
+</dialog>
+<dialog id="audit" aria-labelledby="auditHeading">
+<div class="bar"><h2 id="auditHeading">書き出し前の確認</h2><button class="compact" id="auditClose" aria-label="閉じる">✕</button></div>
+<div id="auditCounts" role="status"></div>
+<div class="auditFilters">
+<input id="auditSearch" type="search" placeholder="名前・フォルダで検索" aria-label="名前・フォルダで検索">
+<select id="auditKind" aria-label="表示対象"><option value="">すべて</option><option value="changed">変更あり</option><option value="same">変更なし</option><option value="approx">推定のみ</option><option value="error">エラーのみ</option><option value="removed">除外予定</option></select>
+<select id="auditSort" aria-label="表示順"><option value="delta">最大色差が大きい順</option><option value="ratio">変更率が高い順</option><option value="pixels">変更画素が多い順</option><option value="name">名前順</option></select>
+</div>
+<div class="bar auditTools"><small id="auditPage"></small><div class="row"><button class="compact" id="auditPrev" aria-label="前のページ">←</button><button class="compact" id="auditNext" aria-label="次のページ">→</button><button class="compact" id="auditExclude">検索結果を除外</button><button class="compact" id="auditRestore">検索結果を戻す</button></div></div>
+<div id="auditGrid"></div>
+<small class="auditHelp">左が変換前、右が変換後です。変更率は透明部分を除いて計算します。画像を押すと選択を反映して編集画面に戻ります。</small>
+<div class="bar"><small id="auditPending"></small><div class="row"><button id="auditCancel">キャンセル</button><button id="auditApply">選択を反映</button><button class="primary" id="auditSave">反映して書き出す</button></div></div>
+</dialog>
+</main>
+<dialog id="job" aria-labelledby="jobTitle"><div class="bar"><b id="jobTitle"></b><button class="compact" id="jobStop"></button></div><progress id="jobProgress" aria-labelledby="jobTitle"></progress><small id="jobName"></small></dialog>
 <script>
 'use strict';
 const zh={
+ "モデル名で検索・Enter で先頭を表示": "搜索模型，回车显示首个结果",
+ "モデル名で検索": "搜索模型名称",
+ "変更を確認": "检查更改",
+ "書き出し前の確認": "导出前检查",
+ "表示対象": "显示范围",
+ "変更あり": "已更改",
+ "変更なし": "无变化",
+ "エラーのみ": "仅错误",
+ "除外予定": "将排除",
+ "表示順": "排序方式",
+ "最大色差が大きい順": "最大色差降序",
+ "変更率が高い順": "更改比例降序",
+ "変更画素が多い順": "更改像素数降序",
+ "名前順": "按名称",
+ "前のページ": "上一页",
+ "次のページ": "下一页",
+ "検索結果を除外": "排除全部搜索结果",
+ "検索結果を戻す": "恢复全部搜索结果",
+ "左が変換前、右が変換後です。変更率は透明部分を除いて計算します。画像を押すと選択を反映して編集画面に戻ります。": "左侧为原图，右侧为效果图。更改比例不计完全透明的像素。点击图片将应用选择并返回编辑界面。",
+ "選択を反映": "应用选择",
+ "反映して書き出す": "应用并导出",
+ "やり直す ↷": "重做 ↷",
+ "範囲を解除": "取消范围限制",
+ "手塗りは範囲外でも残ります。同じ画素を使う他のモデルにも色が反映されます。": "范围外的手动编辑仍然生效。使用相同像素的其他模型也会改变。",
+ "モデルの範囲指定あり": "已限定模型范围",
+ "モデルの範囲と画像サイズが一致しません。": "模型范围与纹理尺寸不匹配。",
+ "表示モデルの範囲に変更": "改用当前模型的范围",
+ "このモデルの範囲だけ自動配色": "仅对当前模型范围自动配色",
+ "自動配色の範囲": "自动配色范围",
+ "このモデルに使用できる範囲がありません。": "此模型没有可用的纹理范围。",
+ "変更を確認中…": "正在检查更改…",
+ "書き出し中…": "正在导出…",
+ "中止": "停止",
+ "処理を中止しました。ファイルは保存されていません。": "已停止，未保存任何文件。",
+ "書き出す画像": "待导出图片",
+ "画像を開く": "打开纹理",
+ "最大色差": "最大色差",
+ "選択を反映して編集": "应用选择并编辑",
+ "エラー": "错误",
  "非対応または破損した TGA です": "TGA 不受支持或已损坏",
  "MCPACK 書き出し ↓": "导出 MCPACK ↓",
  "編集できる統合版の画像がありません。暗号化されていないリソースパックを選んでください。": "未找到可编辑的基岩版纹理。请选择未加密的资源包。",
@@ -630,6 +714,45 @@ const zh={
  "無効な設定": "无效的设置"
 };
 const strings={
+ "モデル名で検索・Enter で先頭を表示": "Search models · Enter to show the first match",
+ "モデル名で検索": "Search models",
+ "変更を確認": "Review changes",
+ "書き出し前の確認": "Review before export",
+ "表示対象": "Show textures",
+ "変更あり": "Changed",
+ "変更なし": "Unchanged",
+ "エラーのみ": "Errors only",
+ "除外予定": "Excluded",
+ "表示順": "Sort by",
+ "最大色差が大きい順": "Largest color shift",
+ "変更率が高い順": "Highest % changed",
+ "変更画素が多い順": "Most changed pixels",
+ "名前順": "By name",
+ "前のページ": "Previous page",
+ "次のページ": "Next page",
+ "検索結果を除外": "Exclude all results",
+ "検索結果を戻す": "Restore all results",
+ "左が変換前、右が変換後です。変更率は透明部分を除いて計算します。画像を押すと選択を反映して編集画面に戻ります。": "Original on the left, result on the right. Percentages exclude fully transparent pixels. Click a pair to apply the selection and edit that texture.",
+ "選択を反映": "Apply selection",
+ "反映して書き出す": "Apply and export",
+ "やり直す ↷": "Redo ↷",
+ "範囲を解除": "Use full texture",
+ "手塗りは範囲外でも残ります。同じ画素を使う他のモデルにも色が反映されます。": "Manual edits still apply outside this area. Other models using the same pixels will also change.",
+ "モデルの範囲指定あり": "Limited to a model",
+ "モデルの範囲と画像サイズが一致しません。": "The model area does not fit this texture.",
+ "表示モデルの範囲に変更": "Use displayed model instead",
+ "このモデルの範囲だけ自動配色": "Limit automatic color to this model",
+ "自動配色の範囲": "Automatic recoloring area",
+ "このモデルに使用できる範囲がありません。": "No usable texture area for this model.",
+ "変更を確認中…": "Checking changes…",
+ "書き出し中…": "Exporting…",
+ "中止": "Stop",
+ "処理を中止しました。ファイルは保存されていません。": "Stopped. No file was saved.",
+ "書き出す画像": "Selected for export",
+ "画像を開く": "Open texture",
+ "最大色差": "Largest color shift",
+ "選択を反映して編集": "Apply selection and edit",
+ "エラー": "Errors",
  "非対応または破損した TGA です": "Unsupported or damaged TGA",
  "MCPACK 書き出し ↓": "Export MCPACK ↓",
  "編集できる統合版の画像がありません。暗号化されていないリソースパックを選んでください。": "No editable Bedrock textures found. Choose an unencrypted resource pack.",
@@ -1515,11 +1638,11 @@ function bindControls(){
   rot[i]=integer($(id).value,-360,360,0)*Math.PI/180;rotatePreview()
  };
 }
-function grade(out,r){
+function grade(out,r,region){
  let {saturation,brightness,contrast}=toneValues(r);
  if(!(saturation||brightness||contrast))return;
  for(let i=0;i<out.length;i+=4){
-  if(!out[i+3]||r.pix[i/4]!==undefined)continue;
+  if(!out[i+3]||r.pix[i/4]!==undefined||(region&&!region[i/4]))continue;
   const gray=.2126*out[i]+.7152*out[i+1]+.0722*out[i+2];
   for(let j=i;j<i+3;j++){
    let c=gray+(out[j]-gray)*(1+saturation/100);
@@ -1600,7 +1723,7 @@ function handleHue(c){
 // Group by neighboring colors with a bounded distance from the seed. A chain
 // of intermediate colors must not connect two unrelated parts. Pack the mean
 // chroma into one key per pixel so repeated patterns can share match results.
-function neighborhoods(image,r){
+function neighborhoods(image,r,region){
  const {w,h,p}=image,fw=image.fw||w,fh=image.fh||h;
  const means=new Uint16Array(w*h),queue=new Uint32Array(fw*fh),lookup=new Map();
  function color(i){
@@ -1609,11 +1732,11 @@ function neighborhoods(image,r){
   return v
  }
  for(let i=0;i<w*h;i++){
-  if(means[i]||!p[4*i+3]||r.pix[i]!==undefined)continue;
+  if(means[i]||region&&!region[i]||!p[4*i+3]||r.pix[i]!==undefined)continue;
   let [l,a,b]=color(i),chroma=Math.hypot(a,b),head=0,end=1,sa=0,sb=0;
   queue[0]=i;means[i]=1;
   function visit(j){
-   if(means[j]||!p[4*j+3]||r.pix[j]!==undefined)return;
+   if(means[j]||region&&!region[j]||!p[4*j+3]||r.pix[j]!==undefined)return;
    const [L,A,B]=color(j),C=Math.hypot(A,B);
    if(Math.abs(l-L)>.32||Math.hypot(a-A,b-B)>.06)return;
    if(Math.min(C,chroma)<.018?Math.max(C,chroma)>.032:a*A+b*B<.87*C*chroma)return;
@@ -1812,8 +1935,9 @@ function recolor(image,colors,r,preview=false){
  const reuse=preview&&!Object.keys(r.pix).length;
  const key=reuse?JSON.stringify([mode,opt(r,'separate'),opt(r,'limit'),r.skip,ramp,channel]):null;
  let cache=reuse&&previewCache;
- if(!cache||cache.image!==image||cache.palette!==colors||cache.key!==key){
-  cache={image,palette:colors,key,base:mapPixels(image,colors,r)};
+ if(!cache||cache.image!==image||cache.palette!==colors||cache.key!==key||cache.region!==r.region){
+  const mask=regionMask(image,r.region);
+  cache={image,palette:colors,key,region:r.region,mask,base:mapPixels(image,colors,r,mask)};
   if(reuse)previewCache=cache
  }
  const base=cache.base;
@@ -1834,23 +1958,24 @@ function recolor(image,colors,r,preview=false){
  }
  if(hasGrade){
   if(reuse)out=out.slice();
-  grade(out,r);diff=0;
+  grade(out,r,cache.mask);diff=0;
   for(let i=0;i<w*h;i++)if(rgb(out,i)!==rgb(p,i))diff++
  }
  return {w,h,p:out,diff,changed,tones,axes,adjusted,tga:image.tga}
 }
-function mapPixels(image,colors,r){
+function mapPixels(image,colors,r,region){
  const {w,h,p}=image,mode=modeOf(r),separate=opt(r,'separate'),info=separate&&colors.material;
  if(r.skip?.length){let omit=new Set(r.skip);colors=colors.filter(q=>!omit.has(q[0]))}
  const channel=gradientKind(r),ramp=gradientOn(r);
  const eligible=ramp&&(channel!=='palette'||colors.length>1)?u8(w*h):null;
- const means=separate&&colors.length>1&&mapping(mode)?neighborhoods(image,r):null;
+ const means=separate&&colors.length>1&&mapping(mode)?neighborhoods(image,r,region):null;
  const pools=[colors],parts=info&&eligible?u8(w*h):null;
  if(parts)for(let k=0;k<3;k++)pools[k+1]=colors.filter(q=>info.target(q[0])===k);
  const out=p.slice(),nearest=new Map(),cache=new Map(),limit=(+opt(r,'limit')/100)**2;
  let diff=0,adjusted=0;
  for(let i=0;i<w*h;i++){
   if(!p[i*4+3])continue;
+  if(region&&!region[i]&&r.pix[i]===undefined)continue;
   let act=r.pix[i]??mode,c=rgb(p,i),dst=c;
   if(typeof act==='number')dst=act;
   else if(act==='adjust'){
@@ -1892,7 +2017,7 @@ function mapPixels(image,colors,r){
  }
  return {out,diff,adjusted,eligible,parts,pools}
 }
-let A,B,rows=[],cur,src,dst,ref,colors=[],history=[],act='keep',paint=0,zoom=1,want3D=false,preferredScope='cube',three=false,faces=[],hits,rot=[-.63,.32],busy=false,demo=true;
+let A,B,rows=[],cur,src,dst,ref,colors=[],act='keep',paint=0,zoom=1,want3D=false,preferredScope='cube',three=false,faces=[],hits,rot=[-.63,.32],busy=false,demo=true;
 const fresh=(n,match)=>({n,match,ref:match,more:B?.bundle?B.names.slice(1):[],on:!!match,pix:{},mode:'',grad:'',tune:{}});
 const autoRefs=new Map();
 // Resolve named Java item models in the reference archive. Only static
@@ -2232,7 +2357,7 @@ function showVariants(r){
 }
 
 async function mapFiles(){
- sharedSwatches.clear();
+ sharedSwatches.clear();strokes.clear();
  const variantRefs=new Map();
  discardBatches();
  const exact=new Map(),byName=new Map(),entities=new Map(),resolve=B?modelResolver(B):null;
@@ -2523,8 +2648,8 @@ $('undoBatch').onclick=()=>{
  if(!batchStack.length)msg(undo.length+tr(' 枚への一括設定を取り消しました。'))
 };
 
-function shown(){let f=$('filter').value,q=$('search').value.toLowerCase();return rows.filter(r=>inScope(r)&&searchName(A,r.n).includes(q)&&(!f||(f==='yes'?r.on:f==='no'?!r.ref:f==='auto'?!!r.ref:f==='approx'?estimated(r):edited(r))))}
-function edited(r){return r.skip?.length||r.raw||Object.keys(r.tune||{}).length||r.grad||r.mode||r.match!==r.ref||!isInitial(r)||Object.keys(r.pix).length}
+function shown(){let f=$('filter').value,q=$('search').value.toLowerCase();return rows.filter(r=>inScope(r)&&searchName(A,r.n).includes(q)&&(!f||(f==='region'?!!r.region:f==='yes'?r.on:f==='no'?!r.ref:f==='auto'?!!r.ref:f==='approx'?estimated(r):edited(r))))}
+function edited(r){return r.region||r.skip?.length||r.raw||Object.keys(r.tune||{}).length||r.grad||r.mode||r.match!==r.ref||!isInitial(r)||Object.keys(r.pix).length}
 const rowViews=new WeakMap();
 let listed=[];
 function fileView(r){
@@ -2548,7 +2673,8 @@ function fileView(r){
  if(v.name!==name)el.className=v.name=name;
  if(box.checked!==r.on)box.checked=r.on;
  if(box.disabled!==disabled)box.disabled=disabled;
- let text=v.folder+(edited(r)?tr('　● 編集'):'')+(disabled?tr('　未対応'):'')+(approx?' · '+tr('推定'):'');
+ const scope=A.bedrock?.entries.get(r.n)?.scope;
+ let text=(scope?scope+' · ':'')+v.folder+(edited(r)?tr('　● 編集'):'')+(disabled?tr('　未対応'):'')+(approx?' · '+tr('推定'):'');
  if(text!==v.text){
   note.textContent=v.text=text;
   note.style.color=approx?'#e6bc82':''
@@ -2580,15 +2706,15 @@ async function select(r,reset=true){
  status();
  if(three)preferredScope=$('scope').value;
  previewCache=null;lastOverlay=null;
- cur=r;$('approxNote').hidden=!estimated(r);history=[];three=false;zoom=1;faces=[];$('variant').hidden=true;src=dst=ref=null;colors=[];list(reset);
+ cur=r;$('approxNote').hidden=!estimated(r);three=false;zoom=1;faces=[];$('variant').hidden=true;src=dst=ref=null;colors=[];list(reset);
  showEgg(r);showVariants(r);$('undoRef').disabled=!previousPalette.has(r);refreshControls();
  $('title').textContent=r?bedLabel(A,r.n):tr('ファイルを選択');$('path').textContent=r?.n||'';
  $('refname').textContent=r?.ref||tr('対応なし ・ 元の色を維持');swatchButtons.clear();$('palette').replaceChildren();$('refChips').replaceChildren();$('legend').hidden=true;
  $('before').original=null;
  for(let id of ['before','after'])$(id).width=1;
  $('size').textContent=$('diff').textContent='';$('model').disabled=true;$('png').disabled=true;
- $('export').disabled=!A||A.single||demo;$('choose').disabled=!B||!r||B.empty||(B.single&&!A.bedrock?.entries.get(r.n)?.shared);$('auto').disabled=!B||!r;
- $('undo').disabled=true;$('hint').textContent='';$('marked').textContent='';$('inspect').textContent=tr('画素にカーソルを合わせて色を確認');
+ $('auditOpen').hidden=!!A?.single;$('export').disabled=$('auditOpen').disabled=!A||A.single||demo||!B;$('choose').disabled=!B||!r||B.empty||(B.single&&!A.bedrock?.entries.get(r.n)?.shared);$('auto').disabled=!B||!r;
+ $('undo').disabled=$('redo').disabled=true;$('regionBox').hidden=$('modelFind').hidden=true;$('hint').textContent='';$('marked').textContent='';$('inspect').textContent=tr('画素にカーソルを合わせて色を確認');
 
  if(!r){$('partStats').hidden=true;$('parts').hidden=true;$('tintStats').hidden=true;return}
  src=await readImg(A,r.n);faces=await geometry(r.n);$('model').disabled=!faces.length;
@@ -2655,6 +2781,8 @@ function update(){
  if(!src)return;
  $('bm').querySelector('[value=set]').disabled=!!B?.empty;
  $('choose').hidden=$('auto').hidden=!!B?.empty;
+ for(const button of $('tools').children)button.disabled=!cur.ref&&!['keep','clear'].includes(button.dataset.act);
+ if(!cur.ref&&act!=='clear')setAct('keep');
 
  if(B?.empty)$('refname').textContent=tr('色調整のみ');
  dst=recolor(src,colors,cur,true);
@@ -2676,8 +2804,12 @@ function update(){
  $('gradInfo').textContent=stats.join('\n');
  $('tones').replaceChildren();
  for(let c of dst.tones){let el=document.createElement('span');el.style.cssText='width:10px;height:16px;border-radius:2px;background:'+hex(c);el.title=hex(c);$('tones').append(el)}
- $('variant').hidden=!three||$('variant').options.length<2;$('size').textContent=src.w+' × '+src.h;$('diff').textContent=dst.w+' × '+dst.h;
- $('marked').textContent=Object.keys(cur.pix).length+tr(' px 指定');$('undo').disabled=!history.length;
+ $('variant').hidden=!three||$('variant').options.length<2;
+ $('modelFind').hidden=!three||$('variant').options.length<12;
+ if(!$('modelFind').hidden&&!$('modelCount').textContent)filterModels();
+ $('size').textContent=src.w+' × '+src.h;$('diff').textContent=dst.w+' × '+dst.h;
+ $('marked').textContent=Object.keys(cur.pix).length+tr(' px 指定');$('undo').disabled=!strokes.get(cur)?.past.length;
+ $('redo').disabled=!strokes.get(cur)?.future.length;showRegion();
  $('hint').textContent=three?tr('左ドラッグで連続編集、右ドラッグで回転。')+tr(' UV を共有する面は一緒に変わります。'):tr('左右どちらの画像でも、押したままなぞって塗れます。')+(faces.length?tr(' 3D では面やパーツも選べます。'):tr(' 3D 表示に対応するモデルはありません。'));
  if(three){
  if(extras.length)$('hint').textContent+=tr(' 他の画像の面は表示のみです。');
@@ -2859,7 +2991,27 @@ function bedGeometry(n,menu){
  }catch{return []}
 }
 
+// Keep a filter separate from the selected model so typing never changes a
+// region or rebuilds 3D geometry. Enter chooses the first visible match.
+function filterModels(){
+ const query=$('modelQuery').value.trim().toLowerCase();
+ let first=null,count=0;
+ for(const option of $('variant').options){
+  option.hidden=!!query&&!option.text.toLowerCase().includes(query);
+  if(!option.hidden){first??=option;count++}
+ }
+ $('modelCount').textContent=amount(count,' 件');
+ return first
+}
+$('modelQuery').oninput=filterModels;
+$('modelQuery').onkeydown=e=>{
+ if(e.key!=='Enter'||e.isComposing||!e.target.value.trim())return;
+ e.preventDefault();
+ const first=filterModels();if(!first)return;
+ $('variant').value=first.value;$('variant').onchange()
+};
 async function geometry(n){
+ $('modelQuery').value='';$('modelCount').textContent='';
  extras=[];missing=0;
  let menu=$('variant');menu.replaceChildren();menu.hidden=true;
  if(A.bedrock)return bedGeometry(n,menu);
@@ -3031,21 +3183,96 @@ function render(show,rotationOnly=false){
  $('before').original=null;
  blit($('before'),{w:R,h:R,p:left});blit($('after'),{w:R,h:R,p:right})
 }
+// Snapshot the active texture's UV bounds. Changing the camera or preview model
+// must not silently change which texels will be exported.
+function modelRegion(){
+ const {fw,fh,x0,y0}=src,rects=new Map();
+ for(const f of faces){
+  if(!f.tex.active)continue;
+  const [a,b,c,d]=f.uv;
+  const left=Math.max(0,Math.floor(Math.min(a,c)-x0)),right=Math.min(fw,Math.ceil(Math.max(a,c)-x0));
+  const top=Math.max(0,Math.floor(Math.min(b,d)-y0)),bottom=Math.min(fh,Math.ceil(Math.max(b,d)-y0));
+  if(left<right&&top<bottom){
+   const rect=[left,top,right,bottom];
+   rects.set(rect.join(),rect)
+  }
+ }
+ const menu=$('variant');
+ if(!rects.size||!menu.value)return null;
+ return {key:menu.value,label:menu.selectedOptions[0].text,fw,fh,rects:[...rects.values()]}
+}
+function validRegion(region){
+ if(!region||typeof region!=='object')return false;
+ const {fw,fh,rects,key,label}=region;
+ return typeof key==='string'&&key.length>0&&typeof label==='string'&&
+  [fw,fh].every(x=>Number.isInteger(x)&&x>0&&x<=16384)&&fw*fh<=4194304&&
+  Array.isArray(rects)&&rects.length>0&&rects.length<=9000&&rects.every(rect=>{
+   if(!Array.isArray(rect)||rect.length!==4||!rect.every(Number.isInteger))return false;
+   const [x,y,x1,y1]=rect;return x>=0&&y>=0&&x<x1&&y<y1&&x1<=fw&&y1<=fh
+  })
+}
+function regionMask(image,region){
+ if(!region)return null;
+ const {fw,fh,rects}=region,{w,h}=image;
+ check(fw===image.fw&&fh===image.fh&&!(w%fw)&&!(h%fh),tr('モデルの範囲と画像サイズが一致しません。'));
+ // Build a single tile, then copy it over every frame of a texture sheet.
+ const mask=u8(w*h);
+ for(const [x,y,x1,y1] of rects)for(let j=y;j<y1;j++)mask.fill(1,j*w+x,j*w+x1);
+ if(fw<w)for(let j=0;j<fh;j++)for(let i=fw;i<w;i*=2)
+  mask.copyWithin(j*w+i,j*w,j*w+Math.min(i,w-i));
+ for(let k=fh*w;k<mask.length;k*=2)mask.copyWithin(k,0,k);
+ return mask
+}
+function showRegion(){
+ const region=cur?.region,active=!!(three&&faces.some(f=>f.tex.active));
+ $('regionBox').hidden=!region&&!active;
+ $('useRegion').hidden=!active||region?.key===$('variant').value;
+ $('useRegion').textContent=tr(region?'表示モデルの範囲に変更':'このモデルの範囲だけ自動配色');
+ $('releaseRegion').hidden=!region;
+ $('regionName').hidden=!region;
+ $('regionName').textContent=region?tr('自動配色の範囲')+' · '+region.label:'';
+ $('regionHelp').hidden=!region
+}
+$('useRegion').onclick=()=>{
+ if(!three||!cur)return;
+ const region=modelRegion();
+ if(!region){msg(tr('このモデルに使用できる範囲がありません。'));return}
+ cur.region=region;update();list()
+};
+$('releaseRegion').onclick=()=>{delete cur.region;update();list()};
+
+// One undo/redo pair per recently edited texture. A delta swaps values in place
+// so undoing a stroke does not need a second full copy of a large image.
+const strokes=new Map();
+function strokeBook(row){
+ let book=strokes.get(row);
+ if(book)strokes.delete(row);
+ else book={past:[],future:[]};
+ strokes.set(row,book);
+ if(strokes.size>12)strokes.delete(strokes.keys().next().value);
+ return book
+}
 function remember(entry){
- history.push(entry);if(history.length>25)history.shift();
+ const {past,future}=strokeBook(cur);
+ future.length=0;
+ past.push(entry);if(past.length>25)past.shift();
  return entry
 }
-function undoStroke(){
- const entry=history.pop();if(!entry)return;
- cur.on=entry.on;
- if(entry.pix)cur.pix=entry.pix;
- else for(let [i,value] of entry.previous){
+function moveStroke(redo){
+ const book=strokes.get(cur);if(!book)return;
+ const from=redo?book.future:book.past,to=redo?book.past:book.future;
+ const entry=from.pop();if(!entry)return;
+ const before=cur.on;
+ cur.on=canExport(cur)&&entry.on;entry.on=before;
+ if(entry.pix)[cur.pix,entry.pix]=[entry.pix,cur.pix];
+ else for(const [i,value] of entry.previous){
+  entry.previous.set(i,cur.pix[i]);
   if(value===undefined)delete cur.pix[i];else cur.pix[i]=value
  }
- update();list()
+ to.push(entry);update();list()
 }
 function edit(i,fi,g=null){
- let {w,h,p}=src;if(i<0||!p[4*i+3])return;if(!cur.ref){msg(tr('参照を変更してから部分編集してください。'));return}
+ let {w,h,p}=src;if(i<0||!p[4*i+3])return;if(!cur.ref&&(!canExport(cur)||!['keep','clear'].includes(act))){msg(tr('参照を変更してから部分編集してください。'));return}
  let c=rgb(p,i),scope=g?.scope||$('scope').value,indices=new Set([i]);
  if(scope==='color'){for(let j=0;j<w*h;j++)if(p[j*4+3]&&rgb(p,j)===c)indices.add(j)}
  if(scope==='fill')for(let j of indices)for(let q of [j-w,j+w,j%w?j-1:-1,j%w<w-1?j+1:-1])if(p[q*4+3]&&rgb(p,q)===c)indices.add(q);
@@ -3146,11 +3373,12 @@ for(let id of ['before','after']){
 }
 window.addEventListener('blur',()=>endGesture(null,true));
 window.addEventListener('keydown',e=>{
- if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&!busy&&!gesture&&!document.querySelector('dialog[open]')&&!e.target.matches('input,select,textarea')){
-  e.preventDefault();$('undo').click()
+ if(busy||gesture||document.querySelector('dialog[open]')||e.target.matches('input,select,textarea,[contenteditable]')||e.altKey)return;
+ const key=e.key.toLowerCase();
+ if((e.ctrlKey||e.metaKey)&&['z','y'].includes(key)){
+  e.preventDefault();$(key==='y'||e.shiftKey?'redo':'undo').click()
  }
 });
-
 
 $('model').onclick=()=>{if(!faces.length)return;want3D=three=true;zoom=1;$('scope').value=preferredScope;update()};
 $('uv').onclick=()=>{if(three)preferredScope=$('scope').value;want3D=three=false;zoom=1;if(['cube','face'].includes($('scope').value))$('scope').value='pixel';update()};
@@ -3158,7 +3386,8 @@ $('scope').onchange=()=>{if(['cube','face'].includes($('scope').value)){want3D=t
  $('variant').onchange=()=>run(async()=>{selectedModels.set(cur.n,$('variant').value);faces=await geometry(cur.n);three=want3D&&!!faces.length;update()});
  bindControls();
 for(let el of $('tools').children)el.onclick=()=>setAct(el.dataset.act);
-$('undo').onclick=undoStroke;
+$('undo').onclick=()=>moveStroke(false);
+$('redo').onclick=()=>moveStroke(true);
 $('reset').onclick=()=>{if(cur&&Object.keys(cur.pix).length){remember({pix:cur.pix,on:cur.on});cur.pix={};list();update()}};
 $('plus').onclick=()=>{zoom=Math.min(zoom*1.5,16);resize()};$('minus').onclick=()=>{zoom=Math.max(zoom/1.5,.5);resize()};$('fit').onclick=()=>{zoom=1;resize()};
 $('search').oninput=$('bedScope').onchange=$('filter').onchange=()=>{list();$('list').scrollTop=0};
@@ -3491,30 +3720,184 @@ function download(data,name){
  let a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 $('png').onclick=()=>run(async()=>download(await encode(dst),stem(cur.n)+'-recolor.png'));
-$('export').onclick=()=>run(async()=>{
- let targets=rows.filter(r=>r.on&&canExport(r));check(targets.length,tr('書き出す画像にチェックを入れてください。'));
- let changes=new Map(),last,cols,k=0,lastYield=performance.now();
- for(let r of targets){
- k++;
- if(k===1||performance.now()-lastYield>24){msg(tr('変換中　')+k+' / '+targets.length+'　'+base(r.n));await sleep();lastYield=performance.now()}
+// Preview and download use the same list, palette composition and color path.
+// A failed row is reported in review. A failed or cancelled export never downloads.
+let stopRequested=false;
+$('jobStop').onclick=()=>{stopRequested=true;$('jobStop').disabled=true};
+$('job').oncancel=e=>{e.preventDefault();$('jobStop').click()};
+async function processChecked(inspect){
+ const targets=rows.filter(r=>r.on&&canExport(r));
+ check(targets.length,tr('書き出す画像にチェックを入れてください。'));
+ const changes=new Map(),records=[],pause=yieldForUI();
+ const edge=Math.max(6,Math.min(64,Math.floor(Math.sqrt(24*1024*1024/(targets.length*8)))));
+ let last,cols;
+ stopRequested=false;$('jobStop').disabled=false;
+ $('jobTitle').textContent=tr(inspect?'変更を確認中…':'書き出し中…');
+ $('jobStop').textContent=tr('中止');
+ $('jobProgress').max=targets.length;$('jobProgress').value=0;
+ $('jobName').textContent='';$('job').showModal();
  try{
-  const material=opt(r,'separate')&&(toolId(r.n)||/_(bed|banner)(?:_3d)?$/.test(stem(r.n)));
-  const paths=refsOf(r),key=JSON.stringify([material?r.n:null,recipe(r,paths),paths]);
-  if(last!==key){cols=(await combined(paths,false,r)).colors;last=key}
- let image=recolor(await readImg(A,r.n),cols,r);
- if(image.diff)changes.set(r.n,image.tga?encodeTGA(image):await encode(image))
- }catch(e){throw Error(r.n+' ／ '+e.message+tr('。該当画像のチェックを外して再試行してください。'))}
+  for(const [i,r] of targets.entries()){
+   const pending=pause();
+   if(!i||pending){
+    $('jobProgress').value=i;
+    $('jobName').textContent=(i+1)+' / '+targets.length+' · '+base(r.n);
+    await (pending||sleep())
+   }
+   if(stopRequested)break;
+   try{
+    const paths=refsOf(r),material=opt(r,'separate')&&(toolId(r.n)||/_(bed|banner)(?:_3d)?$/.test(stem(r.n)));
+    const key=JSON.stringify([material?r.n:null,recipe(r,paths),paths]);
+    if(last!==key){cols=(await combined(paths,false,r)).colors;last=key}
+    const before=await readImg(A,r.n),after=recolor(before,cols,r);
+    if(inspect)records.push(measureChange(r,before,after,edge));
+    else if(after.diff)changes.set(r.n,after.tga?encodeTGA(after):await encode(after))
+   }catch(e){
+    if(!inspect)throw Error(r.n+' ／ '+e.message+tr('。該当画像のチェックを外して再試行してください。'));
+    records.push({r,error:e.message||String(e),delta:0,ratio:0,pixels:0})
+   }
+  }
+  if(stopRequested){msg(tr('処理を中止しました。ファイルは保存されていません。'));return}
+  if(inspect)return records;
+  const name=A.name.replace(/\.(zip|mcpack)$/i,'')+(A.bedrock&&!A.bedRoot?'-recolor.mcpack':'-recolor.zip');
+  download(writeZip(A.files,changes),name);
+  msg(tr('完了　')+targets.length+tr(' 枚を処理し、')+changes.size+tr(' 枚の配色を変更しました。'))
+ }finally{$('job').close()}
+}
+function measureChange(r,before,after,edge){
+ const {w,h,p}=before,q=after.p,scale=Math.min(1,edge/Math.max(w,h));
+ const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
+ const left=u8(width*height*4),right=u8(left.length),priority=u8(width*height);
+ let visible=0,pixels=0,peak=0;
+ const pairs=new Map();
+ for(let i=0;i<w*h;i++){
+  const alpha=p[i*4+3];if(!alpha)continue;
+  visible++;
+  const a=rgb(p,i),b=rgb(q,i),changed=a!==b;
+  if(changed){
+   pixels++;
+   const key=a*16777216+b;
+   let d=pairs.get(key);
+   if(d===undefined){
+    const x=lab(a),y=lab(b);
+    d=(x[0]-y[0])**2+(x[1]-y[1])**2+(x[2]-y[2])**2;
+    if(pairs.size<4096)pairs.set(key,d)
+   }
+   peak=Math.max(peak,d)
+  }
+  // When reducing an atlas, prefer a changed texel so small edits remain visible.
+  const j=Math.floor(i%w*width/w)+Math.floor(Math.floor(i/w)*height/h)*width;
+  if(priority[j]>+changed||priority[j]===+changed&&left[4*j+3]>=alpha)continue;
+  priority[j]=+changed;put(left,j,a);put(right,j,b);left[4*j+3]=right[4*j+3]=alpha
  }
- download(writeZip(A.files,changes),A.name.replace(/\.(zip|mcpack)$/i,'')+(A.bedrock&&!A.bedRoot?'-recolor.mcpack':'-recolor.zip'));msg(tr('完了　')+targets.length+tr(' 枚を処理し、')+changes.size+tr(' 枚の配色を変更しました。'))
-});
+ return {r,width,height,left,right,pixels,visible,ratio:visible?pixels/visible:0,delta:100*Math.sqrt(peak)}
+}
+const perPage=24;
+let auditRows=[],auditMatches=[],auditOffset=0;
+function auditTotals(){
+ const remaining=auditRows.filter(a=>!a.off),errors=remaining.filter(a=>a.error).length;
+ $('auditPending').textContent=tr('書き出す画像')+' '+amount(remaining.length,' 枚')+' · '+tr('除外予定')+' '+(auditRows.length-remaining.length);
+ $('auditSave').disabled=!remaining.length||!!errors;
+ $('auditApply').disabled=remaining.length===auditRows.length
+}
+function auditCard(a){
+ const card=document.createElement('div'),label=document.createElement('label'),box=document.createElement('input');
+ const name=document.createElement('span'),button=document.createElement('button'),stats=document.createElement('small'),source=document.createElement('small');
+ card.className='auditCard'+(a.off?' off':'');
+ box.type='checkbox';box.checked=!a.off;
+ box.onchange=()=>{
+  a.off=!box.checked;card.classList.toggle('off',a.off);
+  if($('auditKind').value==='removed')drawAudit();else auditTotals()
+ };
+ const scope=A.bedrock?.entries.get(a.r.n)?.scope;
+ name.textContent=(A.bedrock?(scope||tr('共通画像'))+' · ':'')+bedLabel(A,a.r.n);label.title=a.r.n;label.append(box,name);
+ const names=refsOf(a.r);
+ source.textContent=(estimated(a.r)?tr('推定')+' · ':'')+(names.length?names.map(stem).join(' + '):tr('色調整のみ'));
+ source.title=names.join('\n');
+ if(a.error){
+  stats.className='problem';stats.textContent=a.error;button.textContent=tr('画像を開く')
+ }else{
+  for(const p of [a.left,a.right]){
+   const canvas=document.createElement('canvas');
+   blit(canvas,{w:a.width,h:a.height,p});button.append(canvas)
+  }
+  stats.className='measure';
+  stats.textContent=a.pixels?(a.ratio*100).toFixed(1)+'% · '+a.pixels+' px · Δ '+a.delta.toFixed(1):tr('変更なし');
+  stats.title=a.pixels+' / '+a.visible+' px · '+tr('最大色差')+' '+a.delta.toFixed(2)+' (OKLab × 100)'
+ }
+ button.title=tr('選択を反映して編集')+' · '+a.r.n;
+ button.setAttribute('aria-label',button.title);
+ button.onclick=()=>finishAudit('edit',a.r);
+ card.append(label,button,stats,source);
+ return card
+}
+function drawAudit(reset=false){
+ const q=$('auditSearch').value.trim().toLowerCase(),kind=$('auditKind').value,sort=$('auditSort').value;
+ auditMatches=auditRows.filter(a=>{
+  if(q&&!searchName(A,a.r.n).includes(q))return false;
+  switch(kind){
+   case 'error':return a.error;
+   case 'removed':return a.off;
+   case 'changed':return a.pixels;
+   case 'same':return !a.error&&!a.pixels;
+   case 'approx':return estimated(a.r);
+   default:return true
+  }
+ });
+ auditMatches.sort((a,b)=>Number(!!b.error)-Number(!!a.error)||(sort==='name'?a.r.n.localeCompare(b.r.n):b[sort]-a[sort]));
+ const total=auditMatches.length;
+ auditOffset=reset?0:Math.min(auditOffset,Math.max(0,Math.ceil(total/perPage)-1)*perPage);
+ $('auditGrid').replaceChildren(...auditMatches.slice(auditOffset,auditOffset+perPage).map(auditCard));
+ $('auditGrid').scrollTop=0;
+ $('auditPage').textContent=total?(auditOffset+1)+'–'+Math.min(auditOffset+perPage,total)+' / '+amount(total,' 件'):tr('条件に合う画像がありません。');
+ $('auditPrev').disabled=!auditOffset;$('auditNext').disabled=auditOffset+perPage>=total;
+ $('auditExclude').disabled=!total;$('auditRestore').disabled=!total;
+ auditTotals()
+}
+function finishAudit(action,row){
+ if(action!=='cancel')for(const a of auditRows)if(a.off)a.r.on=false;
+ $('audit').close();$('auditGrid').replaceChildren();auditRows=[];auditMatches=[];
+ if(action==='cancel')return;
+ if(action==='edit'){
+  if(!shown().includes(row)){
+   $('search').value=$('filter').value='';
+   if(A.bedrock)$('bedScope').value='*'
+  }
+  run(()=>select(row));return
+ }
+ list();if(three)update();status();
+ if(action==='save')run(()=>processChecked(false))
+}
+$('auditOpen').onclick=async()=>{
+ let results;
+ await run(async()=>{results=await processChecked(true)});
+ if(!results)return;
+ auditRows=results;
+ $('auditSearch').value=$('auditKind').value='';$('auditSort').value='delta';
+ const errors=results.filter(a=>a.error).length,changed=results.filter(a=>a.pixels).length;
+ $('auditCounts').textContent=[tr('変更あり')+' '+changed,tr('変更なし')+' '+(results.length-changed-errors),tr('エラー')+' '+errors].join('　·　');
+ drawAudit(true);$('audit').showModal()
+};
+$('auditPrev').onclick=()=>{auditOffset-=perPage;drawAudit()};
+$('auditNext').onclick=()=>{auditOffset+=perPage;drawAudit()};
+$('auditSearch').oninput=$('auditKind').onchange=$('auditSort').onchange=()=>drawAudit(true);
+for(const id of ['auditExclude','auditRestore'])$(id).onclick=()=>{
+ for(const a of auditMatches)a.off=id==='auditExclude';
+ drawAudit()
+};
+$('auditCancel').onclick=$('auditClose').onclick=()=>finishAudit('cancel');
+$('audit').oncancel=e=>{e.preventDefault();finishAudit('cancel')};
+$('auditApply').onclick=()=>finishAudit('apply');
+$('auditSave').onclick=()=>finishAudit('save');
+$('export').onclick=()=>run(()=>processChecked(false));
 function projectData(){
  const {saturation,brightness,contrast,...options}=defaults;
- return {v:8,...options,tone:{saturation,brightness,contrast},want3D,a:A.id,b:B.id,rows}
+ return {v:9,...options,tone:{saturation,brightness,contrast},want3D,a:A.id,b:B.id,rows}
 }
 $('save').onclick=()=>{if(!A||!B||demo)return msg(tr('元画像と見本を読み込んでから保存してください。'));download(JSON.stringify(projectData()),'PaletteForge.json')};
 $('load').onchange=()=>{let f=$('load').files[0];$('load').value='';run(async()=>{
  if(!f)return;let x=JSON.parse(await f.text()),modes=['safe','shade','exact','nearShade','adjust'];
- check(A&&B&&!demo&&[1,2,3,4,5,6,7,8].includes(x.v)&&x.a===A.id&&x.b===B.id&&x.rows.length===rows.length&&modes.includes(x.mode),tr('保存時と同じ元画像と見本を読み込んでください'));
+ check(A&&B&&!demo&&[1,2,3,4,5,6,7,8,9].includes(x.v)&&x.a===A.id&&x.b===B.id&&x.rows.length===rows.length&&modes.includes(x.mode),tr('保存時と同じ元画像と見本を読み込んでください'));
  let idx=rows.indexOf(cur),known=new Set(B.names);
  let next=rows.map((r,i)=>{let t=x.rows[i],more=x.v>=4?t.more??[]:[];
  check(Array.isArray(more)&&more.every(n=>n!==t.ref&&known.has(n))&&(!more.length||t.ref)&&new Set(more).size===more.length,tr('無効な参照画像'));
@@ -3526,8 +3909,11 @@ $('load').onchange=()=>{let f=$('load').files[0];$('load').value='';run(async()=
  // Old settings could leave an inactive gradient checked in adjust-only mode.
  if(x.v<8&&x.mode==='adjust'&&x.gradient&&mapping(t.mode||x.mode)&&!t.grad)t.grad='on';
  if(x.v<8&&(t.mode||x.mode)==='adjust'&&(t.grad==='on'||t.grad!=='off'&&x.gradient))t.grad='off';
- return {...r,more,skip,raw:x.v>=5?!!t.raw:!newlyMatched&&!!recipeFor(r.n,[t.ref,...more]),tune:cleanTune(t.tune),grad:['on','off'].includes(t.grad)?t.grad:'',mode:t.mode,pix:t.pix,ref:t.ref,on:!!(t.on&&(t.ref||B.empty||(t.mode||x.mode)==='adjust'))}});
- discardBatches();rows=next;individual=false;
+  const region=x.v>=9?t.region:undefined;
+  check(region===undefined||validRegion(region),tr('無効な設定'));
+  return {...r,region,more,skip,raw:x.v>=5?!!t.raw:!newlyMatched&&!!recipeFor(r.n,[t.ref,...more]),tune:cleanTune(t.tune),grad:['on','off'].includes(t.grad)?t.grad:'',mode:t.mode,pix:t.pix,ref:t.ref,on:!!(t.on&&(t.ref||B.empty||(t.mode||x.mode)==='adjust'))}});
+ discardBatches();strokes.clear();rows=next;individual=false;
+ for(const r of rows)if(r.region)selectedModels.set(r.n,r.region.key);
  defaults={...factory(),channel:x.v>=8&&typeof x.channel==='string'&&Object.hasOwn(channelNames,x.channel)?x.channel:'palette',separate:x.v>=7&&!!x.separate,symmetric:x.v>=7&&!!x.symmetric,mode:x.mode,resumeMode:modes.includes(x.resumeMode)&&mapping(x.resumeMode)?x.resumeMode:'shade',gradient:x.v>=2&&!!x.gradient&&(x.v>=8||x.mode!=='adjust'),reverse:!!x.reverse,
   axis:['x','y'].includes(x.axis)?x.axis:'auto',minimum:integer(x.minimum,2,16384,2),
   dot:x.v>=5?integer(x.dot,0,64,0):1,strength:integer(x.strength,0,100,40),limit:integer(x.limit,1,50,12)};

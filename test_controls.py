@@ -113,7 +113,7 @@ def test_controls():
         page.click(".settings summary")
         save("#save", "config.json")
         project = json.loads((root / "config.json").read_text("utf-8"))
-        assert project["v"] == 8 and project["rows"][0]["tune"]["brightness"] == 25
+        assert project["v"] == 9 and project["rows"][0]["tune"]["brightness"] == 25
         page.click("#inheritAll")
         assert page.input_value("#brightnessValue") == "0"
         assert len(page.evaluate("refsOf(cur)")) == 2
@@ -277,4 +277,4 @@ def test_controls():
 
 if __name__ == "__main__":
     test_controls()
-    print("Passed: demo, padded grids, egg selection, combined controls and v8 export, symmetry, material boundaries and display variants.")
+    print("Passed: demo, padded grids, egg selection, combined controls and v9 export, symmetry, material boundaries and display variants.")
